@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** fase 0 completata; prossimo: chiudere le scelte aperte del tool di estrazione
+**Fase attuale:** preparazione della sessione 1 (importazione di un gioco: SHA-256, zip, header)
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -33,6 +33,7 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 | 2026-12-09 | Analisi dell'archivio di Zork I: si usa solo il file della storia, il resto si scarta; lettura zip e SHA-256 con `expect`/`actual` | [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md) |
 | 2026-12-09 | Verifica ed estrazione dei file di gioco in codice comune; scelta del file per piattaforma (Android interna/SD, Windows) | [Architettura](02-architettura.md), [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md) |
 | 2026-12-09 | Avvio e importazione: controllo SHA-256 automatico e bloccante solo all'importazione, copia privata del gioco | [Avvio e importazione dei giochi](11-avvio-e-importazione.md) |
+| 2026-12-09 | Lista di classi e risorse della sessione 1 (importazione) | [Sessione 1](12-sessione-1-importazione.md) |
 
 ## In corso
 
@@ -44,7 +45,7 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 
 1. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 2. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I.
-3. Prima della fase 1: lista di classi e risorse da implementare, su cui il maintainer sceglie le sue parti.
+3. Sessione 1: il maintainer sceglie le sue parti dalla [lista](12-sessione-1-importazione.md), poi si implementa.
 
 ## Decisioni aperte
 
