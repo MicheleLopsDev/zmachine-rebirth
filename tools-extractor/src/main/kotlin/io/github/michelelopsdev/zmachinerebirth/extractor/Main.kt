@@ -3,10 +3,13 @@ package io.github.michelelopsdev.zmachinerebirth.extractor
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.ImportResult
 import io.github.michelelopsdev.zmachinerebirth.contentpack.RejectReason
+import io.github.michelelopsdev.zmachinerebirth.contentpack.buildCatalog
+import io.github.michelelopsdev.zmachinerebirth.contentpack.catalogToJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.StoryHeader
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
+import io.github.michelelopsdev.zmachinerebirth.engine.extractStrings
 import java.io.File
 import kotlin.system.exitProcess
 
@@ -21,12 +24,14 @@ fun main(args: Array<String>) {
         }
         args.size == 2 && args[0] == "--list" -> printLibrary(GameLibrary(args[1]))
         args.size == 2 && args[0] == "--play" -> play(checkGame(args[1]))
+        args.size == 3 && args[0] == "--strings" -> exportStrings(checkGame(args[1]), File(args[2]))
         else -> {
             println("Uso:")
             println("  tools-extractor <zip o file della storia>                 verifica il gioco")
             println("  tools-extractor <zip o file della storia> --install <cartella>  verifica e installa")
             println("  tools-extractor --list <cartella>                         mostra la libreria")
             println("  tools-extractor --play <zip o file della storia>          gioca in console")
+            println("  tools-extractor --strings <zip o file della storia> <file .json>  estrae i testi inglesi")
             exitProcess(1)
         }
     }
@@ -68,6 +73,23 @@ private fun play(game: ImportResult.Valid) {
         val line = readlnOrNull()?.trimStart('\uFEFF', '\u00FF') ?: break
         machine.provideInput(line)
     }
+}
+
+// Il file contiene il testo del gioco commerciale: va tenuto in games/, che git ignora.
+private fun exportStrings(game: ImportResult.Valid, output: File) {
+    val strings = extractStrings(game.story)
+    val catalog = buildCatalog(game.game, strings)
+    output.absoluteFile.parentFile?.mkdirs()
+    output.writeText(catalogToJson(catalog))
+    println()
+    println("Testi estratti: ${strings.size}")
+    for ((kind, group) in strings.groupBy { it.kind }) {
+        println("  ${kind.name.lowercase().padEnd(10)} ${group.size}")
+    }
+    println("  diversi     ${strings.map { it.text }.distinct().size}")
+    println("  parole      ${strings.sumOf { it.text.split(Regex("\\s+")).count { word -> word.isNotEmpty() } }}")
+    println("  caratteri   ${strings.sumOf { it.text.length }}")
+    println("Scritto ${output.absolutePath} (${output.length() / 1024} KB)")
 }
 
 private fun printLibrary(library: GameLibrary) {

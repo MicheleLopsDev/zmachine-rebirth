@@ -21,6 +21,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 15. [Sessione 3: interprete in console](15-sessione-3-interprete.md): l'interprete Z-Machine v3 che fa giocare Zork I sul PC.
 16. [Sessione 4: Zork I su Android](16-sessione-4-android.md): importazione dal telefono e schermata di gioco.
 17. [Sessione 5: salvataggi](17-sessione-5-salvataggi.md): Quetzal, salvataggio automatico e ripresa della partita.
+18. [Sessione 6: estrazione dei testi](18-estrazione-testi.md): il comando `--strings`, il formato di `strings_<lingua>.json` e come aggiungere una lingua.
 
 ## Flusso di lavoro
 

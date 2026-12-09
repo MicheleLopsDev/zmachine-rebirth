@@ -94,7 +94,7 @@ L'estrattore è un target JVM desktop con un `main`, lanciato da Android Studio 
 
 | File | Contenuto | Dove finisce |
 | --- | --- | --- |
-| `catalog-local/strings.json` | Indirizzo, tipo e testo inglese di ogni stringa | Solo in locale, escluso dal repo |
+| `games/<gioco>/catalog/strings_en.json` | Indirizzo, tipo e testo inglese di ogni stringa ([sessione 6](18-estrazione-testi.md)) | Solo in locale, escluso dal repo |
 | `common/game.json` | Versione, release, serial, checksum | Repo |
 | `common/strings-index.json` | Indirizzi con tipo e routine di provenienza, senza testo | Repo |
 | `common/objects.json` | Numero oggetto, tipo, parole del dizionario collegate | Repo |

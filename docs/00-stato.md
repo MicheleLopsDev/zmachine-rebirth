@@ -1,13 +1,13 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** sessione 5 implementata: Zork I giocabile su Android, con salvataggi e ripresa della partita
+**Fase attuale:** sessione 6 implementata: estrazione pubblica dei testi per tradurre in qualsiasi lingua
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
 ## In breve
 
-La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e libreria) sono completate. Con la sessione 3 l'interprete Z-Machine v3 fa giocare Zork I in console (`tools-extractor --play`) e con la sessione 4 lo stesso codice gira nell'app Android: si importa lo zip dal telefono e si gioca in inglese. Con la sessione 5 funzionano `save` e `restore` (Quetzal), la partita si salva da sola dopo ogni comando e l'app riapre l'ultima partita. Mancano traduzione ed estrattore completo.
+La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e libreria) sono completate. Con la sessione 3 l'interprete Z-Machine v3 fa giocare Zork I in console (`tools-extractor --play`) e con la sessione 4 lo stesso codice gira nell'app Android: si importa lo zip dal telefono e si gioca in inglese. Con la sessione 5 funzionano `save` e `restore` (Quetzal), la partita si salva da sola dopo ogni comando e l'app riapre l'ultima partita. Con la sessione 6 il comando `tools-extractor --strings` estrae tutti i testi in `strings_en.json`, da cui chiunque può creare una traduzione. Mancano l'uso delle traduzioni nell'interprete, mappa e grammatica.
 
 ## Fatto
 
@@ -44,6 +44,8 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-09 | Sessione 4: app Android con importazione dal telefono, libreria e schermata di gioco | [Sessione 4](16-sessione-4-android.md) |
 | 2026-12-09 | Sessioni 3 e 4 verificate sul PC, app installata sul telefono del maintainer, pubblicate su GitHub | [Sessione 4](16-sessione-4-android.md) |
 | 2026-12-09 | Sessione 5: salvataggi Quetzal, salvataggio automatico, ripresa dell'ultima partita; 50 test | [Sessione 5](17-sessione-5-salvataggi.md) |
+| 2026-12-09 | Sessione 5 verificata sul PC, installata sul telefono e pubblicata su GitHub | [Sessione 5](17-sessione-5-salvataggi.md) |
+| 2026-12-09 | Sessione 6: disassemblatore v3, estrazione dei testi (`--strings`, 1.743 testi di Zork I), guida per aggiungere una lingua; 58 test | [Estrazione dei testi](18-estrazione-testi.md) |
 
 ## In corso
 
@@ -51,14 +53,16 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | --- | --- | --- |
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
 | Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
+| Lettura di `strings_en.json` e scelta del metodo di traduzione | Maintainer | Vedi [Estrazione dei testi](18-estrazione-testi.md#4-come-aggiungere-una-lingua) |
 
 ## Prossimi passi
 
 1. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 2. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I.
-3. Estrattore completo: disassemblatore, mappa, grammatica.
-4. Traduzione italiana.
-5. Interfaccia più curata (fase 9): più spazi di salvataggio, tema, dimensione del testo.
+3. Sostituzione dei testi tradotti nell'interprete, per indirizzo, con ritorno all'inglese.
+4. Traduzione italiana: bozza, revisione, oggetti con genere e numero, modelli di frase.
+5. Estrattore completo: mappa e grammatica.
+6. Interfaccia più curata (fase 9): più spazi di salvataggio, tema, dimensione del testo.
 
 ## Decisioni aperte
 
@@ -77,9 +81,9 @@ L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.m
 | 1 | Header e memoria | Fatta |
 | 2 | Abbreviazioni e Z-string | Fatta (sessione 3) |
 | 3 | Albero oggetti e dizionario | Fatta (sessione 3) |
-| 4 | Disassemblatore e stringhe in linea | Da iniziare |
+| 4 | Disassemblatore e stringhe in linea | Fatta (sessione 6) |
 | 5 | Mappa delle uscite e grammatica | Da iniziare |
-| 6 | Esportazione e strumento desktop | Da iniziare |
+| 6 | Esportazione e strumento desktop | In corso (`strings_en.json` fatto) |
 | 7 | Analisi delle risorse (nessun codice) | Da iniziare |
 | 8 | Esecuzione istruzioni, turno, undo, salvataggi | In corso (istruzioni e salvataggi fatti, manca undo) |
 | 9 | Interfaccia | In corso (prima versione semplice su Android) |

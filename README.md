@@ -118,7 +118,7 @@ Il progetto è nella fase di analisi. Le proposte sono benvenute tramite *issue*
 
 Il progetto è portato avanti da una sola persona, a costo zero: ogni risorsa (illustrazioni, icone, audio) deve essere gratuita e libera. Chi vuole contribuire con asset propri sotto licenza libera è il benvenuto.
 
-Le traduzioni in nuove lingue saranno il modo più semplice per contribuire: aggiungere una lingua vorrà dire aggiungere una cartella di file, senza toccare il codice.
+Le traduzioni in nuove lingue saranno il modo più semplice per contribuire: aggiungere una lingua vorrà dire aggiungere una cartella di file, senza toccare il codice. Il comando `tools-extractor --strings` estrae già tutti i testi dal tuo file del gioco: vedi [Come aggiungere una lingua](docs/18-estrazione-testi.md#4-come-aggiungere-una-lingua).
 
 ## Licenza
 

@@ -89,7 +89,7 @@ Il testo inglese estratto dal file commerciale **non si pubblica** nel repositor
 
 ## 5. Flusso di lavoro di un traduttore
 
-1. Esegue il tool di estrazione sul proprio file di gioco: ottiene il catalogo locale con il testo inglese.
+1. Esegue `tools-extractor --strings` sul proprio file di gioco: ottiene `strings_en.json` con il testo inglese (vedi [Estrazione dei testi](18-estrazione-testi.md)).
 2. Prepara una bozza delle stringhe, anche con una traduzione automatica, partendo dal riferimento del sorgente MIT.
 3. Rivede tutto a mano.
 4. Compila gli oggetti con nome e tratti grammaticali.
