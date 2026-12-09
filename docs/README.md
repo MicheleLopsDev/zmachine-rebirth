@@ -13,6 +13,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 7. [Distribuzione](07-distribuzione.md): Play Store, itch.io, costi, requisiti, GPLv3 negli store.
 8. [Modalità di gioco](08-modalita-di-gioco.md): classica e migliorata, cosa c'è in ciascuna.
 9. [Giochi supportati](09-giochi-supportati.md): versioni supportate, impronte SHA-256, verifica ed estrazione.
+10. [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md): cosa contiene lo zip, cosa si usa, cosa si scarta, cosa serve per leggerlo.
 
 ## Flusso di lavoro
 

@@ -39,6 +39,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | Profondità dell'analisi del codice | Disassemblatore; decompilatore verso uno pseudo-ZIL | Disassemblatore |
 | Formato dei file | JSON con kotlinx.serialization; `Properties` dove bastano coppie chiave-valore; YAML | JSON per i pacchetti (strutture annidate), `Properties` per impostazioni e metadati semplici |
 | Allineamento con il sorgente MIT | Manuale; automatico per somiglianza | Manuale all'inizio, automatico dopo |
+| Dove leggere zip e SHA-256 | `expect`/`actual` in `:content-pack` con la libreria standard Java; Okio; solo in estrattore e app | `expect`/`actual` (vedi [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md#4-cosa-servirà-per-leggere-larchivio)) |
 | Release supportate per Zork II e III | Una per gioco; tutte quelle disponibili | Una per gioco, come per Zork I |
 | Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |
 | Lingua del README | Italiano; inglese; entrambi | Da decidere |
