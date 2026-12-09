@@ -1,6 +1,7 @@
 # Versioni stabili e collaudate, non per forza le ultime (vedi docs/06-stile-del-codice.md).
 # Compose Multiplatform resta alla 1.11: la 1.12 porta androidx.compose 1.12, che richiede compileSdk 37.
 # kotlinx-serialization 1.12 è la prima versione stabile fatta per Kotlin 2.4; la 1.13 è uscita da meno di un mese.
+# Apache Commons CSV 1.14.1 (luglio 2025) legge e scrive il foglio di traduzione, solo nei tool per PC.
 # AGP 9.2 richiede Gradle 9.4.1 o superiore e JDK 17 o superiore.
 [versions]
 agp = "9.2.1"
@@ -8,6 +9,7 @@ kotlin = "2.4.21"
 compose-multiplatform = "1.11.1"
 androidx-activity = "1.13.0"
 kotlinx-serialization = "1.12.0"
+commons-csv = "1.14.1"
 
 android-compileSdk = "36"
 android-targetSdk = "36"
@@ -18,6 +20,7 @@ androidx-activity-compose = { module = "androidx.activity:activity-compose", ver
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+commons-csv = { module = "org.apache.commons:commons-csv", version.ref = "commons-csv" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 
 [plugins]

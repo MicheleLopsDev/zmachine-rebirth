@@ -28,7 +28,11 @@ class ZorkOneStringsTest {
         assertEquals(513, byKind.getValue(StringKind.PRINT_RET).size)
         assertEquals(385, byKind.getValue(StringKind.HIGH).size)
 
-        assertTrue(byKind.getValue(StringKind.OBJECT).any { it.text == "West of House" })
+        val westOfHouse = byKind.getValue(StringKind.OBJECT).single { it.text == "West of House" }
+        assertEquals("nome di stanza", westOfHouse.context)
+        // "The " da solo è un pezzo di frase: il contesto deve dire che segue il nome di un oggetto.
+        assertTrue(byKind.getValue(StringKind.PRINT).any { it.text == "The " && it.context.startsWith("{QUESTO} + <oggetto>") })
+        assertTrue(byKind.getValue(StringKind.HIGH).any { it.context == "testo di: basket" })
         assertTrue(byKind.getValue(StringKind.HIGH).any { "Flood Control Dam #3" in it.text })
         assertTrue(byKind.getValue(StringKind.PRINT).any { it.text == "I don't know the word \"" })
     }

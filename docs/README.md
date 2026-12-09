@@ -22,6 +22,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 16. [Sessione 4: Zork I su Android](16-sessione-4-android.md): importazione dal telefono e schermata di gioco.
 17. [Sessione 5: salvataggi](17-sessione-5-salvataggi.md): Quetzal, salvataggio automatico e ripresa della partita.
 18. [Sessione 6: estrazione dei testi](18-estrazione-testi.md): il comando `--strings`, il formato di `strings_<lingua>.json` e come aggiungere una lingua.
+19. [Sessione 7: foglio di traduzione](19-foglio-di-traduzione.md): CSV per Google Fogli con contesto, bozza automatica e rilettura in `strings_<lingua>.json`.
 
 ## Flusso di lavoro
 

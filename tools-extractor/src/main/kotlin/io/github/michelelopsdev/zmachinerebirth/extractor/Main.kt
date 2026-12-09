@@ -4,6 +4,7 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.ImportResult
 import io.github.michelelopsdev.zmachinerebirth.contentpack.RejectReason
 import io.github.michelelopsdev.zmachinerebirth.contentpack.buildCatalog
+import io.github.michelelopsdev.zmachinerebirth.contentpack.catalogFromJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.catalogToJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
@@ -25,6 +26,8 @@ fun main(args: Array<String>) {
         args.size == 2 && args[0] == "--list" -> printLibrary(GameLibrary(args[1]))
         args.size == 2 && args[0] == "--play" -> play(checkGame(args[1]))
         args.size == 3 && args[0] == "--strings" -> exportStrings(checkGame(args[1]), File(args[2]))
+        args.size == 3 && args[0] == "--export-csv" -> exportSheet(File(args[1]), File(args[2]))
+        args.size == 5 && args[0] == "--import-csv" -> importSheet(File(args[1]), File(args[2]), args[3], File(args[4]))
         else -> {
             println("Uso:")
             println("  tools-extractor <zip o file della storia>                 verifica il gioco")
@@ -32,6 +35,9 @@ fun main(args: Array<String>) {
             println("  tools-extractor --list <cartella>                         mostra la libreria")
             println("  tools-extractor --play <zip o file della storia>          gioca in console")
             println("  tools-extractor --strings <zip o file della storia> <file .json>  estrae i testi inglesi")
+            println("  tools-extractor --export-csv <strings_en.json> <foglio.csv>     crea il foglio di traduzione")
+            println("  tools-extractor --import-csv <strings_en.json> <foglio.csv> <lingua> <strings_xx.json>")
+            println("                                                            rilegge il foglio tradotto")
             exitProcess(1)
         }
     }
@@ -90,6 +96,34 @@ private fun exportStrings(game: ImportResult.Valid, output: File) {
     println("  parole      ${strings.sumOf { it.text.split(Regex("\\s+")).count { word -> word.isNotEmpty() } }}")
     println("  caratteri   ${strings.sumOf { it.text.length }}")
     println("Scritto ${output.absolutePath} (${output.length() / 1024} KB)")
+}
+
+private fun exportSheet(catalogFile: File, output: File) {
+    val catalog = catalogFromJson(readExisting(catalogFile))
+    output.absoluteFile.parentFile?.mkdirs()
+    output.bufferedWriter().use { writeSheet(catalog, it) }
+    println("Foglio con ${catalog.strings.size} testi: ${output.absolutePath}")
+}
+
+private fun importSheet(catalogFile: File, sheet: File, language: String, output: File) {
+    val original = catalogFromJson(readExisting(catalogFile))
+    // Excel salva il CSV con un segno di codifica (BOM) all'inizio, che rovinerebbe il nome della prima colonna.
+    val text = readExisting(sheet).removePrefix("\uFEFF")
+    val result = readSheet(original, text.reader(), language)
+    output.absoluteFile.parentFile?.mkdirs()
+    output.writeText(catalogToJson(result.catalog))
+    println("Tradotti e rivisti: ${result.translated}")
+    println("Solo bozza:         ${result.fromDraft}")
+    println("Ancora in inglese:  ${result.missing}")
+    println("Scritto ${output.absolutePath}")
+}
+
+private fun readExisting(file: File): String {
+    if (!file.isFile) {
+        println("File non trovato: ${file.absolutePath}")
+        exitProcess(1)
+    }
+    return file.readText()
 }
 
 private fun printLibrary(library: GameLibrary) {

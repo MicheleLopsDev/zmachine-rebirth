@@ -38,7 +38,7 @@ Alla fine il comando stampa un riepilogo. Per Zork I release 88:
     "checksum": "a129",
     "language": "en",
     "strings": [
-        { "address": "1c1f", "kind": "object", "text": "West of House", "objectNumber": 180 },
+        { "address": "1c1f", "kind": "object", "text": "West of House", "objectNumber": 180, "context": "nome di stanza" },
         { "address": "5ffc", "kind": "print", "text": "Nothing happens." },
         { "address": "600b", "kind": "print", "text": "I don't know the word \"" }
     ]
@@ -53,6 +53,7 @@ Alla fine il comando stampa un riepilogo. Per Zork I release 88:
 | `kind` | Dove si trova il testo (vedi sotto) |
 | `text` | Il testo |
 | `objectNumber` | Solo per i nomi degli oggetti e delle stanze |
+| `context` | Aiuto per chi traduce, aggiunto nella sessione 7 (vedi [Foglio di traduzione](19-foglio-di-traduzione.md#3-il-contesto)) |
 
 I quattro tipi:
 
@@ -75,7 +76,7 @@ I quattro tipi:
 
 1. Procurati la versione supportata del gioco ([Giochi supportati](09-giochi-supportati.md)) e mettila in `games/`.
 2. Lancia `--strings` e ottieni `strings_en.json`.
-3. Copialo in `strings_<lingua>.json` (per esempio `strings_es.json`) e cambia `"language"`.
+3. Il modo più comodo è il [foglio di traduzione](19-foglio-di-traduzione.md). In alternativa copialo in `strings_<lingua>.json` (per esempio `strings_es.json`) e cambia `"language"`.
 4. Traduci solo i campi `"text"`. Non toccare `address`, `kind` e `objectNumber`.
 5. Lascia invariato un testo che non vuoi o non sai ancora tradurre: l'interprete mostrerà l'originale.
 

@@ -31,6 +31,7 @@
 | `<lingua>/strings.json`, `objects.json`, `templates.json`, `input.json` | Testo tradotto e regole della lingua | `packs/<gioco>/<lingua>/` | Da fare |
 | `strings_en.json` | Testo inglese estratto dal file commerciale ([formato](18-estrazione-testi.md#2-il-formato-del-file)) | Solo in locale, in `games/<gioco>/catalog/`, escluso da git | Fatto (sessione 6) |
 | `strings_<lingua>.json` | Copia tradotta di `strings_en.json`, stessi indirizzi | Per ora in locale | Formato fatto (sessione 6) |
+| `<gioco>-<lingua>.csv` | Foglio di traduzione, non è una risorsa dell'app ma uno strumento di lavoro ([formato](19-foglio-di-traduzione.md#2-le-colonne)) | Solo in locale, in `games/<gioco>/catalog/` | Fatto (sessione 7) |
 
 ## 3. Come si leggono
 

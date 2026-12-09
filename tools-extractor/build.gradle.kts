@@ -17,6 +17,8 @@ kotlin {
 
 dependencies {
     implementation(project(":content-pack"))
+    implementation(libs.commons.csv)
+    testImplementation(libs.kotlin.test)
 }
 
 application {

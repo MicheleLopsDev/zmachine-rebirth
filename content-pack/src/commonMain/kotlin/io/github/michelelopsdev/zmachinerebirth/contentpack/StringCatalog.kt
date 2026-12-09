@@ -25,6 +25,8 @@ data class CatalogString(
     val text: String,
     // Solo per i nomi degli oggetti.
     val objectNumber: Int? = null,
+    // Aiuto per chi traduce: i testi stampati vicino, o se l'oggetto è una stanza.
+    val context: String? = null,
 )
 
 private val catalogJson = Json {
@@ -45,6 +47,7 @@ fun buildCatalog(game: SupportedGame, strings: List<StoryString>, language: Stri
                 kind = string.kind.name.lowercase(),
                 text = string.text,
                 objectNumber = if (string.objectNumber > 0) string.objectNumber else null,
+                context = string.context.ifEmpty { null },
             )
         },
     )

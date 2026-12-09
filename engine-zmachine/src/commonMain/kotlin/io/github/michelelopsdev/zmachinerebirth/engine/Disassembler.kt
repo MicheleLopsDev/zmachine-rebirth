@@ -13,6 +13,7 @@ class Instruction(
     val count: OperandCount,
     val number: Int,
     val operands: List<Int>,
+    val operandTypes: List<Int>,
     // Dove salta l'istruzione, se è un salto o un ramo verso un'altra istruzione.
     val target: Int?,
     // Il testo scritto subito dopo print e print_ret, con il suo indirizzo.
@@ -99,7 +100,7 @@ fun decodeInstruction(story: ByteArray, address: Int, abbreviations: Int): Instr
         text = decoded.text
         current = decoded.nextAddress
     }
-    return Instruction(address, count, number, operands, target, textAddress, text, current)
+    return Instruction(address, count, number, operands, types, target, textAddress, text, current)
 }
 
 // Le tabelle delle istruzioni della versione 3 che salvano un risultato o hanno un ramo (§14).
