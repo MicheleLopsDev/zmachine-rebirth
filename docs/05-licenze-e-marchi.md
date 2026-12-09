@@ -28,7 +28,7 @@ Le versioni nel repository sono build "final-dev", non le release vendute da Inf
 | Regola | Perché |
 | --- | --- |
 | Nessun file di gioco nel repository o nell'app | Le release commerciali non sono libere |
-| Nessun download automatico né link diretto ai file di gioco | La responsabilità del file resta a chi lo scarica |
+| Nessun download automatico né link diretto ai file commerciali; ammessi i link ai negozi (GOG, Steam), ai sorgenti MIT e alla home di Internet Archive | La responsabilità del file resta a chi lo scarica |
 | Il testo inglese estratto dal file commerciale resta in locale | È testo del gioco commerciale |
 | Le traduzioni si basano sul testo del sorgente MIT | È testo liberamente utilizzabile |
 | "Zork" non compare nel nome né nel logo del progetto | È un marchio |

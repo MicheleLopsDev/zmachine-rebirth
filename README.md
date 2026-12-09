@@ -27,9 +27,31 @@ I primi giochi supportati sono **Zork I, II e III** (Z-Machine versione 3).
 
 Questo progetto **non include nessun file di gioco**. Contiene solo l'interprete, gli strumenti e i pacchetti di traduzione.
 
-Per giocare devi procurarti il file originale (per esempio da Internet Archive) e caricarlo nell'app. Verificare di poter usare quel file è responsabilità di chi lo scarica.
+Per giocare devi procurarti il file originale e caricarlo nell'app: vedi [Dove trovare i giochi originali](#dove-trovare-i-giochi-originali).
 
 "Zork" è un marchio dei rispettivi proprietari. Z-Machine Rebirth è un progetto indipendente, non affiliato né approvato da loro. Dettagli in [Licenze e marchi](docs/05-licenze-e-marchi.md).
+
+## Dove trovare i giochi originali
+
+Z-Machine Rebirth non include file di gioco: devi procurarti tu il file della storia (il cosiddetto *story file*, con estensione `.z3`, oppure `.DAT` nelle vecchie versioni per DOS). Le strade possibili sono queste, in ordine di sicurezza legale.
+
+### 1. Comprare la versione commerciale (consigliato)
+
+*The Zork Anthology* (Zork I, II, III, Beyond Zork, Zork Zero, Planetfall) è in vendita su [GOG](https://www.gog.com/en/game/the_zork_anthology) e su [Steam](https://store.steampowered.com/app/570580). Contiene le versioni originali per DOS: dentro la cartella di ogni gioco c'è il file della storia da caricare nell'app.
+
+### 2. Compilare il sorgente libero
+
+Microsoft ha rilasciato nel 2025 il codice sorgente di Zork I, II e III sotto licenza MIT, nei repository [historicalsource/zork1](https://github.com/historicalsource/zork1), [zork2](https://github.com/historicalsource/zork2) e [zork3](https://github.com/historicalsource/zork3). Puoi compilarlo con [ZILF](https://www.ifwiki.org/ZILF) e ottenere un file `.z3` del tutto libero.
+
+Attenzione: sono versioni di sviluppo finali, non identiche a quelle vendute all'epoca. I pacchetti di traduzione sono legati a una release precisa, quindi controlla quali release supporta ogni pacchetto.
+
+### 3. Internet Archive
+
+Su [Internet Archive](https://archive.org) si trovano copie delle versioni originali, scaricabili gratuitamente. Ricorda però che "scaricabile gratis" non vuol dire "libero": le release commerciali non sono coperte dalla licenza MIT e restano dei rispettivi proprietari. Verificare di poterle usare è responsabilità di chi le scarica. Per questo il progetto non mette link diretti a quei file e l'app non li scarica.
+
+### Quale release ti serve
+
+L'app riconosce il gioco da release, serial e checksum. L'elenco delle release supportate da ogni pacchetto di traduzione sarà in [Stato del progetto](docs/00-stato.md) appena fissato.
 
 ## Piattaforme
 

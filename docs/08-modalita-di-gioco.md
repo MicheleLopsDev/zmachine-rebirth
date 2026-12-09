@@ -31,6 +31,8 @@ Anche in modalità classica restano gli aspetti pratici necessari su un telefono
 
 ## 2. Effetti sull'architettura
 
+- **Una sola app**: la modalità si sceglie quando si inizia una nuova partita. Niente product flavor né APK separati.
+
 - **Motore e pacchetti invariati**: `:engine-zmachine` e `:content-pack` non sanno nulla delle modalità.
 - **Solo `:shared-ui` cambia**: la modalità decide quali parti dell'interfaccia mostrare.
 - **La modalità è legata alla partita**: si salva insieme al salvataggio, così riprendendo una partita si ritrova la stessa modalità.
@@ -40,7 +42,6 @@ Anche in modalità classica restano gli aspetti pratici necessari su un telefono
 
 | Domanda | Opzioni | Raccomandazione |
 | --- | --- | --- |
-| Come si implementano le due modalità | Una sola app con la scelta della modalità a inizio partita; una sola app con un interruttore nelle impostazioni; due app separate (product flavor) | Una sola app, scelta a inizio partita: un solo APK, un solo codice, nessuna configurazione Gradle in più |
 | Si può cambiare modalità durante una partita | Mai; solo da classica a migliorata; sempre | Sempre, dalle impostazioni della partita |
 | La traduzione è disponibile in classica | Sì, è accessibilità e non un aiuto; no, solo testo originale | Sì: la lingua è una scelta a parte, non un aiuto al gioco |
 | Classica con l'aspetto di un terminale d'epoca | Sì (caratteri monospaziati, colori fissi); no, aspetto neutro | Sì, con caratteri e colori semplici e liberi |
