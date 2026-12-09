@@ -39,11 +39,12 @@ Il primo obiettivo è la trilogia di Zork (Z-Machine versione 3). Il motore rest
 
 Pacchetto base del codice: `io.github.michelelopsdev.zmachinerebirth`.
 
-Le parti specifiche per piattaforma sono solo tre e si risolvono con `expect`/`actual`. Android e PC girano entrambi sulla JVM, quindi le impostazioni usano lo stesso meccanismo: un file `Properties` nella cartella privata dell'app.
+Le parti specifiche per piattaforma sono poche e si risolvono con `expect`/`actual`. Android e PC girano entrambi sulla JVM, quindi le impostazioni usano lo stesso meccanismo: un file `Properties` nella cartella privata dell'app. La verifica dei file di gioco (SHA-256, estrazione dallo zip, controllo dell'header) è invece tutta in codice comune, in `:content-pack`: la piattaforma consegna solo i byte del file scelto (vedi [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md#4-cosa-servirà-per-leggere-larchivio)).
 
 | Funzione | Android | PC |
 | --- | --- | --- |
-| Scelta del file di gioco | Storage Access Framework | Finestra di selezione file |
+| Scelta del file di gioco (zip o storia) | Storage Access Framework: memoria interna e scheda SD, senza permessi | Finestra di selezione file |
+| SHA-256 e lettura zip | `MessageDigest` e `ZipInputStream` | Uguale ad Android |
 | Audio | API audio Android | Audio JVM |
 | Impostazioni | File `Properties` standard di Java | File `Properties` standard di Java |
 

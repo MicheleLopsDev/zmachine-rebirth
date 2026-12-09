@@ -6,6 +6,8 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Data | Decisione | Motivo |
 | --- | --- | --- |
+| 2026-12-09 | Verifica ed estrazione dei file di gioco in codice comune (`:content-pack`); solo la scelta del file è per piattaforma (Android: memoria interna o SD; Windows: file system) | Stesso comportamento su Android e PC |
+| 2026-12-09 | Lettura di zip e SHA-256 con `expect`/`actual` in `:content-pack`, usando solo la libreria standard Java | Nessuna dipendenza esterna; il doppione tra Android e PC è di poche righe |
 | 2026-12-09 | Zork I supportato: elemento Internet Archive `msdos_Zork_I_-_The_Great_Underground_Empire_1980` (release 88, serial 840726), citato per nome senza link | Versione scelta dal maintainer e facile da reperire |
 | 2026-12-09 | Verifica con SHA-256 dello zip e del file della storia; si estrae solo il file della storia, mai i programmi DOS | Integrità del file e sicurezza |
 | 2026-12-09 | Modalità implementate in una sola app: si sceglie a inizio partita e si può cambiare dalle impostazioni della partita | Un solo codice e un solo APK; la modalità si salva con la partita |
@@ -39,7 +41,6 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | Profondità dell'analisi del codice | Disassemblatore; decompilatore verso uno pseudo-ZIL | Disassemblatore |
 | Formato dei file | JSON con kotlinx.serialization; `Properties` dove bastano coppie chiave-valore; YAML | JSON per i pacchetti (strutture annidate), `Properties` per impostazioni e metadati semplici |
 | Allineamento con il sorgente MIT | Manuale; automatico per somiglianza | Manuale all'inizio, automatico dopo |
-| Dove leggere zip e SHA-256 | `expect`/`actual` in `:content-pack` con la libreria standard Java; Okio; solo in estrattore e app | `expect`/`actual` (vedi [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md#4-cosa-servirà-per-leggere-larchivio)) |
 | Release supportate per Zork II e III | Una per gioco; tutte quelle disponibili | Una per gioco, come per Zork I |
 | Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |
 | Lingua del README | Italiano; inglese; entrambi | Da decidere |

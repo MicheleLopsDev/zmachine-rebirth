@@ -60,20 +60,27 @@ Ogni parte del file si legge seguendo *The Z-Machine Standards Document* 1.1, la
 
 ## 4. Cosa servirà per leggere l'archivio
 
-Due operazioni, entrambe con la libreria standard Java, già presente su Android e su PC, senza librerie esterne:
+La verifica e l'estrazione sono **codice comune**: lo stesso per Android e per Windows (e in seguito per gli altri PC). Cambia solo il modo in cui l'utente sceglie il file.
 
-- **Impronta SHA-256** di zip e storia: `java.security.MessageDigest`.
-- **Lettura dello zip**: `java.util.zip.ZipInputStream`, leggendo solo la voce `zork1/data/zork1.dat`.
+### Il flusso
 
-Domanda aperta: dove mettere questo codice, perché `commonMain` non vede le classi Java.
+1. **Scelta del file (specifica per piattaforma)**: l'utente sceglie lo zip, oppure il file della storia già estratto.
+    - Android: selettore di sistema (Storage Access Framework). Mostra sia la memoria interna sia la scheda SD, e non richiede permessi di archiviazione su nessuna versione di Android supportata.
+    - Windows e altri PC: finestra di selezione file del sistema operativo.
+    - In entrambi i casi la piattaforma consegna al codice comune **solo i byte del file** (`ByteArray`) e il suo nome.
+2. **Verifica ed estrazione (comune, `:content-pack`)**: impronta SHA-256 dello zip, lettura della sola voce `zork1/data/zork1.dat`, impronta della storia, controllo di versione, release, serial e checksum (con la lunghezza dell'header). Restituisce il file della storia oppure un errore chiaro.
+3. **Avvio del gioco (comune, `:engine-zmachine`)**: il motore riceve i byte della storia già verificati.
 
-| Opzione | Come funziona | Pro e contro |
-| --- | --- | --- |
-| A. Due piccole funzioni `expect`/`actual` in `:content-pack` | La stessa decina di righe in `jvmMain` e `androidMain` | Semplice, nessuna libreria; un piccolo doppione |
-| B. Libreria Okio | Okio ha SHA-256 e lettura zip in Kotlin Multiplatform | Niente doppioni, ma una dipendenza in più |
-| C. Solo nell'estrattore e nell'app | Ognuno verifica per conto suo | Nessun codice condiviso, ma la logica di verifica si sdoppia |
+### Le due sole funzioni di piattaforma
 
-Raccomandazione: **A**, coerente con la regola "meccanismi standard quando bastano".
+Tutta la logica del passo 2 sta in `commonMain`. Le uniche due operazioni che `commonMain` non può fare da solo sono il calcolo dello SHA-256 e la lettura di una voce dello zip, perché le classi Java non sono visibili lì. Per queste ci sono due funzioni `expect`/`actual`, scelte in [Decisioni](01-decisioni.md):
+
+| Funzione comune | Android e PC (`actual`) |
+| --- | --- |
+| Calcola lo SHA-256 di un `ByteArray` | `java.security.MessageDigest` |
+| Legge una voce di uno zip dato il percorso | `java.util.zip.ZipInputStream` |
+
+Le due implementazioni `actual` sono identiche su Android e su PC, perché entrambe girano sulla JVM: poche righe, nessuna libreria esterna.
 
 ## 5. Cosa ci dice per il resto del progetto
 

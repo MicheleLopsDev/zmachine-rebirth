@@ -32,7 +32,7 @@ Da definire, con lo stesso procedimento.
 
 ## 2. Verifica e estrazione
 
-Il controllo avviene nell'estrattore e nell'app, sempre in quest'ordine:
+Il controllo è codice comune (`:content-pack`), identico su Android e PC, e lo usano sia l'estrattore sia l'app. Avviene sempre in quest'ordine:
 
 1. **Impronta dell'archivio**: si calcola lo SHA-256 dello zip e lo si confronta con la tabella. Se combacia, l'archivio è identico a quello di riferimento.
 2. **Estrazione mirata**: dallo zip si legge **solo** il file della storia, al percorso indicato. Nessun altro file viene estratto o eseguito.
