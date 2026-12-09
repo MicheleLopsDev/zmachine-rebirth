@@ -9,6 +9,22 @@ Il primo strumento del progetto è un **estrattore in Kotlin** (`:tools-extracto
 - Perimetro iniziale: Zork I, II e III, tutti Z-Machine v3.
 - L'estrattore usa gli stessi lettori del motore (header, Z-string, oggetti, dizionario): ciò che si scrive per i tool si ritrova nell'interprete.
 
+## Dove mettere i file di gioco
+
+I file scaricati vanno nella cartella `games/` del progetto, che git ignora (tranne il suo `LEGGIMI.md`):
+
+```
+games/
+├── LEGGIMI.md
+├── zork1/
+│   ├── originale/   ← quello che hai scaricato, così com'è (zip, immagini disco, manuali)
+│   └── story/       ← solo il file della storia estratto (.z3 o .DAT)
+├── zork2/
+└── zork3/
+```
+
+L'estrattore riceve come argomento il percorso del file in `story/` e scrive i suoi risultati in `catalog-local/`, anch'esso ignorato.
+
 ## 2. Cosa contiene un file .z3 e cosa estrarre
 
 Tutto si raggiunge dai puntatori dell'header (primi 64 byte), tranne la grammatica dei verbi, che è una convenzione di Infocom senza puntatore standard.

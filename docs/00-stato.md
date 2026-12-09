@@ -28,6 +28,7 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 | 2026-12-09 | Fase 0 verificata: build, test e APK di debug funzionanti; repository pubblicato su GitHub | [README](../README.md) |
 | 2026-12-09 | Analisi delle due modalità di gioco (classica e migliorata): una sola app, scelta a inizio partita | [Modalità di gioco](08-modalita-di-gioco.md) |
 | 2026-12-09 | Sezione del README su dove trovare i giochi originali | [README](../README.md#dove-trovare-i-giochi-originali) |
+| 2026-12-09 | Cartella locale `games/` per i file di gioco scaricati, esclusa da git | [Tool di estrazione](04-tool-di-estrazione.md) |
 
 ## In corso
 
