@@ -11,6 +11,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 5. [Licenze e marchi](05-licenze-e-marchi.md): cosa è libero, cosa no, e le regole che ne derivano.
 6. [Stile del codice](06-stile-del-codice.md): codice da esempio per chi inizia con Kotlin, pochi commenti, solo dove servono.
 7. [Distribuzione](07-distribuzione.md): Play Store, itch.io, costi, requisiti, GPLv3 negli store.
+8. [Modalità di gioco](08-modalita-di-gioco.md): classica e migliorata, cosa c'è in ciascuna.
 
 ## Flusso di lavoro
 

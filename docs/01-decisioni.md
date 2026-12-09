@@ -6,6 +6,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Data | Decisione | Motivo |
 | --- | --- | --- |
+| 2026-12-09 | Due modalità di gioco: classica (fedele, minimo di aiuti) e migliorata (tutte le migliorie) | Rispettare chi vuole l'esperienza originale e offrire comodità a chi le preferisce |
 | 2026-12-09 | Distribuzione gratuita: APK sul Play Store, versione PC su itch.io | Raggiungere più giocatori possibile senza costi per loro |
 | 2026-12-09 | Risorse da archivi open source; generate con l'IA solo se non si trova nulla | Massima libertà di licenza a costo zero |
 | 2026-12-09 | Dopo i tool e l'estrazione, una fase di sola analisi su quali risorse servono e come ottenerle, prima del codice del gioco | Decidere con i dati estratti, non a priori |
@@ -29,6 +30,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Scelta | Opzioni | Raccomandazione |
 | --- | --- | --- |
+| Implementazione delle modalità di gioco | Una app con scelta a inizio partita; una app con interruttore nelle impostazioni; due app (product flavor) | Una app, scelta a inizio partita (vedi [Modalità di gioco](08-modalita-di-gioco.md)) |
 | Account Play Store (25 dollari una tantum) | Pagarlo; pubblicare solo su F-Droid, GitHub e itch.io | Da decidere: è l'unica spesa prevista oltre all'abbonamento |
 | Pubblicazione anche su F-Droid | Sì; no | Sì, se le dipendenze restano tutte open source |
 | Dove gira l'estrattore | Strumento desktop da Android Studio; schermata di debug nell'app; entrambi | Strumento desktop |

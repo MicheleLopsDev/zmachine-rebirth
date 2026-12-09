@@ -19,6 +19,8 @@ Z-Machine Rebirth è un interprete *clean-room* della Z-Machine, la macchina vir
 - **undo** di più mosse e salvataggi a slot;
 - **illustrazioni e audio facoltativi** da fonti libere (CC0 o pubblico dominio).
 
+Si può giocare in due modalità: **classica**, fedele all'originale con il minimo di aiuti, oppure **migliorata**, con tutte le novità elencate sopra. Dettagli in [Modalità di gioco](docs/08-modalita-di-gioco.md).
+
 I primi giochi supportati sono **Zork I, II e III** (Z-Machine versione 3).
 
 ## Cosa NON contiene
@@ -75,6 +77,7 @@ Dettagli in [Architettura](docs/02-architettura.md).
 | [Licenze e marchi](docs/05-licenze-e-marchi.md) | Cosa è libero, cosa no, e cosa ne consegue |
 | [Stile del codice](docs/06-stile-del-codice.md) | Come scriviamo il codice e i commenti |
 | [Distribuzione](docs/07-distribuzione.md) | Dove e come verrà pubblicato, gratis |
+| [Modalità di gioco](docs/08-modalita-di-gioco.md) | Classica e migliorata |
 
 ## Contribuire
 

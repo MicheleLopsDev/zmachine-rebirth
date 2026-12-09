@@ -26,6 +26,7 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 | 2026-12-09 | Distribuzione gratuita (Play Store, itch.io) e regole di licenza degli asset | [Distribuzione](07-distribuzione.md), [Licenze e marchi](05-licenze-e-marchi.md) |
 | 2026-12-09 | Aggiunta la fase 7, analisi delle risorse a budget zero, prima del codice del gioco | [Architettura](02-architettura.md) |
 | 2026-12-09 | Fase 0 verificata: build, test e APK di debug funzionanti; repository pubblicato su GitHub | [README](../README.md) |
+| 2026-12-09 | Analisi delle due modalità di gioco (classica e migliorata) | [Modalità di gioco](08-modalita-di-gioco.md) |
 
 ## In corso
 
@@ -43,6 +44,7 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 
 L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.md#aperte). Le più urgenti:
 
+- come implementare le due modalità di gioco (una app con scelta a inizio partita, interruttore nelle impostazioni o due app);
 - quale release di Zork I, II e III supportare;
 - dove gira l'estrattore (desktop o anche nell'app);
 - lingua del README (italiano, inglese o entrambi);

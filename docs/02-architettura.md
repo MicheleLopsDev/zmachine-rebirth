@@ -67,6 +67,8 @@ L'audio, all'inizio, resta dentro `:shared-ui`. Diventa un modulo a sé solo se 
 
 ## 5. Controlli senza tastiera
 
+I controlli di questa sezione fanno parte della modalità **migliorata**; la modalità classica usa solo l'input testuale (vedi [Modalità di gioco](08-modalita-di-gioco.md)).
+
 ### Pad a frecce
 
 Le direzioni sono dieci, perché Zork usa molto le diagonali:
