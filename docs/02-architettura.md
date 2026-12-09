@@ -29,10 +29,15 @@ Il primo obiettivo è la trilogia di Zork (Z-Machine versione 3). Il motore rest
 
 | Modulo | Tipo | Responsabilità |
 | --- | --- | --- |
-| `:engine-zmachine` | Libreria KMP (`commonMain`) | Header, memoria, Z-string, abbreviazioni, albero oggetti, dizionario, esecuzione istruzioni v3, snapshot e undo, salvataggi Quetzal |
-| `:content-pack` | Libreria KMP (`commonMain`) | Riconoscimento del gioco (release, serial, checksum), lettura dei pacchetti, traduzione multilingua, mappa dei comandi, icone, illustrazioni, audio |
-| `:tools-extractor` | Target JVM desktop | Analisi del file di gioco ed esportazione del catalogo |
-| `:app` | Applicazione Compose Multiplatform | Selezione file, lettura librogame, pad a frecce, barra verbi, inventario, automap, note, salvataggi, impostazioni |
+| `:engine-zmachine` | Libreria KMP (target JVM e Android) | Header, memoria, Z-string, abbreviazioni, albero oggetti, dizionario, esecuzione istruzioni v3, snapshot e undo, salvataggi Quetzal |
+| `:content-pack` | Libreria KMP (target JVM e Android) | Riconoscimento del gioco (release, serial, checksum), lettura dei pacchetti, traduzione multilingua, mappa dei comandi, icone, illustrazioni, audio |
+| `:shared-ui` | Libreria KMP con Compose Multiplatform | Tutta l'interfaccia: lettura librogame, pad a frecce, barra verbi, inventario, automap, note, salvataggi, impostazioni |
+| `:app` | Applicazione Android | Solo il punto di ingresso Android (Activity) che mostra `:shared-ui` |
+| `:tools-extractor` | Applicazione JVM da riga di comando | Analisi del file di gioco ed esportazione del catalogo |
+
+È la struttura raccomandata per Kotlin Multiplatform con Android Gradle Plugin 9: la UI condivisa in una libreria e ogni piattaforma con il suo piccolo modulo di ingresso. Quando arriverà la versione PC si aggiungerà un modulo `:desktop-app` accanto ad `:app`.
+
+Pacchetto base del codice: `io.github.michelelopsdev.zmachinerebirth`.
 
 Le parti specifiche per piattaforma sono solo tre e si risolvono con `expect`/`actual`. Android e PC girano entrambi sulla JVM, quindi le impostazioni usano lo stesso meccanismo: un file `Properties` nella cartella privata dell'app.
 
@@ -42,7 +47,7 @@ Le parti specifiche per piattaforma sono solo tre e si risolvono con `expect`/`a
 | Audio | API audio Android | Audio JVM |
 | Impostazioni | File `Properties` standard di Java | File `Properties` standard di Java |
 
-L'audio, all'inizio, resta dentro `:app`. Diventa un modulo a sé solo se cresce.
+L'audio, all'inizio, resta dentro `:shared-ui`. Diventa un modulo a sé solo se cresce.
 
 ## 4. Anatomia della Z-Machine v3
 
@@ -165,6 +170,21 @@ Release, serial e checksum si compilano con i valori della release supportata, l
 - Codice condiviso in `commonMain`, test in `commonTest`, eseguibili dal pannello dei test di Android Studio.
 - **`:tools-extractor`** come target JVM con un `main`, lanciato da una configurazione di esecuzione con il percorso del file `.z3` come argomento.
 - **`:app`** installabile sul telefono con il pulsante Run.
+
+### Versioni fissate alla fase 0
+
+| Componente | Versione | Perché |
+| --- | --- | --- |
+| Gradle | 9.4.1 | Minimo richiesto da AGP 9.2 |
+| Android Gradle Plugin | 9.2.1 | Stabile da aprile 2026, non l'ultima (9.3) |
+| Kotlin | 2.4.21 | Ultima patch della 2.4, non la 2.5 appena uscita |
+| Compose Multiplatform | 1.11.1 | La 1.12 richiede compileSdk 37; la 1.11 funziona con compileSdk 36 |
+| AndroidX Activity | 1.13.0 | Stabile |
+| JDK | 17 o superiore | Richiesto da AGP 9 |
+| compileSdk / targetSdk | 36 | Requisito del Play Store dal 31 agosto 2026 |
+| minSdk | 23 (Android 6.0) | Il più basso supportato dalle librerie AndroidX attuali |
+
+Serve una versione di Android Studio recente, che supporti AGP 9.2.
 - Versioni (Kotlin, Android Gradle Plugin, Compose Multiplatform) fissate al primo setup: stabili e collaudate, compatibili con l'Android Studio installato, senza inseguire l'ultima uscita.
 - Dipendenze ridotte al minimo: ogni libreria aggiunta va motivata in [Decisioni](01-decisioni.md).
 

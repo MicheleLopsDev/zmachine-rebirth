@@ -1,13 +1,13 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** analisi (nessun codice ancora scritto)
+**Fase attuale:** fase 0, struttura del progetto per Android Studio
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
 ## In breve
 
-Le decisioni di fondo sono prese e la documentazione di analisi è scritta. Il prossimo passo è inizializzare il repository git e fare il primo commit, poi chiudere le scelte aperte sul tool di estrazione e preparare la struttura del progetto in Android Studio (fase 0).
+Le decisioni di fondo sono prese e la documentazione di analisi è scritta. Il repository git locale esiste con il primo commit. Lo scheletro del progetto per Android Studio è pronto e va verificato aprendolo in Android Studio. Poi si chiudono le scelte aperte sul tool di estrazione.
 
 ## Fatto
 
@@ -21,6 +21,8 @@ Le decisioni di fondo sono prese e la documentazione di analisi è scritta. Il p
 | 2026-12-09 | Regole sullo stile del codice e dei commenti | [Stile del codice](06-stile-del-codice.md) |
 | 2026-12-09 | README per GitHub e cartella `docs/` | [README](../README.md) |
 | 2026-12-09 | Regola: lista di classi e risorse prima di ogni sessione di sviluppo | [Decisioni](01-decisioni.md) |
+| 2026-12-09 | Repository git locale e primo commit (documentazione, LICENSE GPLv3) | [README](../README.md) |
+| 2026-12-09 | Scheletro del progetto per Android Studio (Gradle KTS, version catalog, 5 moduli) | [Architettura](02-architettura.md) |
 | 2026-12-09 | Distribuzione gratuita (Play Store, itch.io) e regole di licenza degli asset | [Distribuzione](07-distribuzione.md), [Licenze e marchi](05-licenze-e-marchi.md) |
 | 2026-12-09 | Aggiunta la fase 7, analisi delle risorse a budget zero, prima del codice del gioco | [Architettura](02-architettura.md) |
 
@@ -32,10 +34,10 @@ Le decisioni di fondo sono prese e la documentazione di analisi è scritta. Il p
 
 ## Prossimi passi
 
-1. Inizializzare il repository git e fare il primo commit (assistente; le push le fa il maintainer).
+1. Creare il repository pubblico su GitHub e fare la push (maintainer).
 2. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 3. Fissare la release di ogni gioco da supportare, controllando i file scaricati da Internet Archive.
-4. Fase 0: struttura KMP in Android Studio, version catalog, moduli vuoti.
+4. Fase 0: aprire il progetto in Android Studio, sincronizzare Gradle, eseguire il test segnaposto e l'app sul telefono.
 5. Prima della fase 1: lista di classi e risorse da implementare, su cui il maintainer sceglie le sue parti.
 
 ## Decisioni aperte
@@ -51,7 +53,7 @@ L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.m
 
 | Fase | Contenuto | Stato |
 | --- | --- | --- |
-| 0 | Struttura del progetto | Da iniziare |
+| 0 | Struttura del progetto | In corso: scheletro creato, da verificare in Android Studio |
 | 1 | Header e memoria | Da iniziare |
 | 2 | Abbreviazioni e Z-string | Da iniziare |
 | 3 | Albero oggetti e dizionario | Da iniziare |

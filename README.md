@@ -2,7 +2,7 @@
 
 Interprete Z-Machine open source in Kotlin, pensato per riportare in vita le grandi avventure testuali degli anni '80 su Android, e in seguito su PC, con un'interfaccia moderna e la traduzione in più lingue.
 
-> **Stato del progetto:** fase di analisi. Il codice non è ancora iniziato.
+> **Stato del progetto:** fase 0, struttura del progetto. La logica di gioco non è ancora iniziata.
 > A che punto siamo: [Stato del progetto](docs/00-stato.md). La documentazione completa è nella cartella [`docs/`](docs/README.md).
 
 ---
@@ -51,9 +51,17 @@ Per giocare devi procurarti il file originale (per esempio da Internet Archive) 
 | `:engine-zmachine` | Motore Z-Machine in Kotlin puro: memoria, Z-string, oggetti, dizionario, istruzioni, undo |
 | `:content-pack` | Pacchetti di traduzione multilingua, icone, illustrazioni e audio |
 | `:tools-extractor` | Strumento desktop che analizza un file di gioco e produce il catalogo per traduzione e mappa |
-| `:app` | Applicazione Compose Multiplatform (Android ora, desktop in seguito) |
+| `:shared-ui` | Interfaccia Compose Multiplatform condivisa |
+| `:app` | Punto di ingresso Android |
 
 Dettagli in [Architettura](docs/02-architettura.md).
+
+## Aprire il progetto
+
+1. Clona il repository.
+2. In Android Studio scegli **File > Open** e seleziona la cartella del progetto.
+3. Attendi la sincronizzazione di Gradle (serve JDK 17 o superiore; quello incluso in Android Studio va bene).
+4. Esegui la configurazione `app` per installare l'app sul telefono o sull'emulatore.
 
 ## Documentazione
 
