@@ -1,0 +1,14 @@
+{
+  "appTitle": "Z-Machine Rebirth",
+  "libraryEmpty": "Nessun gioco installato. Importa lo zip di Zork I scaricato da Internet Archive.",
+  "importGame": "Importa un gioco",
+  "importDone": "Gioco installato",
+  "needsReimport": "da reimportare",
+  "send": "Invia",
+  "back": "Libreria",
+  "gameOver": "Partita finita.",
+  "unknownArchive": "Questo archivio non è una versione supportata.",
+  "missingStory": "Nell'archivio manca il file della storia.",
+  "unknownStory": "Il file della storia non è una versione supportata.",
+  "headerMismatch": "L'header del file della storia non corrisponde alla versione supportata."
+}

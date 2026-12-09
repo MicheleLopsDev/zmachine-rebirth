@@ -29,5 +29,6 @@ android {
 
 dependencies {
     implementation(project(":shared-ui"))
+    implementation(project(":content-pack"))
     implementation(libs.androidx.activity.compose)
 }

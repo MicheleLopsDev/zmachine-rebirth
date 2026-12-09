@@ -18,6 +18,8 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 12. [Sessione 1: importazione di un gioco](12-sessione-1-importazione.md): classi, test e risorse della prima sessione di sviluppo.
 13. [Formato delle risorse](13-formato-delle-risorse.md): tutte le risorse in file JSON separati, uno per tipo di contenuto.
 14. [Sessione 2: installazione e libreria](14-sessione-2-libreria.md): classi, test e risorse della seconda sessione di sviluppo.
+15. [Sessione 3: interprete in console](15-sessione-3-interprete.md): l'interprete Z-Machine v3 che fa giocare Zork I sul PC.
+16. [Sessione 4: Zork I su Android](16-sessione-4-android.md): importazione dal telefono e schermata di gioco.
 
 ## Flusso di lavoro
 

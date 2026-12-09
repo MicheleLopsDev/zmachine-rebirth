@@ -1,13 +1,13 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** sessione 2 implementata (installazione e libreria)
+**Fase attuale:** sessione 4 implementata: prima versione di Zork I sull'app Android, in inglese
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
 ## In breve
 
-La struttura del progetto per Android Studio è pronta e il repository è pubblico su GitHub. La sessione 1 è completata, verificata sul PC (22 test, APK) e pubblicata: il codice comune riconosce lo zip o il file della storia di Zork I, lo verifica con SHA-256 e ne legge l'header; i giochi supportati stanno in `supported-games.json`. Anche la sessione 2 è scritta: il gioco verificato si installa nella cartella privata (`library/<id>/story.dat` e `game.json`) e la libreria segnala i giochi da reimportare. Il prossimo passo è la lista della sessione 3.
+La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e libreria) sono completate. Con la sessione 3 l'interprete Z-Machine v3 fa giocare Zork I in console (`tools-extractor --play`) e con la sessione 4 lo stesso codice gira nell'app Android: si importa lo zip dal telefono e si gioca in inglese. Mancano salvataggi, traduzione ed estrattore completo.
 
 ## Fatto
 
@@ -40,19 +40,23 @@ La struttura del progetto per Android Studio è pronta e il repository è pubbli
 | 2026-12-09 | Sessione 1 verificata sul PC (22 test, APK) e pubblicata su GitHub | [Sessione 1](12-sessione-1-importazione.md) |
 | 2026-12-09 | Lista di classi e risorse della sessione 2 (installazione e libreria) | [Sessione 2](14-sessione-2-libreria.md) |
 | 2026-12-09 | Sessione 2 implementata: FileStorage, GameLibrary, game.json, opzioni --install e --list dell'estrattore; 34 test | [Sessione 2](14-sessione-2-libreria.md) |
+| 2026-12-09 | Sessione 3: interprete Z-Machine v3 (testo, oggetti, dizionario, istruzioni) e opzione --play; Zork I si gioca in console; 41 test | [Sessione 3](15-sessione-3-interprete.md) |
+| 2026-12-09 | Sessione 4: app Android con importazione dal telefono, libreria e schermata di gioco | [Sessione 4](16-sessione-4-android.md) |
 
 ## In corso
 
 | Cosa | Chi | Note |
 | --- | --- | --- |
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
-| Revisione del codice delle sessioni 1 e 2 | Maintainer | Vedi [Sessione 2](14-sessione-2-libreria.md#8-come-provarla) |
+| Prova sul telefono e revisione delle sessioni 1-4 | Maintainer | Vedi [Sessione 4](16-sessione-4-android.md#4-come-provarla) |
 
 ## Prossimi passi
 
 1. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 2. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I.
-3. Sessione 3: lista di classi da preparare.
+3. Salvataggi (Quetzal), così la partita non si perde chiudendo l'app.
+4. Estrattore completo: disassemblatore, mappa, grammatica.
+5. Traduzione italiana.
 
 ## Decisioni aperte
 
@@ -68,15 +72,15 @@ L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.m
 | Fase | Contenuto | Stato |
 | --- | --- | --- |
 | 0 | Struttura del progetto | Completata |
-| 1 | Header e memoria | In corso (header e checksum fatti) |
-| 2 | Abbreviazioni e Z-string | Da iniziare |
-| 3 | Albero oggetti e dizionario | Da iniziare |
+| 1 | Header e memoria | Fatta |
+| 2 | Abbreviazioni e Z-string | Fatta (sessione 3) |
+| 3 | Albero oggetti e dizionario | Fatta (sessione 3) |
 | 4 | Disassemblatore e stringhe in linea | Da iniziare |
 | 5 | Mappa delle uscite e grammatica | Da iniziare |
 | 6 | Esportazione e strumento desktop | Da iniziare |
 | 7 | Analisi delle risorse (nessun codice) | Da iniziare |
-| 8 | Esecuzione istruzioni, turno, undo, salvataggi | Da iniziare |
-| 9 | Interfaccia | Da iniziare |
+| 8 | Esecuzione istruzioni, turno, undo, salvataggi | In corso (istruzioni fatte, mancano undo e salvataggi) |
+| 9 | Interfaccia | In corso (prima versione semplice su Android) |
 | 10 | Traduzione multilingua | Da iniziare |
 | 11 | Illustrazioni e audio | Da iniziare |
 | 12 | Pubblicazione (Play Store, itch.io) | Da iniziare |

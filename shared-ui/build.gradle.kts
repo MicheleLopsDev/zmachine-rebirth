@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -26,6 +27,7 @@ kotlin {
             // api perché App() è una funzione @Composable usata dall'app Android
             api(libs.compose.runtime)
             implementation(libs.compose.foundation)
+            implementation(libs.kotlinx.serialization.json)
         }
     }
 }

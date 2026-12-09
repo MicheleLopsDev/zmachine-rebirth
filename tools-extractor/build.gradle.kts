@@ -23,7 +23,9 @@ application {
     mainClass.set("io.github.michelelopsdev.zmachinerebirth.extractor.MainKt")
 }
 
-// Lanciato da Gradle su Windows, senza queste opzioni l'output perde le lettere accentate.
 tasks.named<JavaExec>("run") {
+    // Lanciato da Gradle su Windows, senza queste opzioni l'output perde le lettere accentate.
     jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    // Senza questa riga Gradle non passa la tastiera al gioco e --play non riceve i comandi.
+    standardInput = System.`in`
 }

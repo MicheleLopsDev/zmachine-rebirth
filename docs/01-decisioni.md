@@ -6,6 +6,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Data | Decisione | Motivo |
 | --- | --- | --- |
+| 2026-12-09 | L'interprete v3 si anticipa rispetto all'estrattore completo, su richiesta del maintainer: prima del software che gira, poi disassemblatore, mappa e grammatica | Vedere il gioco funzionare presto e verificare il motore sul file reale |
 | 2026-12-09 | Prima i componenti standard di Kotlin; poi un framework consolidato (non nuovissimo, testato, ben documentato) invece di codice scritto a mano, salvo prestazioni pessime (vedi [Stile del codice](06-stile-del-codice.md)) | Meno codice da mantenere e più affidabile |
 | 2026-12-09 | Tutte le risorse in file JSON separati, uno per tipo di contenuto, letti con kotlinx.serialization; le impostazioni restano in `Properties` (vedi [Formato delle risorse](13-formato-delle-risorse.md)) | Dati separati dal codice, facili da correggere e tradurre |
 | 2026-12-09 | Il controllo SHA-256 scatta in automatico solo all'importazione, per ogni gioco configurato, ed è bloccante: se fallisce il gioco non si installa. Il gioco importato si copia nella cartella privata dell'app | Semplice e sicuro; all'avvio nessun ricontrollo |

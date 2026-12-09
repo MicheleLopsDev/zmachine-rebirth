@@ -1,0 +1,215 @@
+package io.github.michelelopsdev.zmachinerebirth.engine
+
+import kotlin.random.Random
+
+enum class RunState {
+    // Il gioco aspetta una riga dal giocatore: va passata con provideInput.
+    WAITING_FOR_INPUT,
+    FINISHED,
+}
+
+// Una chiamata di routine in corso: dove tornare, le variabili locali e dove salvare il risultato.
+internal class CallFrame(
+    val returnAddress: Int,
+    val locals: IntArray,
+    val storeVariable: Int?,
+    val stackSize: Int,
+)
+
+// L'interprete della versione 3. Non usa thread: run() esegue istruzioni finché il gioco
+// non chiede una riga o finisce, così la stessa classe va bene sia in console sia in un'app.
+class ZMachine(private val originalStory: ByteArray) {
+    internal var memory = originalStory.copyOf()
+    internal val header = readStoryHeader(memory)
+    internal val objects get() = ObjectTable(memory, header.objectTable, header.abbreviations)
+    internal val dictionary get() = Dictionary(memory, header.dictionary)
+
+    internal var pc = header.initialPc
+    internal val stack = ArrayDeque<Int>()
+    internal val frames = ArrayDeque<CallFrame>()
+    internal var random: Random = Random.Default
+    internal val output = StringBuilder()
+    internal var finished = false
+    internal var pendingRead: IntArray? = null
+
+    init {
+        require(header.version == 3) { "Per ora è supportata solo la versione 3, questo file è la ${header.version}" }
+    }
+
+    fun run(): RunState {
+        while (!finished && pendingRead == null) {
+            executeInstruction()
+        }
+        return if (finished) RunState.FINISHED else RunState.WAITING_FOR_INPUT
+    }
+
+    // Il testo prodotto dall'ultima chiamata a run().
+    fun takeOutput(): String {
+        val text = output.toString()
+        output.clear()
+        return text
+    }
+
+    fun provideInput(line: String) {
+        val read = pendingRead ?: return
+        pendingRead = null
+        val textBuffer = read[0]
+        val parseBuffer = read[1]
+        // Il buffer dice quanti caratteri entrano; il gioco si aspetta tutto minuscolo.
+        val maxLength = readByte(memory, textBuffer) - 1
+        val text = line.lowercase().take(maxLength)
+        for ((index, char) in text.withIndex()) {
+            writeByte(memory, textBuffer + 1 + index, char.code)
+        }
+        writeByte(memory, textBuffer + 1 + text.length, 0)
+        dictionary.tokenize(text, parseBuffer)
+    }
+
+    // La riga di stato della v3: stanza attuale e punteggio, oppure l'ora nei giochi "a tempo".
+    fun statusLine(): String {
+        val location = readVariable(16)
+        val room = if (location == 0) "" else objects.name(location)
+        val isTimeGame = (readByte(memory, 1) and 0x02) != 0
+        val first = readVariable(17).toShort().toInt()
+        val second = readVariable(18)
+        val right = if (isTimeGame) "${first}:${second.toString().padStart(2, '0')}" else "Punti: $first  Mosse: $second"
+        return "$room    $right"
+    }
+
+    internal fun restart() {
+        memory = originalStory.copyOf()
+        pc = header.initialPc
+        stack.clear()
+        frames.clear()
+    }
+
+    // Variabile 0: la cima dello stack; 1-15: le locali della routine; 16-255: le globali.
+    internal fun readVariable(variable: Int): Int = when {
+        variable == 0 -> stack.removeLast()
+        variable < 16 -> frames.last().locals[variable - 1]
+        else -> readWord(memory, header.globalVariables + (variable - 16) * 2)
+    }
+
+    internal fun writeVariable(variable: Int, value: Int) {
+        val word = value and 0xFFFF
+        when {
+            variable == 0 -> stack.addLast(word)
+            variable < 16 -> frames.last().locals[variable - 1] = word
+            else -> writeWord(memory, header.globalVariables + (variable - 16) * 2, word)
+        }
+    }
+
+    // Le istruzioni che ricevono il numero di una variabile (inc, dec, load, store, pull)
+    // leggono e scrivono la cima dello stack senza aggiungere né togliere (§6.3.4).
+    internal fun readVariableInPlace(variable: Int): Int =
+        if (variable == 0) stack.last() else readVariable(variable)
+
+    internal fun writeVariableInPlace(variable: Int, value: Int) {
+        if (variable == 0) {
+            stack.removeLast()
+        }
+        writeVariable(variable, value)
+    }
+
+    internal fun nextByte(): Int = readByte(memory, pc++)
+
+    internal fun nextWord(): Int {
+        val value = readWord(memory, pc)
+        pc += 2
+        return value
+    }
+
+    internal fun print(text: String) {
+        output.append(text)
+    }
+
+    internal fun call(packedAddress: Int, arguments: List<Int>, storeVariable: Int?) {
+        if (packedAddress == 0) {
+            storeVariable?.let { writeVariable(it, 0) }
+            return
+        }
+        // In v3 gli indirizzi delle routine sono divisi per 2.
+        var address = packedAddress * 2
+        val localCount = readByte(memory, address++)
+        val locals = IntArray(localCount) { readWord(memory, address + it * 2) }
+        address += localCount * 2
+        for (index in 0 until minOf(arguments.size, localCount)) {
+            locals[index] = arguments[index]
+        }
+        frames.addLast(CallFrame(pc, locals, storeVariable, stack.size))
+        pc = address
+    }
+
+    internal fun returnFromRoutine(value: Int) {
+        val frame = frames.removeLast()
+        while (stack.size > frame.stackSize) stack.removeLast()
+        pc = frame.returnAddress
+        frame.storeVariable?.let { writeVariable(it, value) }
+    }
+
+    // Dopo ogni istruzione di confronto c'è un salto: 1 o 2 byte che dicono dove andare se la condizione vale (§4.7).
+    internal fun branch(condition: Boolean) {
+        val first = nextByte()
+        val jumpWhenTrue = (first and 0x80) != 0
+        val offset = if ((first and 0x40) != 0) {
+            first and 0x3F
+        } else {
+            val raw = ((first and 0x3F) shl 8) or nextByte()
+            // I 14 bit hanno il segno: sopra 0x1FFF il salto è all'indietro.
+            if ((raw and 0x2000) != 0) raw - 0x4000 else raw
+        }
+        if (condition != jumpWhenTrue) return
+        when (offset) {
+            0 -> returnFromRoutine(0)
+            1 -> returnFromRoutine(1)
+            else -> pc += offset - 2
+        }
+    }
+
+    internal fun storeResult(value: Int) {
+        writeVariable(nextByte(), value)
+    }
+
+    // Il primo byte dice la forma dell'istruzione e quindi come leggere operandi e codice (§4.3).
+    private fun executeInstruction() {
+        val opcode = nextByte()
+        when {
+            opcode == 0xBE -> error("Istruzioni estese non presenti nella versione 3")
+            (opcode and 0xC0) == 0xC0 -> {
+                val operands = readVariableOperands()
+                if ((opcode and 0x20) == 0) execute2Op(opcode and 0x1F, operands) else executeVar(opcode and 0x1F, operands)
+            }
+            (opcode and 0xC0) == 0x80 -> {
+                val type = (opcode shr 4) and 0x03
+                if (type == 3) {
+                    execute0Op(opcode and 0x0F)
+                } else {
+                    execute1Op(opcode and 0x0F, readOperand(type))
+                }
+            }
+            else -> {
+                val first = readOperand(if ((opcode and 0x40) != 0) 2 else 1)
+                val second = readOperand(if ((opcode and 0x20) != 0) 2 else 1)
+                execute2Op(opcode and 0x1F, listOf(first, second))
+            }
+        }
+    }
+
+    // Tipo 0: costante da 2 byte; 1: costante da 1 byte; 2: variabile; 3: assente.
+    private fun readOperand(type: Int): Int = when (type) {
+        0 -> nextWord()
+        1 -> nextByte()
+        else -> readVariable(nextByte())
+    }
+
+    private fun readVariableOperands(): List<Int> {
+        val types = nextByte()
+        val operands = mutableListOf<Int>()
+        for (shift in listOf(6, 4, 2, 0)) {
+            val type = (types shr shift) and 0x03
+            if (type == 3) break
+            operands.add(readOperand(type))
+        }
+        return operands
+    }
+}

@@ -49,3 +49,12 @@ fun readByte(story: ByteArray, address: Int): Int = story[address].toInt() and 0
 
 // Nella Z-Machine i numeri da 2 byte hanno prima il byte più significativo (big-endian).
 fun readWord(story: ByteArray, address: Int): Int = (readByte(story, address) shl 8) or readByte(story, address + 1)
+
+fun writeByte(story: ByteArray, address: Int, value: Int) {
+    story[address] = value.toByte()
+}
+
+fun writeWord(story: ByteArray, address: Int, value: Int) {
+    story[address] = (value shr 8).toByte()
+    story[address + 1] = value.toByte()
+}

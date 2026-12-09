@@ -4,7 +4,9 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.ImportResult
 import io.github.michelelopsdev.zmachinerebirth.contentpack.RejectReason
 import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
+import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.StoryHeader
+import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
 import java.io.File
 import kotlin.system.exitProcess
 
@@ -18,11 +20,13 @@ fun main(args: Array<String>) {
             printLibrary(library)
         }
         args.size == 2 && args[0] == "--list" -> printLibrary(GameLibrary(args[1]))
+        args.size == 2 && args[0] == "--play" -> play(checkGame(args[1]))
         else -> {
             println("Uso:")
             println("  tools-extractor <zip o file della storia>                 verifica il gioco")
             println("  tools-extractor <zip o file della storia> --install <cartella>  verifica e installa")
             println("  tools-extractor --list <cartella>                         mostra la libreria")
+            println("  tools-extractor --play <zip o file della storia>          gioca in console")
             exitProcess(1)
         }
     }
@@ -45,6 +49,19 @@ private fun checkGame(path: String): ImportResult.Valid {
             println("Rifiutato: ${rejectMessage(result.reason)}")
             exitProcess(1)
         }
+    }
+}
+
+// Il ciclo di gioco in console: si esegue fino alla richiesta di una riga, si stampa e si legge la risposta.
+private fun play(game: ImportResult.Valid) {
+    val machine = ZMachine(game.story)
+    println()
+    while (true) {
+        val state = machine.run()
+        print(machine.takeOutput())
+        if (state == RunState.FINISHED) break
+        val line = readlnOrNull() ?: break
+        machine.provideInput(line)
     }
 }
 
