@@ -18,6 +18,7 @@
 | File | Contenuto | Modulo o cartella | Stato |
 | --- | --- | --- | --- |
 | `supported-games.json` | Versioni supportate: impronte, percorso della storia, release, serial, checksum | `:content-pack`, `src/commonMain/resources` | Fatto (sessione 1) |
+| `game.json` | Gioco installato: id, titolo, release, serial, SHA-256 della storia | Cartella privata dell'app, `library/<id>/` | Fatto (sessione 2) |
 | `manifest.json` | Gioco, release, serial, checksum, lingue, crediti degli asset | `packs/<gioco>/` | Da fare |
 | `common/game.json` | Dati dell'header | `packs/<gioco>/common/` | Da fare |
 | `common/strings-index.json` | Indirizzi delle stringhe, tipo e routine di provenienza, senza testo | `packs/<gioco>/common/` | Da fare |

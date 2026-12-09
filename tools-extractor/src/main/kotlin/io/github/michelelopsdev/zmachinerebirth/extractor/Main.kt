@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zmachinerebirth.extractor
 
+import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.ImportResult
 import io.github.michelelopsdev.zmachinerebirth.contentpack.RejectReason
 import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
@@ -8,25 +9,50 @@ import java.io.File
 import kotlin.system.exitProcess
 
 fun main(args: Array<String>) {
-    if (args.isEmpty()) {
-        println("Uso: tools-extractor <zip del gioco o file della storia>")
-        exitProcess(1)
+    when {
+        args.size == 1 -> checkGame(args[0])
+        args.size == 3 && args[1] == "--install" -> {
+            val result = checkGame(args[0])
+            val library = GameLibrary(args[2])
+            library.install(result)
+            printLibrary(library)
+        }
+        args.size == 2 && args[0] == "--list" -> printLibrary(GameLibrary(args[1]))
+        else -> {
+            println("Uso:")
+            println("  tools-extractor <zip o file della storia>                 verifica il gioco")
+            println("  tools-extractor <zip o file della storia> --install <cartella>  verifica e installa")
+            println("  tools-extractor --list <cartella>                         mostra la libreria")
+            exitProcess(1)
+        }
     }
-    val file = File(args[0])
+}
+
+// Esce dal programma se il gioco non è valido, così chi la chiama riceve sempre un gioco verificato.
+private fun checkGame(path: String): ImportResult.Valid {
+    val file = File(path)
     if (!file.isFile) {
         println("File non trovato: ${file.absolutePath}")
         exitProcess(1)
     }
-
     when (val result = importGame(file.readBytes())) {
         is ImportResult.Valid -> {
             println("Valido: ${result.game.title}")
             printHeader(result.header)
+            return result
         }
         is ImportResult.Rejected -> {
             println("Rifiutato: ${rejectMessage(result.reason)}")
             exitProcess(1)
         }
+    }
+}
+
+private fun printLibrary(library: GameLibrary) {
+    val entries = library.list()
+    println("Giochi nella libreria: ${entries.size}")
+    for (entry in entries) {
+        println("  ${entry.game.id}  ${entry.game.title}  r${entry.game.release}/${entry.game.serial}  ${entry.status}")
     }
 }
 

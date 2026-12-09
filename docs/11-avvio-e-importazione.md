@@ -9,7 +9,7 @@ Nelle versioni compilate (APK Android ed eseguibile Windows) il controllo SHA-25
 1. L'utente sceglie lo zip, o il file della storia, con il selettore della sua piattaforma (Android: memoria interna o SD; Windows: file system).
 2. Parte da sola la verifica descritta in [Giochi supportati](09-giochi-supportati.md#2-verifica-e-estrazione): SHA-256 dello zip, estrazione del solo file della storia, SHA-256 della storia, header.
 3. **Il controllo è bloccante**: finché non è finito il gioco non è utilizzabile, e solo un esito positivo permette di installarlo.
-4. **Se va bene**: il file della storia viene copiato nella **cartella privata dell'app**, insieme a un piccolo file `Properties` con gioco, release, serial e SHA-256. Il gioco compare nella libreria.
+4. **Se va bene**: il file della storia viene copiato nella **cartella privata dell'app**, insieme a un piccolo file `game.json` con gioco, release, serial e SHA-256 (vedi [Sessione 2](14-sessione-2-libreria.md)). Il gioco compare nella libreria.
 5. **Se fallisce**: il gioco **non viene installato**, non viene salvato nulla e l'app mostra un messaggio chiaro (per esempio "Questo archivio non corrisponde alla versione supportata di Zork I"), con un rimando alla pagina dei giochi supportati.
 
 ## Avvio dell'app
