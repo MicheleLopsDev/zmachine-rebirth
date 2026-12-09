@@ -1,13 +1,13 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** preparazione della sessione 1 (importazione di un gioco: SHA-256, zip, header)
+**Fase attuale:** sessione 1 implementata (importazione di un gioco), in revisione dal maintainer
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
 ## In breve
 
-La struttura del progetto per Android Studio è pronta e verificata, e il repository è pubblico su GitHub. Il prossimo passo è chiudere le scelte aperte sul tool di estrazione e fissare le release da supportare.
+La struttura del progetto per Android Studio è pronta e il repository è pubblico su GitHub. La sessione 1 è scritta: il codice comune riconosce lo zip o il file della storia di Zork I, lo verifica con SHA-256 e ne legge l'header; l'estrattore stampa il risultato. Il prossimo passo è la revisione del maintainer, poi la sessione 2 (copia privata e libreria dei giochi).
 
 ## Fatto
 
@@ -34,18 +34,20 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 | 2026-12-09 | Verifica ed estrazione dei file di gioco in codice comune; scelta del file per piattaforma (Android interna/SD, Windows) | [Architettura](02-architettura.md), [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md) |
 | 2026-12-09 | Avvio e importazione: controllo SHA-256 automatico e bloccante solo all'importazione, copia privata del gioco | [Avvio e importazione dei giochi](11-avvio-e-importazione.md) |
 | 2026-12-09 | Lista di classi e risorse della sessione 1 (importazione) | [Sessione 1](12-sessione-1-importazione.md) |
+| 2026-12-09 | Sessione 1 implementata: header, checksum, SHA-256, lettura zip, importazione bloccante, estrattore; 20 test | [Sessione 1](12-sessione-1-importazione.md) |
 
 ## In corso
 
 | Cosa | Chi | Note |
 | --- | --- | --- |
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
+| Revisione del codice della sessione 1 | Maintainer | Vedi [Sessione 1](12-sessione-1-importazione.md#6-come-provarla) |
 
 ## Prossimi passi
 
 1. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 2. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I.
-3. Sessione 1: il maintainer sceglie le sue parti dalla [lista](12-sessione-1-importazione.md), poi si implementa.
+3. Sessione 2: copia del gioco nella cartella privata e libreria dei giochi (lista di classi da presentare prima).
 
 ## Decisioni aperte
 
@@ -61,7 +63,7 @@ L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.m
 | Fase | Contenuto | Stato |
 | --- | --- | --- |
 | 0 | Struttura del progetto | Completata |
-| 1 | Header e memoria | Da iniziare |
+| 1 | Header e memoria | In corso (header e checksum fatti) |
 | 2 | Abbreviazioni e Z-string | Da iniziare |
 | 3 | Albero oggetti e dizionario | Da iniziare |
 | 4 | Disassemblatore e stringhe in linea | Da iniziare |

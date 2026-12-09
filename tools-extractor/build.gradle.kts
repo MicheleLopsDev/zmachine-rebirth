@@ -1,6 +1,6 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-// Strumento da riga di comando per il PC: si lancia da Android Studio con il percorso di un file .z3.
+// Strumento da riga di comando per il PC: si lancia da Android Studio con il percorso dello zip o del file della storia.
 plugins {
     alias(libs.plugins.kotlin.jvm)
     application
@@ -16,7 +16,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":engine-zmachine"))
+    implementation(project(":content-pack"))
 }
 
 application {

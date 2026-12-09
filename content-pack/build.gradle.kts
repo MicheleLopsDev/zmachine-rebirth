@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 // Libreria in Kotlin puro: niente dipendenze da Android, così gira sul telefono e sul PC.
 plugins {
@@ -19,10 +20,22 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":engine-zmachine"))
+            api(project(":engine-zmachine"))
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+        }
+    }
+}
+
+// Il test sul file reale di Zork I legge il percorso dello zip da local.properties, che non va su git.
+tasks.named<Test>("jvmTest") {
+    val localProperties = rootProject.file("local.properties")
+    if (localProperties.exists()) {
+        val properties = Properties()
+        localProperties.inputStream().use { properties.load(it) }
+        properties.getProperty("zmr.zork1.zip")?.let { path ->
+            systemProperty("zmr.zork1.zip", rootProject.file(path).absolutePath)
         }
     }
 }

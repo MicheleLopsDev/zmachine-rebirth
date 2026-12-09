@@ -1,6 +1,6 @@
 # Sessione 1: importazione di un gioco
 
-*Lista di classi e risorse da implementare, da approvare prima di scrivere codice.*
+*Implementata il 9 dicembre 2026. Il maintainer ha scelto di non scrivere parti in questa sessione: tutto il codice è dell'assistente ed è in revisione.*
 
 **Obiettivo della sessione**: dato lo zip di Zork I (o il file della storia già estratto), il codice comune lo verifica con SHA-256, estrae solo il file della storia e ne legge l'header. Il controllo è bloccante: o il gioco è valido, o si ottiene un errore chiaro. Lo stesso codice gira su Android e su PC, e l'estrattore da riga di comando lo usa per stampare il risultato.
 
@@ -28,8 +28,10 @@ Il maintainer sceglie quali scrivere: per quelle riceve una traccia (cosa fa, in
 | 9 | `:engine-zmachine` | `StoryHeaderTest`: lettura di un header costruito a mano nel test (64 byte) | Facile |
 | 10 | `:engine-zmachine` | `StoryChecksumTest`: checksum su dati piccoli, e caso con file più lungo della lunghezza dichiarata | Facile |
 | 11 | `:content-pack` | `Sha256Test`: valori di riferimento noti (per esempio la stringa "abc") | Facile |
-| 12 | `:content-pack` | `GameImporterTest`: zip con impronta sbagliata, voce mancante, storia valida | Media |
-| 13 | `:content-pack` | Test sul file reale di Zork I: gira solo se il percorso dello zip è indicato in `local.properties`, altrimenti viene saltato | Media |
+| 12 | `:content-pack` (`jvmTest`) | `GameImporterTest`: zip con impronta sbagliata, voce mancante, storia valida | Media |
+| 13 | `:content-pack` (`jvmTest`) | `ZorkOneArchiveTest` sul file reale di Zork I: gira solo se il percorso dello zip è indicato in `local.properties`, altrimenti scrive nel log che è saltato | Media |
+
+I test 12 e 13 stanno in `jvmTest` perché costruiscono o leggono file con le classi Java (`ZipOutputStream`, `File`).
 
 ## 3. Risorse
 
@@ -49,3 +51,21 @@ Il maintainer sceglie quali scrivere: per quelle riceve una traccia (cosa fa, in
 - `.\gradlew.bat :engine-zmachine:jvmTest :content-pack:jvmTest` passa.
 - `tools-extractor` sullo zip di Zork I stampa "valido", release 88, serial 840726, checksum `a129`.
 - Uno zip diverso o modificato viene rifiutato con un messaggio chiaro.
+
+## 6. Come provarla
+
+Dalla cartella del progetto, in Windows:
+
+```
+.\gradlew.bat :engine-zmachine:jvmTest :content-pack:jvmTest
+.\gradlew.bat :tools-extractor:run --args="..\games\zork1\originale\Zork_I_-_The_Great_Underground_Empire_1980.zip"
+```
+
+Il percorso passato all'estrattore è relativo alla cartella `tools-extractor`. Su Zork I deve stampare `Valido`, release 88, serial 840726, checksum `a129`; su uno zip diverso stampa `Rifiutato` con il motivo.
+
+## 7. Scelte fatte nell'implementazione
+
+- `importGame` è una funzione e non una classe: non ha stato da conservare.
+- `ImportResult.Rejected` contiene solo il motivo (`RejectReason`); il messaggio per l'utente lo sceglie chi mostra il risultato, così potrà essere tradotto.
+- `:content-pack` espone `:engine-zmachine` con `api`, perché `ImportResult.Valid` contiene uno `StoryHeader`.
+- Il file della storia già estratto viene riconosciuto perché non inizia con la firma degli zip (`PK`).
