@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** sessione 8 implementata: Zork I in italiano nell'interprete (testi, articoli, comandi)
+**Fase attuale:** sessione 8 implementata: Zork I in italiano nell'interprete (testi, articoli, comandi); guida `aiuto`/`help` e versioni di prova 0.1.0-test e 0.1.1-test su GitHub
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
