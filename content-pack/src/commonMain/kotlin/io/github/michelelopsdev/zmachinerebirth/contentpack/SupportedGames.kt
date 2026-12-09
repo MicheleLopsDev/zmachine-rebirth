@@ -1,6 +1,10 @@
 package io.github.michelelopsdev.zmachinerebirth.contentpack
 
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
 // Una versione precisa di un gioco: solo con questa gli indirizzi dei pacchetti di traduzione combaciano.
+@Serializable
 data class SupportedGame(
     val id: String,
     val title: String,
@@ -10,20 +14,11 @@ data class SupportedGame(
     val version: Int,
     val release: Int,
     val serial: String,
-    val checksum: Int,
+    // In esadecimale, come lo mostrano i documenti e l'estrattore.
+    val checksum: String,
 )
 
-// Valori presi da docs/09-giochi-supportati.md: se cambiano qui, vanno aggiornati anche lì.
-val supportedGames = listOf(
-    SupportedGame(
-        id = "zork1",
-        title = "Zork I: The Great Underground Empire",
-        archiveSha256 = "709d7c0e302425d581f98cd4a664cb505921d4f6fa4f326c646024b5bc0f9409",
-        storyPathInArchive = "zork1/data/zork1.dat",
-        storySha256 = "0ae5ac229e79094ff368b6669356444af0f35e21d862a1baaa546989085c15fd",
-        version = 3,
-        release = 88,
-        serial = "840726",
-        checksum = 0xA129,
-    ),
-)
+// I valori stanno in supported-games.json e devono coincidere con docs/09-giochi-supportati.md.
+fun loadSupportedGames(): List<SupportedGame> = parseSupportedGames(readResourceText("supported-games.json"))
+
+fun parseSupportedGames(json: String): List<SupportedGame> = Json.decodeFromString(json)

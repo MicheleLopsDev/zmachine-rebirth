@@ -16,7 +16,7 @@ Il maintainer sceglie quali scrivere: per quelle riceve una traccia (cosa fa, in
 | 2 | `:engine-zmachine` | `StoryChecksum.kt` | Calcola il checksum del file della storia usando la lunghezza dell'header, non quella del file | Facile |
 | 3 | `:content-pack` | `Sha256.kt` | `expect` della funzione che calcola lo SHA-256 in esadecimale, con le due `actual` (Android e JVM) su `MessageDigest` | Facile |
 | 4 | `:content-pack` | `ZipEntryReader.kt` | `expect` della funzione che legge una sola voce di uno zip dato il percorso, con le due `actual` su `ZipInputStream` | Facile |
-| 5 | `:content-pack` | `SupportedGames.kt` | Elenco delle versioni supportate: per Zork I nome, SHA-256 dello zip, percorso della storia, SHA-256 della storia, release, serial, checksum | Facile |
+| 5 | `:content-pack` | `SupportedGames.kt` | `data class` delle versioni supportate e lettura di `supported-games.json`; `ResourceReader.kt` (`expect`/`actual`) legge il file dalle risorse del modulo | Facile |
 | 6 | `:content-pack` | `ImportResult.kt` | `sealed class` con i due esiti: gioco valido oppure errore con motivo (zip sconosciuto, voce mancante, storia diversa, header non corrispondente) | Facile |
 | 7 | `:content-pack` | `GameImporter.kt` | Il flusso bloccante: riconosce se il file è uno zip o una storia, applica i controlli in ordine e restituisce un `ImportResult` | Media |
 | 8 | `:tools-extractor` | `Main.kt` | Legge il file indicato, chiama `GameImporter` e stampa esito e header | Facile |
@@ -27,7 +27,7 @@ Il maintainer sceglie quali scrivere: per quelle riceve una traccia (cosa fa, in
 | --- | --- | --- | --- |
 | 9 | `:engine-zmachine` | `StoryHeaderTest`: lettura di un header costruito a mano nel test (64 byte) | Facile |
 | 10 | `:engine-zmachine` | `StoryChecksumTest`: checksum su dati piccoli, e caso con file più lungo della lunghezza dichiarata | Facile |
-| 11 | `:content-pack` | `Sha256Test`: valori di riferimento noti (per esempio la stringa "abc") | Facile |
+| 11 | `:content-pack` | `Sha256Test`: valori di riferimento noti (per esempio la stringa "abc"); `SupportedGamesTest`: lettura del JSON | Facile |
 | 12 | `:content-pack` (`jvmTest`) | `GameImporterTest`: zip con impronta sbagliata, voce mancante, storia valida | Media |
 | 13 | `:content-pack` (`jvmTest`) | `ZorkOneArchiveTest` sul file reale di Zork I: gira solo se il percorso dello zip è indicato in `local.properties`, altrimenti scrive nel log che è saltato | Media |
 
@@ -37,7 +37,7 @@ I test 12 e 13 stanno in `jvmTest` perché costruiscono o leggono file con le cl
 
 | N. | Cosa | Dove |
 | --- | --- | --- |
-| 14 | Valori di Zork I (impronte, percorso, release, serial, checksum) | Dentro `SupportedGames.kt`, presi da [Giochi supportati](09-giochi-supportati.md) |
+| 14 | Valori di Zork I (impronte, percorso, release, serial, checksum) | `content-pack/src/commonMain/resources/supported-games.json`, presi da [Giochi supportati](09-giochi-supportati.md) (vedi [Formato delle risorse](13-formato-delle-risorse.md)) |
 | 15 | Proprietà locale con il percorso dello zip per il test 13 | `local.properties` (già escluso da git), per esempio `zmr.zork1.zip=games/zork1/originale/...` |
 
 ## 4. Fuori da questa sessione
@@ -69,3 +69,5 @@ Il percorso passato all'estrattore è relativo alla cartella `tools-extractor`. 
 - `ImportResult.Rejected` contiene solo il motivo (`RejectReason`); il messaggio per l'utente lo sceglie chi mostra il risultato, così potrà essere tradotto.
 - `:content-pack` espone `:engine-zmachine` con `api`, perché `ImportResult.Valid` contiene uno `StoryHeader`.
 - Il file della storia già estratto viene riconosciuto perché non inizia con la firma degli zip (`PK`).
+- I giochi supportati stanno in `supported-games.json` e non nel codice, per la regola su [Formato delle risorse](13-formato-delle-risorse.md). Il checksum è scritto come testo esadecimale (`"a129"`).
+- Il task `run` dell'estrattore imposta l'output in UTF-8, altrimenti su Windows le lettere accentate si perdono.

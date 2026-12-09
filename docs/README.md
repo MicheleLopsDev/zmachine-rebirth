@@ -16,6 +16,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 10. [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md): cosa contiene lo zip, cosa si usa, cosa si scarta, cosa serve per leggerlo.
 11. [Avvio e importazione dei giochi](11-avvio-e-importazione.md): controllo SHA-256 automatico e bloccante all'importazione, su Android e Windows.
 12. [Sessione 1: importazione di un gioco](12-sessione-1-importazione.md): classi, test e risorse della prima sessione di sviluppo.
+13. [Formato delle risorse](13-formato-delle-risorse.md): tutte le risorse in file JSON separati, uno per tipo di contenuto.
 
 ## Flusso di lavoro
 

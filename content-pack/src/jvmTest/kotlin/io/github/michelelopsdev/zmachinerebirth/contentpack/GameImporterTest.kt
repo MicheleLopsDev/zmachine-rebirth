@@ -23,7 +23,7 @@ class GameImporterTest {
         version = 3,
         release = 1,
         serial = "000001",
-        checksum = calculateChecksum(story, story.size),
+        checksum = calculateChecksum(story, story.size).toString(16),
     )
 
     private fun fakeStory(): ByteArray {

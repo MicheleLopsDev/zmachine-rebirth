@@ -6,6 +6,8 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Data | Decisione | Motivo |
 | --- | --- | --- |
+| 2026-12-09 | Prima i componenti standard di Kotlin; poi un framework consolidato (non nuovissimo, testato, ben documentato) invece di codice scritto a mano, salvo prestazioni pessime (vedi [Stile del codice](06-stile-del-codice.md)) | Meno codice da mantenere e più affidabile |
+| 2026-12-09 | Tutte le risorse in file JSON separati, uno per tipo di contenuto, letti con kotlinx.serialization; le impostazioni restano in `Properties` (vedi [Formato delle risorse](13-formato-delle-risorse.md)) | Dati separati dal codice, facili da correggere e tradurre |
 | 2026-12-09 | Il controllo SHA-256 scatta in automatico solo all'importazione, per ogni gioco configurato, ed è bloccante: se fallisce il gioco non si installa. Il gioco importato si copia nella cartella privata dell'app | Semplice e sicuro; all'avvio nessun ricontrollo |
 | 2026-12-09 | Nelle versioni compilate il controllo SHA-256 è automatico e comune ad Android e Windows | L'utente non deve fare nulla; stesso comportamento ovunque |
 | 2026-12-09 | Verifica ed estrazione dei file di gioco in codice comune (`:content-pack`); solo la scelta del file è per piattaforma (Android: memoria interna o SD; Windows: file system) | Stesso comportamento su Android e PC |
@@ -41,7 +43,6 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | Pubblicazione anche su F-Droid | Sì; no | Sì, se le dipendenze restano tutte open source |
 | Dove gira l'estrattore | Strumento desktop da Android Studio; schermata di debug nell'app; entrambi | Strumento desktop |
 | Profondità dell'analisi del codice | Disassemblatore; decompilatore verso uno pseudo-ZIL | Disassemblatore |
-| Formato dei file | JSON con kotlinx.serialization; `Properties` dove bastano coppie chiave-valore; YAML | JSON per i pacchetti (strutture annidate), `Properties` per impostazioni e metadati semplici |
 | Allineamento con il sorgente MIT | Manuale; automatico per somiglianza | Manuale all'inizio, automatico dopo |
 | Release supportate per Zork II e III | Una per gioco; tutte quelle disponibili | Una per gioco, come per Zork I |
 | Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |

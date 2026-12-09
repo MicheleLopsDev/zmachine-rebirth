@@ -1,0 +1,13 @@
+[
+  {
+    "id": "zork1",
+    "title": "Zork I: The Great Underground Empire",
+    "archiveSha256": "709d7c0e302425d581f98cd4a664cb505921d4f6fa4f326c646024b5bc0f9409",
+    "storyPathInArchive": "zork1/data/zork1.dat",
+    "storySha256": "0ae5ac229e79094ff368b6669356444af0f35e21d862a1baaa546989085c15fd",
+    "version": 3,
+    "release": 88,
+    "serial": "840726",
+    "checksum": "a129"
+  }
+]

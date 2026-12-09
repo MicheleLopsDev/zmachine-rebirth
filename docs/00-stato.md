@@ -35,6 +35,8 @@ La struttura del progetto per Android Studio è pronta e il repository è pubbli
 | 2026-12-09 | Avvio e importazione: controllo SHA-256 automatico e bloccante solo all'importazione, copia privata del gioco | [Avvio e importazione dei giochi](11-avvio-e-importazione.md) |
 | 2026-12-09 | Lista di classi e risorse della sessione 1 (importazione) | [Sessione 1](12-sessione-1-importazione.md) |
 | 2026-12-09 | Sessione 1 implementata: header, checksum, SHA-256, lettura zip, importazione bloccante, estrattore; 20 test | [Sessione 1](12-sessione-1-importazione.md) |
+| 2026-12-09 | Regola: tutte le risorse in file JSON separati; giochi supportati spostati in `supported-games.json` (kotlinx.serialization); accenti corretti nell'output dell'estrattore; 22 test | [Formato delle risorse](13-formato-delle-risorse.md) |
+| 2026-12-09 | Regola: componenti standard di Kotlin, poi framework collaudati, codice a mano solo per prestazioni | [Stile del codice](06-stile-del-codice.md) |
 
 ## In corso
 

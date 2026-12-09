@@ -6,7 +6,7 @@ import io.github.michelelopsdev.zmachinerebirth.engine.readStoryHeader
 
 // Il controllo bloccante dell'importazione (docs/09-giochi-supportati.md, §2):
 // solo se tutti i passi vanno a buon fine il gioco può essere installato.
-fun importGame(file: ByteArray, games: List<SupportedGame> = supportedGames): ImportResult {
+fun importGame(file: ByteArray, games: List<SupportedGame> = loadSupportedGames()): ImportResult {
     val game: SupportedGame
     val story: ByteArray
 
@@ -31,11 +31,12 @@ fun importGame(file: ByteArray, games: List<SupportedGame> = supportedGames): Im
         return ImportResult.Rejected(RejectReason.HEADER_MISMATCH)
     }
     val header = readStoryHeader(story)
+    val expectedChecksum = game.checksum.toInt(16)
     val headerMatches = header.version == game.version &&
         header.release == game.release &&
         header.serial == game.serial &&
-        header.checksum == game.checksum &&
-        calculateChecksum(story, header.fileLength) == game.checksum
+        header.checksum == expectedChecksum &&
+        calculateChecksum(story, header.fileLength) == expectedChecksum
     if (!headerMatches) {
         return ImportResult.Rejected(RejectReason.HEADER_MISMATCH)
     }

@@ -6,7 +6,7 @@ Il codice di Z-Machine Rebirth deve servire da **esempio per chi inizia a progra
 
 - **Leggibile prima che furbo**: una soluzione semplice e un po' più lunga è meglio di una compatta e difficile da capire.
 - **Poche astrazioni**: niente interfacce, classi base o livelli intermedi che non servono adesso. Si aggiungono solo quando c'è un secondo caso reale.
-- **Poche dipendenze**: si usano la libreria standard di Kotlin e i meccanismi standard (per esempio `Properties`) quando bastano.
+- **Prima lo standard, poi un framework collaudato, mai la ruota reinventata**: si usano la libreria standard di Kotlin e i meccanismi standard (per esempio `Properties`) quando bastano. Se non bastano, si preferisce un framework consolidato, non nuovissimo, testato e con una buona documentazione (per esempio kotlinx.serialization per il JSON) al codice scritto a mano. Il codice scritto a mano si sceglie solo se il framework ha prestazioni pessime.
 - **Versioni stabili e collaudate**, non per forza le ultime.
 - **Nessuna dependency injection con framework**: gli oggetti si creano e si passano a mano.
 - **Funzioni brevi con nomi che dicono cosa fanno**: `readHeader`, `decodeZString`, `findCurrentRoom`.
