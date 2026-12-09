@@ -1,0 +1,21 @@
+# Documentazione di Z-Machine Rebirth
+
+Per sapere a che punto siamo: **[Stato del progetto](00-stato.md)**.
+
+Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
+
+1. [Decisioni](01-decisioni.md): scelte prese e scelte aperte.
+2. [Architettura](02-architettura.md): moduli, controlli, salvataggi, Android Studio, piano a fasi.
+3. [Traduzione multilingua](03-traduzione-multilingua.md): come si traduce un gioco senza modificarlo.
+4. [Tool di estrazione](04-tool-di-estrazione.md): come si analizza un file `.z3`.
+5. [Licenze e marchi](05-licenze-e-marchi.md): cosa è libero, cosa no, e le regole che ne derivano.
+6. [Stile del codice](06-stile-del-codice.md): codice da esempio per chi inizia con Kotlin, pochi commenti, solo dove servono.
+7. [Distribuzione](07-distribuzione.md): Play Store, itch.io, costi, requisiti, GPLv3 negli store.
+
+## Flusso di lavoro
+
+- I commit vengono preparati dall'assistente; le push le fa il maintainer.
+- Prima i documenti di analisi, poi il codice.
+- Un documento separato per ogni aspetto del progetto.
+- [Stato del progetto](00-stato.md) aggiornato a ogni passo: fatto, in corso, prossimi passi, decisioni aperte.
+- Prima di ogni sessione di sviluppo l'assistente presenta la lista di classi e risorse da implementare. Il maintainer sceglie quelle che vuole scrivere: per quelle riceve una traccia (cosa fa, ingressi e uscite, casi limite, casi di test) e poi una revisione. Il resto lo implementa l'assistente.

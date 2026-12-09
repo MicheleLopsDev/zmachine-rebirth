@@ -1,0 +1,90 @@
+# Z-Machine Rebirth
+
+Interprete Z-Machine open source in Kotlin, pensato per riportare in vita le grandi avventure testuali degli anni '80 su Android, e in seguito su PC, con un'interfaccia moderna e la traduzione in più lingue.
+
+> **Stato del progetto:** fase di analisi. Il codice non è ancora iniziato.
+> A che punto siamo: [Stato del progetto](docs/00-stato.md). La documentazione completa è nella cartella [`docs/`](docs/README.md).
+
+---
+
+## Cos'è
+
+Z-Machine Rebirth è un interprete *clean-room* della Z-Machine, la macchina virtuale usata da Infocom per le sue avventure testuali. Esegue i file di gioco originali (`.z3`) e li presenta in modo moderno:
+
+- **lettura in stile librogame**, con paragrafi narrativi ben separati e uno storico consultabile;
+- **comandi senza tastiera**: pad a frecce per muoversi e barra di verbi con icone per agire sugli oggetti;
+- **input testuale opzionale** per chi preferisce scrivere i comandi;
+- **traduzione in più lingue**, a partire dall'italiano, tramite pacchetti esterni;
+- **automap** delle stanze visitate con note personali;
+- **undo** di più mosse e salvataggi a slot;
+- **illustrazioni e audio facoltativi** da fonti libere (CC0 o pubblico dominio).
+
+I primi giochi supportati sono **Zork I, II e III** (Z-Machine versione 3).
+
+## Cosa NON contiene
+
+Questo progetto **non include nessun file di gioco**. Contiene solo l'interprete, gli strumenti e i pacchetti di traduzione.
+
+Per giocare devi procurarti il file originale (per esempio da Internet Archive) e caricarlo nell'app. Verificare di poter usare quel file è responsabilità di chi lo scarica.
+
+"Zork" è un marchio dei rispettivi proprietari. Z-Machine Rebirth è un progetto indipendente, non affiliato né approvato da loro. Dettagli in [Licenze e marchi](docs/05-licenze-e-marchi.md).
+
+## Piattaforme
+
+| Piattaforma | Stato |
+| --- | --- |
+| Android | Primo obiettivo, gratis sul Google Play Store |
+| PC (Windows, macOS, Linux) | Previsto dopo Android, gratis su itch.io |
+
+## Tecnologie
+
+- **Kotlin Multiplatform**, con motore e logica condivisi in `commonMain`
+- **Compose Multiplatform** per l'interfaccia
+- **Gradle Kotlin DSL** e *version catalog* (`gradle/libs.versions.toml`)
+- Progetto pensato per **Android Studio**: si apre, si compila e si esegue da lì senza passaggi esterni
+- **Codice semplice e massima compatibilità**: versioni stabili e collaudate invece delle più recenti, poche dipendenze, meccanismi standard quando bastano (per esempio `Properties` per le impostazioni), per girare sul maggior numero possibile di dispositivi Android
+
+## Struttura prevista
+
+| Modulo | Ruolo |
+| --- | --- |
+| `:engine-zmachine` | Motore Z-Machine in Kotlin puro: memoria, Z-string, oggetti, dizionario, istruzioni, undo |
+| `:content-pack` | Pacchetti di traduzione multilingua, icone, illustrazioni e audio |
+| `:tools-extractor` | Strumento desktop che analizza un file di gioco e produce il catalogo per traduzione e mappa |
+| `:app` | Applicazione Compose Multiplatform (Android ora, desktop in seguito) |
+
+Dettagli in [Architettura](docs/02-architettura.md).
+
+## Documentazione
+
+| Documento | Contenuto |
+| --- | --- |
+| [Stato del progetto](docs/00-stato.md) | A che punto siamo, prossimi passi, decisioni aperte |
+| [Decisioni](docs/01-decisioni.md) | Le scelte già prese e quelle ancora aperte |
+| [Architettura](docs/02-architettura.md) | Moduli, piattaforme, Android Studio, piano a fasi |
+| [Traduzione multilingua](docs/03-traduzione-multilingua.md) | Come si traduce un gioco senza modificarlo |
+| [Tool di estrazione](docs/04-tool-di-estrazione.md) | Come si analizza un file `.z3` |
+| [Licenze e marchi](docs/05-licenze-e-marchi.md) | Cosa è libero, cosa no, e cosa ne consegue |
+| [Stile del codice](docs/06-stile-del-codice.md) | Come scriviamo il codice e i commenti |
+| [Distribuzione](docs/07-distribuzione.md) | Dove e come verrà pubblicato, gratis |
+
+## Contribuire
+
+Il codice vuole essere **un esempio per chi inizia a programmare in Kotlin**: semplice da seguire, con poche astrazioni e pochi commenti, solo dove spiegano un perché o segnalano qualcosa che merita attenzione. Vedi [Stile del codice](docs/06-stile-del-codice.md).
+
+Il progetto è nella fase di analisi. Le proposte sono benvenute tramite *issue*. Prima di proporre codice, leggi [Decisioni](docs/01-decisioni.md) e [Architettura](docs/02-architettura.md).
+
+Il progetto è portato avanti da una sola persona, a costo zero: ogni risorsa (illustrazioni, icone, audio) deve essere gratuita e libera. Chi vuole contribuire con asset propri sotto licenza libera è il benvenuto.
+
+Le traduzioni in nuove lingue saranno il modo più semplice per contribuire: aggiungere una lingua vorrà dire aggiungere una cartella di file, senza toccare il codice.
+
+## Licenza
+
+GPLv3, come ScummVM. Vedi [Licenze e marchi](docs/05-licenze-e-marchi.md).
+
+## Ringraziamenti
+
+- Infocom, per aver creato la Z-Machine e i suoi giochi.
+- Microsoft, per aver rilasciato nel 2025 il sorgente di Zork I-III sotto licenza MIT.
+- Graham Nelson e la comunità dell'Interactive Fiction, per *The Z-Machine Standards Document*.
+- Gli autori di ztools, ZDevtools e ZILF, usati come riferimento per i test.

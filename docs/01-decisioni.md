@@ -1,0 +1,42 @@
+# Decisioni
+
+Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla tabella "Prese".
+
+## Prese
+
+| Data | Decisione | Motivo |
+| --- | --- | --- |
+| 2026-12-09 | Distribuzione gratuita: APK sul Play Store, versione PC su itch.io | Raggiungere più giocatori possibile senza costi per loro |
+| 2026-12-09 | Risorse da archivi open source; generate con l'IA solo se non si trova nulla | Massima libertà di licenza a costo zero |
+| 2026-12-09 | Dopo i tool e l'estrazione, una fase di sola analisi su quali risorse servono e come ottenerle, prima del codice del gioco | Decidere con i dati estratti, non a priori |
+| 2026-12-09 | Budget zero oltre all'abbonamento già attivo, un solo sviluppatore | Progetto open source personale: niente artisti, servizi o librerie a pagamento |
+| 2026-12-09 | Prima di ogni sessione di sviluppo l'assistente presenta la lista di classi e risorse da implementare; il maintainer sceglie quelle che vuole scrivere (con traccia e verifica), il resto lo fa l'assistente | La scelta si fa quando il lavoro è concreto, non in anticipo |
+| 2026-12-09 | Un documento per ogni aspetto più un documento di stato aggiornato a ogni passo | Facile riprendere il lavoro, tornare indietro e verificare lo stato |
+| 2026-12-09 | Il codice è un esempio per chi inizia con Kotlin: poche astrazioni, pochi commenti, solo sul perché o su ciò che merita attenzione (vedi [Stile del codice](06-stile-del-codice.md)) | Il progetto deve essere facile da seguire e da imparare |
+| 2026-12-09 | Codice semplice, versioni stabili e collaudate, massima compatibilità Android; impostazioni con `Properties` invece di DataStore | Girare sul maggior numero di dispositivi con meno complessità |
+| 2026-12-09 | Commit preparati dall'assistente, push fatte dal maintainer | Il maintainer controlla cosa arriva su GitHub |
+| 2026-12-09 | Progetto pienamente compatibile con Android Studio | È l'ambiente di sviluppo del maintainer |
+| 2026-12-09 | Si parte dai tool di estrazione, prima del motore completo | Servono per traduzione, mappa e scelta delle illustrazioni |
+| 2026-12-09 | Il maintainer scrive alcune parti in Kotlin, con traccia e revisione | Allenamento nella scrittura Kotlin |
+| 2026-12-09 | Kotlin Multiplatform da subito, inizialmente solo target Android | Il PC arriverà senza dover migrare UI e risorse |
+| 2026-12-09 | Traduzioni multilingua, con una cartella per lingua | Aggiungere una lingua non deve richiedere codice |
+| 2026-12-09 | Traduzione per indirizzo della stringa con modelli di frase | È deterministica e gestisce articoli, generi e accordi |
+| 2026-12-09 | Il progetto non include file di gioco | L'utente carica l'originale che si è procurato |
+| 2026-12-09 | Nome "Z-Machine Rebirth", senza "Zork" | Il marchio Zork non è libero |
+| 2026-12-09 | Licenza GPLv3, come ScummVM | Copyleft coerente con i progetti di preservazione |
+
+## Aperte
+
+| Scelta | Opzioni | Raccomandazione |
+| --- | --- | --- |
+| Account Play Store (25 dollari una tantum) | Pagarlo; pubblicare solo su F-Droid, GitHub e itch.io | Da decidere: è l'unica spesa prevista oltre all'abbonamento |
+| Pubblicazione anche su F-Droid | Sì; no | Sì, se le dipendenze restano tutte open source |
+| Dove gira l'estrattore | Strumento desktop da Android Studio; schermata di debug nell'app; entrambi | Strumento desktop |
+| Profondità dell'analisi del codice | Disassemblatore; decompilatore verso uno pseudo-ZIL | Disassemblatore |
+| Formato dei file | JSON con kotlinx.serialization; `Properties` dove bastano coppie chiave-valore; YAML | JSON per i pacchetti (strutture annidate), `Properties` per impostazioni e metadati semplici |
+| Allineamento con il sorgente MIT | Manuale; automatico per somiglianza | Manuale all'inizio, automatico dopo |
+| Release supportate | Una per gioco; tutte quelle disponibili | Una per gioco, da fissare sui file reali |
+| Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |
+| Lingua del README | Italiano; inglese; entrambi | Da decidere |
+| Interfaccia librogame | Parser con impaginazione migliore; scelte guidate | Parser con impaginazione migliore |
+| Formato salvataggi | Quetzal standard; formato proprio | Quetzal |
