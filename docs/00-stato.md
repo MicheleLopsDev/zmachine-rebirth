@@ -32,6 +32,7 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 | 2026-12-09 | Zork I: versione supportata fissata (release 88, serial 840726) con impronte SHA-256 | [Giochi supportati](09-giochi-supportati.md) |
 | 2026-12-09 | Analisi dell'archivio di Zork I: si usa solo il file della storia, il resto si scarta; lettura zip e SHA-256 con `expect`/`actual` | [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md) |
 | 2026-12-09 | Verifica ed estrazione dei file di gioco in codice comune; scelta del file per piattaforma (Android interna/SD, Windows) | [Architettura](02-architettura.md), [Analisi dell'archivio di Zork I](10-analisi-archivio-zork1.md) |
+| 2026-12-09 | Analisi di avvio e importazione: controllo SHA-256 automatico e comune | [Avvio e importazione dei giochi](11-avvio-e-importazione.md) |
 
 ## In corso
 
@@ -50,6 +51,7 @@ La struttura del progetto per Android Studio è pronta e verificata, e il reposi
 L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.md#aperte). Le più urgenti:
 
 - quale release di Zork II e III supportare;
+- se ricontrollare lo SHA-256 a ogni avvio e se copiare il gioco nella cartella privata dell'app;
 - dove gira l'estrattore (desktop o anche nell'app);
 - lingua del README (italiano, inglese o entrambi);
 - se pagare l'account Play Store (25 dollari una tantum) o pubblicare solo su F-Droid, GitHub e itch.io.

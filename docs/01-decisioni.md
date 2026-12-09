@@ -6,6 +6,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Data | Decisione | Motivo |
 | --- | --- | --- |
+| 2026-12-09 | Nelle versioni compilate il controllo SHA-256 è automatico e fa parte dell'inizializzazione comune ad Android e Windows | L'utente non deve fare nulla; stesso comportamento ovunque |
 | 2026-12-09 | Verifica ed estrazione dei file di gioco in codice comune (`:content-pack`); solo la scelta del file è per piattaforma (Android: memoria interna o SD; Windows: file system) | Stesso comportamento su Android e PC |
 | 2026-12-09 | Lettura di zip e SHA-256 con `expect`/`actual` in `:content-pack`, usando solo la libreria standard Java | Nessuna dipendenza esterna; il doppione tra Android e PC è di poche righe |
 | 2026-12-09 | Zork I supportato: elemento Internet Archive `msdos_Zork_I_-_The_Great_Underground_Empire_1980` (release 88, serial 840726), citato per nome senza link | Versione scelta dal maintainer e facile da reperire |
@@ -41,6 +42,8 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | Profondità dell'analisi del codice | Disassemblatore; decompilatore verso uno pseudo-ZIL | Disassemblatore |
 | Formato dei file | JSON con kotlinx.serialization; `Properties` dove bastano coppie chiave-valore; YAML | JSON per i pacchetti (strutture annidate), `Properties` per impostazioni e metadati semplici |
 | Allineamento con il sorgente MIT | Manuale; automatico per somiglianza | Manuale all'inizio, automatico dopo |
+| Quando ricontrollare lo SHA-256 | A ogni avvio; solo all'importazione | A ogni avvio (vedi [Avvio e importazione](11-avvio-e-importazione.md)) |
+| Dove tenere il gioco importato | Copia nella cartella privata dell'app; rilettura del file dell'utente | Copia nella cartella privata |
 | Release supportate per Zork II e III | Una per gioco; tutte quelle disponibili | Una per gioco, come per Zork I |
 | Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |
 | Lingua del README | Italiano; inglese; entrambi | Da decidere |
