@@ -23,7 +23,7 @@ games/
 └── zork3/
 ```
 
-L'estrattore riceve come argomento il percorso del file in `story/` e scrive i suoi risultati in `catalog-local/`, anch'esso ignorato.
+L'estrattore riceve come argomento lo zip in `originale/` oppure il file in `story/`, lo verifica con le impronte di [Giochi supportati](09-giochi-supportati.md) e scrive i suoi risultati in `catalog-local/`, anch'esso ignorato.
 
 ## 2. Cosa contiene un file .z3 e cosa estrarre
 

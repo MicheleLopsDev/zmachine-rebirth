@@ -2,6 +2,8 @@
 
 *Aggiornato al 9 dicembre 2026. Questo documento non è una consulenza legale.*
 
+> Il progetto non distribuisce file di gioco e non si assume alcuna responsabilità sui file che gli utenti si procurano. Il controllo con SHA-256 (vedi [Giochi supportati](09-giochi-supportati.md)) è solo tecnico.
+
 ## 1. Il progetto
 
 Z-Machine Rebirth è distribuito sotto **GPLv3**, come ScummVM. Chi modifica e ridistribuisce il progetto deve rilasciare anche il proprio codice sotto la stessa licenza.

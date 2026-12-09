@@ -47,11 +47,19 @@ Attenzione: sono versioni di sviluppo finali, non identiche a quelle vendute all
 
 ### 3. Internet Archive
 
-Su [Internet Archive](https://archive.org) si trovano copie delle versioni originali, scaricabili gratuitamente. Ricorda però che "scaricabile gratis" non vuol dire "libero": le release commerciali non sono coperte dalla licenza MIT e restano dei rispettivi proprietari. Verificare di poterle usare è responsabilità di chi le scarica. Per questo il progetto non mette link diretti a quei file e l'app non li scarica.
+Su Internet Archive si trovano copie delle versioni originali, scaricabili gratuitamente. Ricorda però che "scaricabile gratis" non vuol dire "libero": le release commerciali non sono coperte dalla licenza MIT e restano dei rispettivi proprietari. Verificare di poterle usare è responsabilità di chi le scarica. Per questo il progetto non mette link diretti a quei file e l'app non li scarica.
 
-### Quale release ti serve
+### Versioni compatibili
 
-L'app riconosce il gioco da release, serial e checksum. L'elenco delle release supportate da ogni pacchetto di traduzione sarà in [Stato del progetto](docs/00-stato.md) appena fissato.
+L'app riconosce il file dalla sua impronta SHA-256 e dall'header (release, serial, checksum). Al momento è supportata:
+
+| Gioco | Versione | Release / serial |
+| --- | --- | --- |
+| Zork I | Elemento Internet Archive `msdos_Zork_I_-_The_Great_Underground_Empire_1980`, archivio `Zork_I_-_The_Great_Underground_Empire_1980.zip` | 88 / 840726 |
+
+L'app accetta lo zip così com'è: lo verifica e ne legge solo il file della storia, senza estrarre né eseguire i programmi DOS che contiene. Impronte e dettagli sono in [Giochi supportati](docs/09-giochi-supportati.md).
+
+> **Esclusione di responsabilità.** Z-Machine Rebirth non distribuisce file di gioco e non si assume alcuna responsabilità sui file che ti procuri, né sulla loro provenienza, liceità o sicurezza. Il controllo SHA-256 serve solo a garantire che le operazioni del progetto (estrazione, traduzione, gioco) funzionino con la versione supportata: non è una garanzia legale né un controllo antivirus.
 
 ## Piattaforme
 
@@ -100,6 +108,7 @@ Dettagli in [Architettura](docs/02-architettura.md).
 | [Stile del codice](docs/06-stile-del-codice.md) | Come scriviamo il codice e i commenti |
 | [Distribuzione](docs/07-distribuzione.md) | Dove e come verrà pubblicato, gratis |
 | [Modalità di gioco](docs/08-modalita-di-gioco.md) | Classica e migliorata |
+| [Giochi supportati](docs/09-giochi-supportati.md) | Versioni supportate, impronte SHA-256, verifica |
 
 ## Contribuire
 

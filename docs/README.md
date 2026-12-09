@@ -12,6 +12,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 6. [Stile del codice](06-stile-del-codice.md): codice da esempio per chi inizia con Kotlin, pochi commenti, solo dove servono.
 7. [Distribuzione](07-distribuzione.md): Play Store, itch.io, costi, requisiti, GPLv3 negli store.
 8. [Modalità di gioco](08-modalita-di-gioco.md): classica e migliorata, cosa c'è in ciascuna.
+9. [Giochi supportati](09-giochi-supportati.md): versioni supportate, impronte SHA-256, verifica ed estrazione.
 
 ## Flusso di lavoro
 

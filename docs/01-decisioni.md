@@ -6,6 +6,8 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Data | Decisione | Motivo |
 | --- | --- | --- |
+| 2026-12-09 | Zork I supportato: elemento Internet Archive `msdos_Zork_I_-_The_Great_Underground_Empire_1980` (release 88, serial 840726), citato per nome senza link | Versione scelta dal maintainer e facile da reperire |
+| 2026-12-09 | Verifica con SHA-256 dello zip e del file della storia; si estrae solo il file della storia, mai i programmi DOS | Integrità del file e sicurezza |
 | 2026-12-09 | Modalità implementate in una sola app: si sceglie a inizio partita e si può cambiare dalle impostazioni della partita | Un solo codice e un solo APK; la modalità si salva con la partita |
 | 2026-12-09 | Due modalità di gioco: classica (fedele, minimo di aiuti) e migliorata (tutte le migliorie) | Rispettare chi vuole l'esperienza originale e offrire comodità a chi le preferisce |
 | 2026-12-09 | Distribuzione gratuita: APK sul Play Store, versione PC su itch.io | Raggiungere più giocatori possibile senza costi per loro |
@@ -37,7 +39,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | Profondità dell'analisi del codice | Disassemblatore; decompilatore verso uno pseudo-ZIL | Disassemblatore |
 | Formato dei file | JSON con kotlinx.serialization; `Properties` dove bastano coppie chiave-valore; YAML | JSON per i pacchetti (strutture annidate), `Properties` per impostazioni e metadati semplici |
 | Allineamento con il sorgente MIT | Manuale; automatico per somiglianza | Manuale all'inizio, automatico dopo |
-| Release supportate | Una per gioco; tutte quelle disponibili | Una per gioco, da fissare sui file reali |
+| Release supportate per Zork II e III | Una per gioco; tutte quelle disponibili | Una per gioco, come per Zork I |
 | Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |
 | Lingua del README | Italiano; inglese; entrambi | Da decidere |
 | Interfaccia librogame | Parser con impaginazione migliore; scelte guidate | Parser con impaginazione migliore |
