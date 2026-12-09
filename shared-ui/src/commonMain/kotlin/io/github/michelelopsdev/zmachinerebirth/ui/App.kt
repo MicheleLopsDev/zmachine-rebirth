@@ -51,7 +51,8 @@ fun App(privateFolder: String, pickFile: (onPicked: (ByteArray) -> Unit) -> Unit
         } else {
             key(gameId) {
                 val translation = remember { library.readTranslation(gameId, LANGUAGE)?.let { loadTranslation(it) } }
-                val help = remember { loadGameHelp(gameId, LANGUAGE) }
+                // Senza traduzione si gioca in inglese, quindi anche la guida è in inglese.
+                val help = remember { loadGameHelp(gameId, translation?.language ?: "en") }
                 GameScreen(gameId, story, translation, help, saves, text, onBack = { openGame(null) })
             }
         }

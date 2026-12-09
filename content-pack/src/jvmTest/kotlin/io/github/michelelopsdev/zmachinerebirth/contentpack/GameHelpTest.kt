@@ -17,6 +17,14 @@ class GameHelpTest {
     }
 
     @Test
+    fun `la guida inglese risponde a help`() {
+        val help = assertNotNull(loadGameHelp("zork1", "en"))
+        assertTrue(help.isHelpCommand("HELP"))
+        assertFalse(help.isHelpCommand("aiuto"))
+        assertTrue("MOVING" in help.text())
+    }
+
+    @Test
     fun `senza file di guida non c'è aiuto`() {
         assertNull(loadGameHelp("zork1", "xx"))
     }

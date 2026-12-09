@@ -92,7 +92,7 @@ Scelte fatte per Zork I (si cambiano nel file):
 
 ## 6. La guida "aiuto"
 
-Scrivendo `aiuto` compare una guida con i comandi principali, le direzioni e le cose utili da sapere. La mostra l'app: il gioco non vede il comando e non conta una mossa. Funziona anche in console con `--play` e una traduzione.
+Scrivendo `aiuto` (o `help`) compare una guida con i comandi principali, le direzioni e le cose utili da sapere. La guida è nella lingua in cui si gioca: in italiano con la traduzione installata, in inglese (`help_en.json`) senza. La mostra l'app: il gioco non vede il comando e non conta una mossa. Funziona anche in console con `--play` e una traduzione.
 
 Il testo sta in `content-pack/src/commonMain/resources/translations/<gioco>/help_<lingua>.json`, insieme a `objects` e `input`:
 

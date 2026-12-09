@@ -71,7 +71,7 @@ private fun checkGame(path: String): ImportResult.Valid {
 // Il ciclo di gioco in console: si esegue fino alla richiesta di una riga, si stampa e si legge la risposta.
 private fun play(game: ImportResult.Valid, translationFile: File?) {
     val machine = ZMachine(game.story)
-    var help: GameHelp? = null
+    var help: GameHelp? = loadGameHelp(game.game.id, "en")
     if (translationFile != null) {
         val catalog = catalogFromJson(readExisting(translationFile))
         if (!matchesGame(catalog, game.game.id, game.game.release, game.game.serial)) {
