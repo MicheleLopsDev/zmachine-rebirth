@@ -15,16 +15,20 @@ import androidx.compose.ui.graphics.Color
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameStatus
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
+import io.github.michelelopsdev.zmachinerebirth.contentpack.loadTranslation
 import io.github.michelelopsdev.zmachinerebirth.contentpack.readSettings
 import io.github.michelelopsdev.zmachinerebirth.contentpack.writeSettings
 
 private const val LAST_GAME_KEY = "lastGameId"
 
+// La lingua dell'interfaccia è anche quella del gioco, se la sua traduzione è installata.
+private const val LANGUAGE = "it"
+
 // La piattaforma passa la sua cartella privata e il modo di scegliere un file; il resto è uguale su Android e PC.
 // pickFile riceve la funzione da chiamare con il contenuto del file scelto.
 @Composable
 fun App(privateFolder: String, pickFile: (onPicked: (ByteArray) -> Unit) -> Unit) {
-    val text = remember { loadUiText() }
+    val text = remember { loadUiText(LANGUAGE) }
     val library = remember { GameLibrary(privateFolder) }
     val saves = remember { SaveStore(privateFolder) }
     val settingsPath = "$privateFolder/settings.properties"
@@ -45,7 +49,8 @@ fun App(privateFolder: String, pickFile: (onPicked: (ByteArray) -> Unit) -> Unit
             LibraryScreen(library, text, pickFile, onPlay = { openGame(it) })
         } else {
             key(gameId) {
-                GameScreen(gameId, story, saves, text, onBack = { openGame(null) })
+                val translation = remember { library.readTranslation(gameId, LANGUAGE)?.let { loadTranslation(it) } }
+                GameScreen(gameId, story, translation, saves, text, onBack = { openGame(null) })
             }
         }
     }

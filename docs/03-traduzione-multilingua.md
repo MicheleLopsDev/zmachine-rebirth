@@ -61,6 +61,8 @@ Ciò che non è tradotto resta nella lingua originale. Il gioco non si blocca ma
 
 ## 3. Struttura di un pacchetto
 
+> Oggi (sessione 8) una traduzione è fatta di tre file: `strings_<lingua>.json` (privato), `objects_<lingua>.json` e `input_<lingua>.json` (nelle risorse dell'app). Vedi [Il gioco tradotto](20-gioco-tradotto.md). La struttura qui sotto è l'obiettivo finale, con mappa, grammatica e modelli di frase.
+
 ```
 packs/zork1-r<release>-<serial>/
 ├── manifest.json

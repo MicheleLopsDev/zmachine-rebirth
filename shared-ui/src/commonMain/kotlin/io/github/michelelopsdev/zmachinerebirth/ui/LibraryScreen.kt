@@ -66,6 +66,13 @@ fun LibraryScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
+        SimpleButton(text.importTranslation) {
+            pickFile { file ->
+                val catalog = library.installTranslation(file)
+                message = if (catalog != null) "${text.translationDone}: ${catalog.language}" else text.translationRejected
+            }
+        }
+        Spacer(Modifier.height(8.dp))
         BasicText(message)
     }
 }

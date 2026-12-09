@@ -23,6 +23,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 17. [Sessione 5: salvataggi](17-sessione-5-salvataggi.md): Quetzal, salvataggio automatico e ripresa della partita.
 18. [Sessione 6: estrazione dei testi](18-estrazione-testi.md): il comando `--strings`, il formato di `strings_<lingua>.json` e come aggiungere una lingua.
 19. [Sessione 7: foglio di traduzione](19-foglio-di-traduzione.md): CSV per Google Fogli con contesto, bozza automatica e rilettura in `strings_<lingua>.json`.
+20. [Sessione 8: il gioco tradotto](20-gioco-tradotto.md): testi per indirizzo nell'interprete, articoli accordati al genere, comandi in italiano, importazione della traduzione nell'app.
 
 ## Flusso di lavoro
 

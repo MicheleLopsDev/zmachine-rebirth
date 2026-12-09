@@ -58,6 +58,9 @@ class ObjectTable(private val memory: ByteArray, private val tableAddress: Int, 
 
     private fun propertiesAddress(objectNumber: Int) = readWord(memory, entryAddress(objectNumber) + 7)
 
+    // Il nome breve inizia subito dopo il byte con la sua lunghezza: è l'indirizzo usato dalle traduzioni.
+    fun nameAddress(objectNumber: Int): Int = propertiesAddress(objectNumber) + 1
+
     fun name(objectNumber: Int): String {
         val address = propertiesAddress(objectNumber)
         if (readByte(memory, address) == 0) return ""

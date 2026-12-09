@@ -61,12 +61,12 @@ internal fun ZMachine.execute1Op(opcode: Int, a: Int) {
         0x04 -> storeResult(objects.propertyLength(a))
         0x05 -> writeVariableInPlace(a, toSigned(readVariableInPlace(a)) + 1)
         0x06 -> writeVariableInPlace(a, toSigned(readVariableInPlace(a)) - 1)
-        0x07 -> print(decodeText(memory, a, header.abbreviations).text)
+        0x07 -> printText(a, decodeText(memory, a, header.abbreviations).text)
         0x09 -> objects.remove(a)
-        0x0A -> print(objects.name(a))
+        0x0A -> printObjectName(a)
         0x0B -> returnFromRoutine(a)
         0x0C -> pc += toSigned(a) - 2
-        0x0D -> print(decodeText(memory, a * 2, header.abbreviations).text)
+        0x0D -> printText(a * 2, decodeText(memory, a * 2, header.abbreviations).text)
         0x0E -> storeResult(readVariableInPlace(a))
         0x0F -> storeResult(a.inv())
         else -> error("Istruzione 1OP sconosciuta: $opcode")
@@ -99,9 +99,10 @@ internal fun ZMachine.execute0Op(opcode: Int) {
 }
 
 private fun ZMachine.printInlineText() {
-    val decoded = decodeText(memory, pc, header.abbreviations)
+    val address = pc
+    val decoded = decodeText(memory, address, header.abbreviations)
     pc = decoded.nextAddress
-    print(decoded.text)
+    printText(address, decoded.text)
 }
 
 internal fun ZMachine.executeVar(opcode: Int, operands: List<Int>) {

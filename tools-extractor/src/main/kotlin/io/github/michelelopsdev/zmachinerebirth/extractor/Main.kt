@@ -7,6 +7,8 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.buildCatalog
 import io.github.michelelopsdev.zmachinerebirth.contentpack.catalogFromJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.catalogToJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
+import io.github.michelelopsdev.zmachinerebirth.contentpack.loadTranslation
+import io.github.michelelopsdev.zmachinerebirth.contentpack.matchesGame
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.StoryHeader
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
@@ -24,7 +26,8 @@ fun main(args: Array<String>) {
             printLibrary(library)
         }
         args.size == 2 && args[0] == "--list" -> printLibrary(GameLibrary(args[1]))
-        args.size == 2 && args[0] == "--play" -> play(checkGame(args[1]))
+        args.size == 2 && args[0] == "--play" -> play(checkGame(args[1]), null)
+        args.size == 3 && args[0] == "--play" -> play(checkGame(args[1]), File(args[2]))
         args.size == 3 && args[0] == "--strings" -> exportStrings(checkGame(args[1]), File(args[2]))
         args.size == 3 && args[0] == "--export-csv" -> exportSheet(File(args[1]), File(args[2]))
         args.size == 5 && args[0] == "--import-csv" -> importSheet(File(args[1]), File(args[2]), args[3], File(args[4]))
@@ -33,7 +36,7 @@ fun main(args: Array<String>) {
             println("  tools-extractor <zip o file della storia>                 verifica il gioco")
             println("  tools-extractor <zip o file della storia> --install <cartella>  verifica e installa")
             println("  tools-extractor --list <cartella>                         mostra la libreria")
-            println("  tools-extractor --play <zip o file della storia>          gioca in console")
+            println("  tools-extractor --play <zip o file della storia> [strings_xx.json]  gioca in console, anche tradotto")
             println("  tools-extractor --strings <zip o file della storia> <file .json>  estrae i testi inglesi")
             println("  tools-extractor --export-csv <strings_en.json> <foglio.csv>     crea il foglio di traduzione")
             println("  tools-extractor --import-csv <strings_en.json> <foglio.csv> <lingua> <strings_xx.json>")
@@ -64,8 +67,16 @@ private fun checkGame(path: String): ImportResult.Valid {
 }
 
 // Il ciclo di gioco in console: si esegue fino alla richiesta di una riga, si stampa e si legge la risposta.
-private fun play(game: ImportResult.Valid) {
+private fun play(game: ImportResult.Valid, translationFile: File?) {
     val machine = ZMachine(game.story)
+    if (translationFile != null) {
+        val catalog = catalogFromJson(readExisting(translationFile))
+        if (!matchesGame(catalog, game.game.id, game.game.release, game.game.serial)) {
+            println("La traduzione è per un'altra versione del gioco: ${catalog.game} r${catalog.release}/${catalog.serial}")
+            exitProcess(1)
+        }
+        machine.translation = loadTranslation(catalog)
+    }
     // In console il comando "save" scrive <id>.qzl nella cartella da cui si lancia; "restore" lo rilegge.
     val saveFile = File("${game.game.id}.qzl")
     machine.onSave = { data -> saveFile.writeBytes(data); true }

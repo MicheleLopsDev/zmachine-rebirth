@@ -22,6 +22,9 @@ data class UiText(
     val headerMismatch: String,
     val engineError: String,
     val newGame: String,
+    val importTranslation: String,
+    val translationDone: String,
+    val translationRejected: String,
 ) {
     fun rejectMessage(reason: RejectReason): String = when (reason) {
         RejectReason.UNKNOWN_ARCHIVE -> unknownArchive

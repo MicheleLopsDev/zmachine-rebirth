@@ -39,6 +39,9 @@ class ZMachine(private val originalStory: ByteArray) {
     var onSave: ((ByteArray) -> Boolean)? = null
     var onRestore: (() -> ByteArray?)? = null
 
+    // Senza traduzione si gioca in inglese, come nell'originale.
+    var translation: Translation? = null
+
     init {
         require(header.version == 3) { "Per ora è supportata solo la versione 3, questo file è la ${header.version}" }
     }
@@ -64,7 +67,8 @@ class ZMachine(private val originalStory: ByteArray) {
         val parseBuffer = read[1]
         // Il buffer dice quanti caratteri entrano; il gioco si aspetta tutto minuscolo.
         val maxLength = readByte(memory, textBuffer) - 1
-        val text = line.lowercase().take(maxLength)
+        val command = translation?.commands?.toEnglish(line) ?: line
+        val text = command.lowercase().take(maxLength)
         for ((index, char) in text.withIndex()) {
             writeByte(memory, textBuffer + 1 + index, char.code)
         }
@@ -75,7 +79,7 @@ class ZMachine(private val originalStory: ByteArray) {
     // La riga di stato della v3: stanza attuale e punteggio, oppure l'ora nei giochi "a tempo".
     fun statusLine(): String {
         val location = readVariable(16)
-        val room = if (location == 0) "" else objects.name(location)
+        val room = if (location == 0) "" else objectName(location)
         val isTimeGame = (readByte(memory, 1) and 0x02) != 0
         val first = readVariable(17).toShort().toInt()
         val second = readVariable(18)
@@ -155,6 +159,26 @@ class ZMachine(private val originalStory: ByteArray) {
 
     internal fun print(text: String) {
         output.append(text)
+    }
+
+    // Ogni testo della storia passa da qui: se la traduzione ha il testo di quell'indirizzo, si usa quello.
+    internal fun printText(address: Int, original: String) {
+        print(translation?.texts?.get(address) ?: original)
+    }
+
+    internal fun objectName(objectNumber: Int): String {
+        val original = objects.name(objectNumber)
+        return translation?.texts?.get(objects.nameAddress(objectNumber)) ?: original
+    }
+
+    internal fun printObjectName(objectNumber: Int) {
+        val name = objectName(objectNumber)
+        val translation = translation
+        if (translation?.language == "it") {
+            val gender = translation.genders[objectNumber] ?: Gender.MALE
+            fixItalianArticle(output, name, gender)
+        }
+        print(name)
     }
 
     internal fun call(packedAddress: Int, arguments: List<Int>, storeVariable: Int?) {

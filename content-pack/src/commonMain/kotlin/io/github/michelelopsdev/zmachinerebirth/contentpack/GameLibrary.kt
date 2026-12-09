@@ -33,6 +33,30 @@ class GameLibrary(privateFolder: String) {
 
     fun readStory(id: String): ByteArray? = readFile(storyPath(id))
 
+    // Accetta un strings_<lingua>.json solo se è per un gioco installato e per la stessa versione.
+    // Restituisce il catalogo installato, oppure null se il file non va bene.
+    fun installTranslation(content: ByteArray): StringCatalog? {
+        val catalog = try {
+            catalogFromJson(content.decodeToString())
+        } catch (exception: SerializationException) {
+            return null
+        }
+        // La lingua diventa parte del nome del file: solo lettere, come "it" o "es".
+        if (catalog.language.isEmpty() || !catalog.language.all { it.isLetter() }) return null
+        val game = list().map { it.game }.firstOrNull { matchesGame(catalog, it.id, it.release, it.serial) } ?: return null
+        writeFile(translationPath(game.id, catalog.language), content)
+        return catalog
+    }
+
+    fun readTranslation(id: String, language: String): StringCatalog? {
+        val content = readFile(translationPath(id, language)) ?: return null
+        return try {
+            catalogFromJson(content.decodeToString())
+        } catch (exception: SerializationException) {
+            null
+        }
+    }
+
     fun remove(id: String) {
         deleteFolder("$libraryFolder/$id")
     }
@@ -52,4 +76,6 @@ class GameLibrary(privateFolder: String) {
     private fun storyPath(id: String) = "$libraryFolder/$id/$STORY_FILE"
 
     private fun infoPath(id: String) = "$libraryFolder/$id/$INFO_FILE"
+
+    private fun translationPath(id: String, language: String) = "$libraryFolder/$id/strings_$language.json"
 }

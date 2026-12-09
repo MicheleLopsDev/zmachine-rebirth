@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
+import io.github.michelelopsdev.zmachinerebirth.engine.Translation
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
 
 private val gameTextStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 15.sp)
@@ -36,9 +37,17 @@ private val gameTextStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSiz
 // Una partita: si riprende dal salvataggio automatico se c'è, e se ne scrive uno nuovo dopo ogni comando,
 // così chiudere l'app (o farla chiudere da Android) non fa perdere nulla.
 @Composable
-fun GameScreen(gameId: String, story: ByteArray, saves: SaveStore, text: UiText, onBack: () -> Unit) {
+fun GameScreen(
+    gameId: String,
+    story: ByteArray,
+    translation: Translation?,
+    saves: SaveStore,
+    text: UiText,
+    onBack: () -> Unit,
+) {
     val machine = remember {
         ZMachine(story).apply {
+            this.translation = translation
             onSave = { data -> saves.save(gameId, data); true }
             onRestore = { saves.load(gameId) }
         }
