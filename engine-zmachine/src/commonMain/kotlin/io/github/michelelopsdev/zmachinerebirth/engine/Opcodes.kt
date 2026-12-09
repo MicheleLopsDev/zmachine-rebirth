@@ -80,8 +80,13 @@ internal fun ZMachine.execute0Op(opcode: Int) {
         0x02 -> printInlineText()
         0x03 -> { printInlineText(); print("\n"); returnFromRoutine(1) }
         0x04 -> Unit
-        // Salvataggio e caricamento non sono ancora implementati: il gioco riceve "non riuscito".
-        0x05, 0x06 -> branch(false)
+        // In v3 save e restore sono seguiti da un salto: il gioco lo usa per dire "Ok." o "Failed."
+        // Il salvataggio ricorda il punto del salto; dopo un restore si riparte da lì, come se il save fosse appena riuscito.
+        0x05 -> branch(onSave?.invoke(saveForGame()) ?: false)
+        0x06 -> {
+            val data = onRestore?.invoke()
+            branch(data != null && loadState(data))
+        }
         0x07 -> restart()
         0x08 -> returnFromRoutine(stack.removeLast())
         0x09 -> stack.removeLast()
@@ -106,7 +111,10 @@ internal fun ZMachine.executeVar(opcode: Int, operands: List<Int>) {
         0x02 -> writeByte(memory, (operands[0] + toSigned(operands[1])) and 0xFFFF, operands[2])
         0x03 -> objects.setProperty(operands[0], operands[1], operands[2])
         // Il gioco si ferma qui: la riga arriva con provideInput e run() riparte dall'istruzione dopo.
-        0x04 -> pendingRead = intArrayOf(operands[0], operands[1])
+        0x04 -> {
+            pendingRead = intArrayOf(operands[0], operands[1])
+            readInstructionStart = instructionStart
+        }
         0x05 -> print(zsciiToChar(operands[0]).toString())
         0x06 -> print(toSigned(operands[0]).toString())
         0x07 -> storeResult(randomNumber(toSigned(operands[0])))

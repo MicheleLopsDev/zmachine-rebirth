@@ -20,6 +20,8 @@ data class UiText(
     val missingStory: String,
     val unknownStory: String,
     val headerMismatch: String,
+    val engineError: String,
+    val newGame: String,
 ) {
     fun rejectMessage(reason: RejectReason): String = when (reason) {
         RejectReason.UNKNOWN_ARCHIVE -> unknownArchive

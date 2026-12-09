@@ -1,13 +1,13 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** sessione 4 implementata: prima versione di Zork I sull'app Android, in inglese
+**Fase attuale:** sessione 5 implementata: Zork I giocabile su Android, con salvataggi e ripresa della partita
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
 ## In breve
 
-La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e libreria) sono completate. Con la sessione 3 l'interprete Z-Machine v3 fa giocare Zork I in console (`tools-extractor --play`) e con la sessione 4 lo stesso codice gira nell'app Android: si importa lo zip dal telefono e si gioca in inglese. Mancano salvataggi, traduzione ed estrattore completo.
+La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e libreria) sono completate. Con la sessione 3 l'interprete Z-Machine v3 fa giocare Zork I in console (`tools-extractor --play`) e con la sessione 4 lo stesso codice gira nell'app Android: si importa lo zip dal telefono e si gioca in inglese. Con la sessione 5 funzionano `save` e `restore` (Quetzal), la partita si salva da sola dopo ogni comando e l'app riapre l'ultima partita. Mancano traduzione ed estrattore completo.
 
 ## Fatto
 
@@ -42,21 +42,23 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-09 | Sessione 2 implementata: FileStorage, GameLibrary, game.json, opzioni --install e --list dell'estrattore; 34 test | [Sessione 2](14-sessione-2-libreria.md) |
 | 2026-12-09 | Sessione 3: interprete Z-Machine v3 (testo, oggetti, dizionario, istruzioni) e opzione --play; Zork I si gioca in console; 41 test | [Sessione 3](15-sessione-3-interprete.md) |
 | 2026-12-09 | Sessione 4: app Android con importazione dal telefono, libreria e schermata di gioco | [Sessione 4](16-sessione-4-android.md) |
+| 2026-12-09 | Sessioni 3 e 4 verificate sul PC, app installata sul telefono del maintainer, pubblicate su GitHub | [Sessione 4](16-sessione-4-android.md) |
+| 2026-12-09 | Sessione 5: salvataggi Quetzal, salvataggio automatico, ripresa dell'ultima partita; 50 test | [Sessione 5](17-sessione-5-salvataggi.md) |
 
 ## In corso
 
 | Cosa | Chi | Note |
 | --- | --- | --- |
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
-| Prova sul telefono e revisione delle sessioni 1-4 | Maintainer | Vedi [Sessione 4](16-sessione-4-android.md#4-come-provarla) |
+| Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
 
 ## Prossimi passi
 
 1. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 2. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I.
-3. Salvataggi (Quetzal), così la partita non si perde chiudendo l'app.
-4. Estrattore completo: disassemblatore, mappa, grammatica.
-5. Traduzione italiana.
+3. Estrattore completo: disassemblatore, mappa, grammatica.
+4. Traduzione italiana.
+5. Interfaccia più curata (fase 9): più spazi di salvataggio, tema, dimensione del testo.
 
 ## Decisioni aperte
 
@@ -79,7 +81,7 @@ L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.m
 | 5 | Mappa delle uscite e grammatica | Da iniziare |
 | 6 | Esportazione e strumento desktop | Da iniziare |
 | 7 | Analisi delle risorse (nessun codice) | Da iniziare |
-| 8 | Esecuzione istruzioni, turno, undo, salvataggi | In corso (istruzioni fatte, mancano undo e salvataggi) |
+| 8 | Esecuzione istruzioni, turno, undo, salvataggi | In corso (istruzioni e salvataggi fatti, manca undo) |
 | 9 | Interfaccia | In corso (prima versione semplice su Android) |
 | 10 | Traduzione multilingua | Da iniziare |
 | 11 | Illustrazioni e audio | Da iniziare |

@@ -10,5 +10,7 @@
   "unknownArchive": "Questo archivio non è una versione supportata.",
   "missingStory": "Nell'archivio manca il file della storia.",
   "unknownStory": "Il file della storia non è una versione supportata.",
-  "headerMismatch": "L'header del file della storia non corrisponde alla versione supportata."
+  "headerMismatch": "L'header del file della storia non corrisponde alla versione supportata.",
+  "engineError": "Errore dell'interprete",
+  "newGame": "Nuova partita"
 }

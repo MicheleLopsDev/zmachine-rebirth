@@ -27,16 +27,23 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
 
 private val gameTextStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 15.sp)
 
+// Una partita: si riprende dal salvataggio automatico se c'è, e se ne scrive uno nuovo dopo ogni comando,
+// così chiudere l'app (o farla chiudere da Android) non fa perdere nulla.
 @Composable
-fun GameScreen(story: ByteArray, text: UiText, onBack: () -> Unit) {
-    val machine = remember { ZMachine(story) }
-    // La prima chiamata a run() porta il gioco fino alla prima richiesta di comando.
-    var transcript by remember { mutableStateOf(machine.run().let { machine.takeOutput() }) }
+fun GameScreen(gameId: String, story: ByteArray, saves: SaveStore, text: UiText, onBack: () -> Unit) {
+    val machine = remember {
+        ZMachine(story).apply {
+            onSave = { data -> saves.save(gameId, data); true }
+            onRestore = { saves.load(gameId) }
+        }
+    }
+    var transcript by remember { mutableStateOf(startOrResume(machine, saves, gameId)) }
     var statusLine by remember { mutableStateOf(machine.statusLine()) }
     var finished by remember { mutableStateOf(false) }
     var command by remember { mutableStateOf("") }
@@ -44,14 +51,23 @@ fun GameScreen(story: ByteArray, text: UiText, onBack: () -> Unit) {
 
     fun send() {
         if (finished) return
-        machine.provideInput(command)
-        val state = machine.run()
-        transcript += command + "\n" + machine.takeOutput()
-        if (state == RunState.FINISHED) {
+        try {
+            machine.provideInput(command)
+            val state = machine.run()
+            transcript += command + "\n" + machine.takeOutput()
+            if (state == RunState.FINISHED) {
+                finished = true
+                transcript += "\n" + text.gameOver
+                saves.deleteAutosave(gameId)
+            } else {
+                machine.autosave()?.let { saves.writeAutosave(gameId, it, transcript) }
+            }
+            statusLine = machine.statusLine()
+        } catch (exception: Exception) {
+            // Un errore dell'interprete non deve chiudere l'app: si mostra e si può tornare alla libreria.
             finished = true
-            transcript += "\n" + text.gameOver
+            transcript += "\n[${text.engineError}: ${exception.message}]"
         }
-        statusLine = machine.statusLine()
         command = ""
     }
 
@@ -71,18 +87,38 @@ fun GameScreen(story: ByteArray, text: UiText, onBack: () -> Unit) {
             style = gameTextStyle,
             modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(scrollState).padding(vertical = 8.dp),
         )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BasicTextField(
-                value = command,
-                onValueChange = { command = it },
-                singleLine = true,
-                textStyle = gameTextStyle,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                keyboardActions = KeyboardActions(onSend = { send() }),
-                modifier = Modifier.weight(1f).border(1.dp, Color.Gray).padding(10.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            SimpleButton(text.send) { send() }
+        if (finished) {
+            SimpleButton(text.newGame) {
+                saves.deleteAutosave(gameId)
+                onBack()
+            }
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                BasicTextField(
+                    value = command,
+                    onValueChange = { command = it },
+                    singleLine = true,
+                    textStyle = gameTextStyle,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(onSend = { send() }),
+                    modifier = Modifier.weight(1f).border(1.dp, Color.Gray).padding(10.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                SimpleButton(text.send) { send() }
+            }
         }
     }
+}
+
+// Con un salvataggio automatico valido si torna al punto lasciato e si rivede il testo di allora;
+// altrimenti la partita parte dall'inizio.
+private fun startOrResume(machine: ZMachine, saves: SaveStore, gameId: String): String {
+    val autosave = saves.readAutosave(gameId)
+    if (autosave != null && machine.resume(autosave.state)) {
+        machine.run()
+        machine.takeOutput()
+        return autosave.transcript
+    }
+    machine.run()
+    return machine.takeOutput()
 }

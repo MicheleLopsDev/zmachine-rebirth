@@ -15,3 +15,10 @@ expect fun fileExists(path: String): Boolean
 expect fun listFolders(path: String): List<String>
 
 expect fun deleteFolder(path: String)
+
+expect fun deleteFile(path: String)
+
+// Le impostazioni sono coppie chiave-valore in un file Properties (docs/13-formato-delle-risorse.md).
+expect fun readSettings(path: String): Map<String, String>
+
+expect fun writeSettings(path: String, settings: Map<String, String>)

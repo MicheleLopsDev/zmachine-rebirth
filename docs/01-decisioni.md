@@ -6,6 +6,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 
 | Data | Decisione | Motivo |
 | --- | --- | --- |
+| 2026-12-09 | Salvataggi in formato Quetzal, un solo spazio per gioco; salvataggio automatico dopo ogni comando; l'app riapre l'ultima partita in corso (vedi [Sessione 5](17-sessione-5-salvataggi.md)) | Standard compatibile con altri interpreti; la partita non si perde mai |
 | 2026-12-09 | L'interprete v3 si anticipa rispetto all'estrattore completo, su richiesta del maintainer: prima del software che gira, poi disassemblatore, mappa e grammatica | Vedere il gioco funzionare presto e verificare il motore sul file reale |
 | 2026-12-09 | Prima i componenti standard di Kotlin; poi un framework consolidato (non nuovissimo, testato, ben documentato) invece di codice scritto a mano, salvo prestazioni pessime (vedi [Stile del codice](06-stile-del-codice.md)) | Meno codice da mantenere e più affidabile |
 | 2026-12-09 | Tutte le risorse in file JSON separati, uno per tipo di contenuto, letti con kotlinx.serialization; le impostazioni restano in `Properties` (vedi [Formato delle risorse](13-formato-delle-risorse.md)) | Dati separati dal codice, facili da correggere e tradurre |
@@ -49,4 +50,3 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |
 | Lingua del README | Italiano; inglese; entrambi | Da decidere |
 | Interfaccia librogame | Parser con impaginazione migliore; scelte guidate | Parser con impaginazione migliore |
-| Formato salvataggi | Quetzal standard; formato proprio | Quetzal |

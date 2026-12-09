@@ -31,6 +31,13 @@ class ZMachine(private val originalStory: ByteArray) {
     internal val output = StringBuilder()
     internal var finished = false
     internal var pendingRead: IntArray? = null
+    internal var instructionStart = 0
+    internal var readInstructionStart = 0
+
+    // Chi usa la macchina decide dove tenere i salvataggi: restituisce true se il salvataggio è riuscito.
+    // Senza questi due, i comandi "save" e "restore" del gioco rispondono che non è stato possibile.
+    var onSave: ((ByteArray) -> Boolean)? = null
+    var onRestore: (() -> ByteArray?)? = null
 
     init {
         require(header.version == 3) { "Per ora è supportata solo la versione 3, questo file è la ${header.version}" }
@@ -74,6 +81,33 @@ class ZMachine(private val originalStory: ByteArray) {
         val second = readVariable(18)
         val right = if (isTimeGame) "${first}:${second.toString().padStart(2, '0')}" else "Punti: $first  Mosse: $second"
         return "$room    $right"
+    }
+
+    // Il salvataggio automatico, possibile solo mentre il gioco aspetta un comando.
+    // Punta all'istruzione di lettura: quando si riprende, il gioco torna ad aspettare lo stesso comando.
+    // Per questo va riaperto solo con resume(), non con il comando "restore" del gioco.
+    fun autosave(): ByteArray? {
+        if (pendingRead == null) return null
+        return writeQuetzal(originalStory, header, SavedState(readInstructionStart, memory, frames.toList(), stack.toList()))
+    }
+
+    // Riprende da un salvataggio automatico; dopo va chiamato run().
+    fun resume(autosave: ByteArray): Boolean = loadState(autosave)
+
+    internal fun saveForGame(): ByteArray =
+        writeQuetzal(originalStory, header, SavedState(pc, memory, frames.toList(), stack.toList()))
+
+    internal fun loadState(data: ByteArray): Boolean {
+        val state = readQuetzal(data, originalStory, header) ?: return false
+        memory = state.memory
+        pc = state.pc
+        stack.clear()
+        stack.addAll(state.stack)
+        frames.clear()
+        frames.addAll(state.frames)
+        pendingRead = null
+        finished = false
+        return true
     }
 
     internal fun restart() {
@@ -172,6 +206,7 @@ class ZMachine(private val originalStory: ByteArray) {
 
     // Il primo byte dice la forma dell'istruzione e quindi come leggere operandi e codice (§4.3).
     private fun executeInstruction() {
+        instructionStart = pc
         val opcode = nextByte()
         when {
             opcode == 0xBE -> error("Istruzioni estese non presenti nella versione 3")

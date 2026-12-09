@@ -1,6 +1,7 @@
 package io.github.michelelopsdev.zmachinerebirth.contentpack
 
 import java.io.File
+import java.util.Properties
 
 actual fun readFile(path: String): ByteArray? {
     val file = File(path)
@@ -27,4 +28,24 @@ actual fun listFolders(path: String): List<String> =
 
 actual fun deleteFolder(path: String) {
     File(path).deleteRecursively()
+}
+
+actual fun deleteFile(path: String) {
+    File(path).delete()
+}
+
+actual fun readSettings(path: String): Map<String, String> {
+    val file = File(path)
+    if (!file.isFile) return emptyMap()
+    val properties = Properties()
+    file.inputStream().use { properties.load(it) }
+    return properties.stringPropertyNames().associateWith { properties.getProperty(it) }
+}
+
+actual fun writeSettings(path: String, settings: Map<String, String>) {
+    val properties = Properties()
+    properties.putAll(settings)
+    val output = java.io.ByteArrayOutputStream()
+    properties.store(output, null)
+    writeFile(path, output.toByteArray())
 }

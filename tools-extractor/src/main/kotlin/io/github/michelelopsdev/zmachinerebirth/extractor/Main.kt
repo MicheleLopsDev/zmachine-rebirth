@@ -55,12 +55,17 @@ private fun checkGame(path: String): ImportResult.Valid {
 // Il ciclo di gioco in console: si esegue fino alla richiesta di una riga, si stampa e si legge la risposta.
 private fun play(game: ImportResult.Valid) {
     val machine = ZMachine(game.story)
+    // In console il comando "save" scrive <id>.qzl nella cartella da cui si lancia; "restore" lo rilegge.
+    val saveFile = File("${game.game.id}.qzl")
+    machine.onSave = { data -> saveFile.writeBytes(data); true }
+    machine.onRestore = { if (saveFile.isFile) saveFile.readBytes() else null }
     println()
     while (true) {
         val state = machine.run()
         print(machine.takeOutput())
         if (state == RunState.FINISHED) break
-        val line = readlnOrNull() ?: break
+        // Una pipe di PowerShell mette all'inizio un segno di codifica (BOM) che il gioco non capirebbe.
+        val line = readlnOrNull()?.trimStart('\uFEFF', '\u00FF') ?: break
         machine.provideInput(line)
     }
 }

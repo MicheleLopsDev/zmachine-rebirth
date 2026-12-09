@@ -20,6 +20,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 14. [Sessione 2: installazione e libreria](14-sessione-2-libreria.md): classi, test e risorse della seconda sessione di sviluppo.
 15. [Sessione 3: interprete in console](15-sessione-3-interprete.md): l'interprete Z-Machine v3 che fa giocare Zork I sul PC.
 16. [Sessione 4: Zork I su Android](16-sessione-4-android.md): importazione dal telefono e schermata di gioco.
+17. [Sessione 5: salvataggi](17-sessione-5-salvataggi.md): Quetzal, salvataggio automatico e ripresa della partita.
 
 ## Flusso di lavoro
 

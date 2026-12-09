@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.ui.App
 
 class MainActivity : ComponentActivity() {
@@ -20,9 +19,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val library = GameLibrary(filesDir.path)
         setContent {
-            App(library) { onPicked ->
+            App(filesDir.path) { onPicked ->
                 onFilePicked = onPicked
                 // Lo zip e il file della storia non hanno un tipo MIME preciso: si accetta qualunque file.
                 openDocument.launch(arrayOf("*/*"))

@@ -19,6 +19,9 @@
 | --- | --- | --- | --- |
 | `supported-games.json` | Versioni supportate: impronte, percorso della storia, release, serial, checksum | `:content-pack`, `src/commonMain/resources` | Fatto (sessione 1) |
 | `game.json` | Gioco installato: id, titolo, release, serial, SHA-256 della storia | Cartella privata dell'app, `library/<id>/` | Fatto (sessione 2) |
+| `saves/<id>/save.qzl`, `autosave.qzl` | Salvataggi in formato Quetzal (binario standard, non JSON) | Cartella privata dell'app | Fatto (sessione 5) |
+| `saves/<id>/transcript.txt` | Testo della partita da rivedere quando si riprende | Cartella privata dell'app | Fatto (sessione 5) |
+| `settings.properties` | Impostazioni, per ora l'ultima partita aperta | Cartella privata dell'app | Fatto (sessione 5) |
 | `manifest.json` | Gioco, release, serial, checksum, lingue, crediti degli asset | `packs/<gioco>/` | Da fare |
 | `common/game.json` | Dati dell'header | `packs/<gioco>/common/` | Da fare |
 | `common/strings-index.json` | Indirizzi delle stringhe, tipo e routine di provenienza, senza testo | `packs/<gioco>/common/` | Da fare |
