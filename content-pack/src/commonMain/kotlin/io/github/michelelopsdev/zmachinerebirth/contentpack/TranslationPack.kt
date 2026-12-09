@@ -65,7 +65,7 @@ fun loadTranslation(catalog: StringCatalog): Translation {
     return buildTranslation(catalog, genders, input)
 }
 
-private fun readResourceTextOrNull(name: String): String? =
+internal fun readResourceTextOrNull(name: String): String? =
     try {
         readResourceText(name)
     } catch (exception: IllegalStateException) {

@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.michelelopsdev.zmachinerebirth.contentpack.GameHelp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.Translation
@@ -41,6 +42,7 @@ fun GameScreen(
     gameId: String,
     story: ByteArray,
     translation: Translation?,
+    help: GameHelp?,
     saves: SaveStore,
     text: UiText,
     onBack: () -> Unit,
@@ -60,6 +62,12 @@ fun GameScreen(
 
     fun send() {
         if (finished) return
+        // La guida la mostra l'app: il gioco non vede il comando e non conta una mossa.
+        if (help != null && help.isHelpCommand(command)) {
+            transcript += command + "\n" + help.text() + "\n>"
+            command = ""
+            return
+        }
         try {
             machine.provideInput(command)
             val state = machine.run()

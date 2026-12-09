@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameStatus
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
+import io.github.michelelopsdev.zmachinerebirth.contentpack.loadGameHelp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.loadTranslation
 import io.github.michelelopsdev.zmachinerebirth.contentpack.readSettings
 import io.github.michelelopsdev.zmachinerebirth.contentpack.writeSettings
@@ -50,7 +51,8 @@ fun App(privateFolder: String, pickFile: (onPicked: (ByteArray) -> Unit) -> Unit
         } else {
             key(gameId) {
                 val translation = remember { library.readTranslation(gameId, LANGUAGE)?.let { loadTranslation(it) } }
-                GameScreen(gameId, story, translation, saves, text, onBack = { openGame(null) })
+                val help = remember { loadGameHelp(gameId, LANGUAGE) }
+                GameScreen(gameId, story, translation, help, saves, text, onBack = { openGame(null) })
             }
         }
     }

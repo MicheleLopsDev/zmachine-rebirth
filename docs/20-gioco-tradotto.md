@@ -90,7 +90,26 @@ Scelte fatte per Zork I (si cambiano nel file):
 - La lingua dell'app è l'italiano: se c'è `strings_it.json` il gioco esce in italiano, altrimenti in inglese.
 - Una partita salvata in inglese si riprende anche in italiano: i salvataggi contengono lo stato del gioco, non il testo.
 
-## 6. In console
+## 6. La guida "aiuto"
+
+Scrivendo `aiuto` compare una guida con i comandi principali, le direzioni e le cose utili da sapere. La mostra l'app: il gioco non vede il comando e non conta una mossa. Funziona anche in console con `--play` e una traduzione.
+
+Il testo sta in `content-pack/src/commonMain/resources/translations/<gioco>/help_<lingua>.json`, insieme a `objects` e `input`:
+
+```json
+{
+  "game": "zork1",
+  "language": "it",
+  "command": "aiuto",
+  "sections": [
+    { "title": "Movimento", "lines": ["nord (n), sud (s), est (e), ovest (o)"] }
+  ]
+}
+```
+
+`command` è la parola che apre la guida in quella lingua (per lo spagnolo, per esempio, `ayuda`). Non contiene testo del gioco, quindi sta nel repository.
+
+## 7. In console
 
 ```
 .\gradlew.bat :tools-extractor:run --args="--play ..\games\zork1\story\zork1.dat ..\games\zork1\catalog\strings_it.json"
@@ -98,7 +117,7 @@ Scelte fatte per Zork I (si cambiano nel file):
 
 Senza il secondo file si gioca in inglese, come prima.
 
-## 7. Classi
+## 8. Classi
 
 | Classe o file | Modulo | Cosa fa |
 | --- | --- | --- |
@@ -108,9 +127,10 @@ Senza il secondo file si gioca in inglese, come prima.
 | `ZMachine`, `Opcodes.kt` | engine-zmachine | Usano la traduzione in stampa, riga di stato e comandi |
 | `TranslationPack.kt` | content-pack | Legge `objects` e `input`, controlla la versione, costruisce la `Translation` |
 | `GameLibrary` | content-pack | `installTranslation` e `readTranslation` |
+| `GameHelp` | content-pack | Legge `help_<lingua>.json` e riconosce il comando di aiuto |
 | `LibraryScreen`, `App`, `GameScreen` | shared-ui | Pulsante di importazione e partita tradotta |
 
-## 8. Ancora da fare
+## 9. Ancora da fare
 
 - Accordo degli aggettivi e delle frasi composte (modelli di frase).
 - Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.

@@ -7,6 +7,8 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.buildCatalog
 import io.github.michelelopsdev.zmachinerebirth.contentpack.catalogFromJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.catalogToJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
+import io.github.michelelopsdev.zmachinerebirth.contentpack.GameHelp
+import io.github.michelelopsdev.zmachinerebirth.contentpack.loadGameHelp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.loadTranslation
 import io.github.michelelopsdev.zmachinerebirth.contentpack.matchesGame
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
@@ -69,6 +71,7 @@ private fun checkGame(path: String): ImportResult.Valid {
 // Il ciclo di gioco in console: si esegue fino alla richiesta di una riga, si stampa e si legge la risposta.
 private fun play(game: ImportResult.Valid, translationFile: File?) {
     val machine = ZMachine(game.story)
+    var help: GameHelp? = null
     if (translationFile != null) {
         val catalog = catalogFromJson(readExisting(translationFile))
         if (!matchesGame(catalog, game.game.id, game.game.release, game.game.serial)) {
@@ -76,6 +79,7 @@ private fun play(game: ImportResult.Valid, translationFile: File?) {
             exitProcess(1)
         }
         machine.translation = loadTranslation(catalog)
+        help = loadGameHelp(catalog.game, catalog.language)
     }
     // In console il comando "save" scrive <id>.qzl nella cartella da cui si lancia; "restore" lo rilegge.
     val saveFile = File("${game.game.id}.qzl")
@@ -87,7 +91,11 @@ private fun play(game: ImportResult.Valid, translationFile: File?) {
         print(machine.takeOutput())
         if (state == RunState.FINISHED) break
         // Una pipe di PowerShell mette all'inizio un segno di codifica (BOM) che il gioco non capirebbe.
-        val line = readlnOrNull()?.trimStart('\uFEFF', '\u00FF') ?: break
+        var line = readlnOrNull()?.trimStart('\uFEFF', '\u00FF') ?: break
+        while (help != null && help.isHelpCommand(line)) {
+            print(help.text() + "\n>")
+            line = readlnOrNull() ?: return
+        }
         machine.provideInput(line)
     }
 }
