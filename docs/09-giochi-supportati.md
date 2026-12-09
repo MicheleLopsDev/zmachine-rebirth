@@ -40,7 +40,7 @@ Il controllo è codice comune (`:content-pack`), identico su Android e PC, e lo 
 4. **Controllo dell'header**: versione, release, serial e checksum devono coincidere.
 5. Se uno dei controlli fallisce, il file viene rifiutato con un messaggio chiaro, per esempio "questo archivio non è la versione supportata".
 
-Nelle versioni compilate questa verifica è automatica: vedi [Avvio e importazione dei giochi](11-avvio-e-importazione.md).
+Nelle versioni compilate questa verifica è automatica e bloccante all'importazione di ogni gioco: vedi [Avvio e importazione dei giochi](11-avvio-e-importazione.md).
 
 Si accetta anche il **file della storia già estratto** (per esempio da un'altra copia identica): in quel caso si saltano i passi 1 e 2 e vale il passo 3.
 
