@@ -23,3 +23,4 @@ La traduzione (`strings_it.json`) non è distribuita, né nell'APK né nella rel
 | Versione | Data | Contenuto |
 | --- | --- | --- |
 | 0.1.0-test | 9 dicembre 2026 | Prima prova: Zork I in inglese e, con la traduzione importata, in italiano; salvataggi; guida `aiuto` |
+| 0.1.1-test | 9 dicembre 2026 | guida "help" anche in inglese quando si gioca senza traduzione |

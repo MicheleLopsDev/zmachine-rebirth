@@ -52,6 +52,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-09 | Guida "aiuto" nel gioco: comandi, direzioni e consigli da help_it.json, mostrata dall'app senza passare al gioco; 80 test | [Il gioco tradotto](20-gioco-tradotto.md#6-la-guida-aiuto) |
 | 2026-12-09 | Prima versione di prova 0.1.0-test pubblicata su GitHub come pre-release (APK di debug) | [Versioni di prova](21-release.md) |
 | 2026-12-09 | Guida anche in inglese (help_en.json): "help" senza traduzione, "aiuto" o "help" in italiano; 81 test | [Il gioco tradotto](20-gioco-tradotto.md#6-la-guida-aiuto) |
+| 2026-12-09 | Versione di prova 0.1.1-test pubblicata su GitHub (guida anche in inglese) | [Versioni di prova](21-release.md) |
 
 ## In corso
 
