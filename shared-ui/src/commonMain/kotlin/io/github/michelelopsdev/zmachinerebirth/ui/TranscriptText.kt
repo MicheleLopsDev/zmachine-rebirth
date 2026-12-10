@@ -93,3 +93,16 @@ fun recentObjects(transcript: String, answers: Int = 3, limit: Int = 12): List<M
     return found.asReversed().distinctBy { it.word }.take(limit)
 }
 
+// La parte di trascrizione già "scritta" mentre il testo compare a poco a poco (docs/34-scrittura-animata.md).
+// Un oggetto non si spezza: se il taglio cade dentro i suoi marcatori, l'oggetto si vede intero.
+fun writtenPart(transcript: String, length: Int): String {
+    if (length >= transcript.length) return transcript
+    val start = transcript.lastIndexOf(OBJECT_START, length - 1)
+    val end = if (start == -1) -1 else transcript.indexOf(OBJECT_END, start)
+    val cut = if (start != -1 && end >= length) end + 1 else length
+    return transcript.substring(0, cut.coerceAtLeast(0))
+}
+
+// Quanto dura la scrittura di una risposta: 15 millisecondi a carattere, al massimo un secondo.
+fun writingMillis(characters: Int): Long = (characters * 15L).coerceAtMost(1000L)
+

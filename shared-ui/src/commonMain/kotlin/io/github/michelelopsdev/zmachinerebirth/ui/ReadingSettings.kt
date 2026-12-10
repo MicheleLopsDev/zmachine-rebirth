@@ -17,6 +17,7 @@ data class ReadingSettings(
     val textColorLight: String = "",
     val textColorDark: String = "",
     val sounds: Boolean = true,
+    val animatedText: Boolean = true,
 ) {
     fun toSettingsMap(): Map<String, String> = mapOf(
         "theme" to theme.name.lowercase(),
@@ -27,6 +28,7 @@ data class ReadingSettings(
         "textColorLight" to textColorLight,
         "textColorDark" to textColorDark,
         "sounds" to sounds.toString(),
+        "animatedText" to animatedText.toString(),
     )
 }
 
@@ -42,5 +44,6 @@ fun readingSettingsFrom(settings: Map<String, String>): ReadingSettings {
         textColorLight = settings["textColorLight"] ?: defaults.textColorLight,
         textColorDark = settings["textColorDark"] ?: defaults.textColorDark,
         sounds = settings["sounds"]?.toBooleanStrictOrNull() ?: defaults.sounds,
+        animatedText = settings["animatedText"]?.toBooleanStrictOrNull() ?: defaults.animatedText,
     )
 }

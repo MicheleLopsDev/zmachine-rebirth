@@ -1,6 +1,6 @@
 # Scrittura animata della risposta
 
-**Stato:** analisi, in attesa delle scelte del maintainer (10 dicembre 2026).
+**Stato:** fatto (10 dicembre 2026), con la proposta scelta dal maintainer.
 
 Richiesta del maintainer: mentre il gioco scrive il testo, un'icona animata con dei puntini che "si duplicano e fanno cose", come quella di Claude Code. L'animazione sarà nostra, a tema magia, non una copia di quella.
 
@@ -27,3 +27,12 @@ Solo le stelline per mezzo secondo, poi tutto il testo insieme. È più semplice
 - `GameScreen`: `shownLength`, quanti caratteri della trascrizione si vedono. Un `LaunchedEffect` lo fa crescere fino alla fine a ogni nuova risposta.
 - `MagicDots`: un piccolo composable con tre stelline animate (`rememberInfiniteTransition`), colorate come il testo degli oggetti.
 - I marcatori degli oggetti non si spezzano: se il taglio cade dentro un oggetto, l'oggetto compare intero.
+
+## Cosa è stato fatto
+
+- `writtenPart` e `writingMillis` in `TranscriptText.kt`: 15 millisecondi a carattere, al massimo un secondo; gli oggetti non si spezzano.
+- `GameScreen`: `shownLength` cresce a ogni fotogramma (`withFrameMillis`) dopo un comando; all'avvio e con le partite riprese il testo si vede subito. Un tocco sul testo mentre scrive lo mostra tutto. Lo scorrimento in fondo ora è immediato, così le stelline restano sempre in vista.
+- `MagicDots.kt`: tre ✦ sfasate di un terzo di giro (0,9 secondi) e una scintilla ✧ che sale dalla terza.
+- Il campanellino della risposta suona a fine scrittura; con **Testo animato** spento, 250 millisecondi dopo quello del comando come prima.
+- Impostazioni: **Testo animato** sì/no, chiave `animatedText`.
+- Provato sul Razr: a metà di "guarda" si vedono il testo parziale e le stelline.

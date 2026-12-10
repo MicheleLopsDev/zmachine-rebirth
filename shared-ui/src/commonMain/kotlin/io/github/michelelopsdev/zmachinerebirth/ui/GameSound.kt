@@ -10,5 +10,5 @@ enum class GameSound {
     ANSWER,
 }
 
-// La risposta arriva subito: il suo campanellino aspetta che finisca quello del comando.
+// Senza "Testo animato" la risposta compare subito: il suo campanellino aspetta che finisca quello del comando.
 const val ANSWER_SOUND_DELAY_MILLIS = 250L

@@ -60,4 +60,19 @@ class TranscriptTextTest {
         val found = recentObjects(transcript)
         assertEquals(listOf("cassetta", "volantino"), found.map { it.word })
     }
+
+    @Test
+    fun `il testo scritto a metà non spezza un oggetto`() {
+        val transcript = "C'è una " + markedObject("cassetta", "cassetta") + " qui."
+        assertEquals("C'è", writtenPart(transcript, 3))
+        val inside = transcript.indexOf("cassetta") + 3
+        assertEquals("C'è una " + markedObject("cassetta", "cassetta"), writtenPart(transcript, inside))
+        assertEquals(transcript, writtenPart(transcript, 1000))
+    }
+
+    @Test
+    fun `una risposta si scrive in al massimo un secondo`() {
+        assertEquals(150L, writingMillis(10))
+        assertEquals(1000L, writingMillis(5000))
+    }
 }

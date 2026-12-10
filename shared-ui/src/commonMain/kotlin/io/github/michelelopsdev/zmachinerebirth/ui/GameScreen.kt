@@ -2,6 +2,7 @@ package io.github.michelelopsdev.zmachinerebirth.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -22,13 +23,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.text.SpanStyle
@@ -48,7 +50,6 @@ import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.Translation
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 // Una partita: si riprende dal salvataggio automatico se c'è, e se ne scrive uno nuovo dopo ogni comando,
 // così chiudere l'app (o farla chiudere da Android) non fa perdere nulla.
@@ -67,7 +68,6 @@ fun GameScreen(
     onSettings: () -> Unit,
     playSound: (GameSound) -> Unit = {},
 ) {
-    val scope = rememberCoroutineScope()
     val machine = remember {
         ZMachine(story).apply {
             this.translation = translation
@@ -86,6 +86,9 @@ fun GameScreen(
     // TextFieldValue e non String: con "↑" il cursore va in fondo al comando ritrovato.
     var field by remember { mutableStateOf(TextFieldValue("")) }
     var showQuickCommands by remember { mutableStateOf(false) }
+    // Quanti caratteri della trascrizione si vedono, e se si sta aspettando che compaia una risposta.
+    var shownLength by remember { mutableStateOf(transcript.length) }
+    var isAnswering by remember { mutableStateOf(false) }
     // Dopo un comando con i puntini ("Apri…"), gli oggetti nominati di recente da toccare.
     var objectChoices by remember { mutableStateOf(emptyList<MentionedObject>()) }
     val focusRequester = remember { FocusRequester() }
@@ -100,14 +103,9 @@ fun GameScreen(
         field = TextFieldValue("")
         objectChoices = emptyList()
         history.add(command)
-        // Un campanellino per il comando e, appena finito, uno per la risposta.
-        if (settings.sounds) {
-            playSound(GameSound.COMMAND)
-            scope.launch {
-                delay(ANSWER_SOUND_DELAY_MILLIS)
-                playSound(GameSound.ANSWER)
-            }
-        }
+        // Il campanellino del comando; quello della risposta suona quando il testo ha finito di comparire.
+        if (settings.sounds) playSound(GameSound.COMMAND)
+        isAnswering = true
         // La guida la mostra l'app: il gioco non vede il comando e non conta una mossa.
         if (help != null && help.isHelpCommand(command)) {
             transcript += command + "\n" + help.text() + "\n>"
@@ -166,13 +164,40 @@ fun GameScreen(
         focusRequester.requestFocus()
     }
 
-    val shownTranscript = remember(transcript, commandStyle, objectStyle, mapStyle) {
-        gameText(transcript, commandStyle, objectStyle, mapStyle, onObject = { useObject(it) })
+    // Il testo della risposta compare a poco a poco; all'avvio e senza "Testo animato" si vede subito tutto.
+    LaunchedEffect(transcript) {
+        if (!isAnswering) {
+            shownLength = transcript.length
+            return@LaunchedEffect
+        }
+        if (settings.animatedText) {
+            val from = shownLength
+            val duration = writingMillis(transcript.length - from)
+            val startTime = withFrameMillis { it }
+            while (shownLength < transcript.length) {
+                val elapsed = withFrameMillis { it } - startTime
+                val progress = if (duration == 0L) 1f else (elapsed.toFloat() / duration).coerceAtMost(1f)
+                shownLength = maxOf(shownLength, from + ((transcript.length - from) * progress).toInt())
+            }
+        } else {
+            // Senza animazione la risposta compare subito, e il suo campanellino aspetta quello del comando.
+            delay(ANSWER_SOUND_DELAY_MILLIS)
+            shownLength = transcript.length
+        }
+        isAnswering = false
+        if (settings.sounds) playSound(GameSound.ANSWER)
+    }
+    val isWriting = shownLength < transcript.length
+
+    val written = writtenPart(transcript, shownLength)
+    val shownTranscript = remember(written, commandStyle, objectStyle, mapStyle) {
+        gameText(written, commandStyle, objectStyle, mapStyle, onObject = { useObject(it) })
     }
 
     // Quando arriva nuovo testo, o lo spazio si riduce (pannello +, tastiera), si scorre in fondo come in un terminale.
+    // Lo scorrimento è immediato: il testo che compare a poco a poco rende già il movimento morbido.
     LaunchedEffect(Unit) {
-        snapshotFlow { scrollState.maxValue }.collect { scrollState.animateScrollTo(it) }
+        snapshotFlow { scrollState.maxValue }.collect { scrollState.scrollTo(it) }
     }
 
     // Mentre si gioca lo schermo resta acceso: si legge e si pensa senza toccare il telefono.
@@ -188,12 +213,16 @@ fun GameScreen(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp).background(palette.statusBar).padding(6.dp),
         )
         // Tenendo premuto si può selezionare e copiare il testo.
-        SelectionContainer(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            BasicText(
-                text = shownTranscript,
-                style = gameStyle,
-                modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(vertical = 8.dp),
-            )
+        // Mentre scrive, un tocco sul testo lo fa comparire tutto subito.
+        SelectionContainer(
+            modifier = Modifier.weight(1f).fillMaxWidth().pointerInput(isWriting) {
+                if (isWriting) detectTapGestures { shownLength = transcript.length }
+            },
+        ) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(vertical = 8.dp)) {
+                BasicText(text = shownTranscript, style = gameStyle, modifier = Modifier.fillMaxWidth())
+                if (isWriting) MagicDots(palette, gameStyle)
+            }
         }
         if (finished) {
             SimpleButton(text.newGame, palette) {
