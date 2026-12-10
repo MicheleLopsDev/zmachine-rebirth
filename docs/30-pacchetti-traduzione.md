@@ -43,7 +43,7 @@ L'app accetta il pacchetto solo se release e serial sono quelli del gioco instal
 | Scelta | Decisione |
 | --- | --- |
 | Dove stanno i pacchetti | Repository separato `MicheleLopsDev/zmachine-rebirth-translations`: ogni pacchetto è allegato a una release, `index.json` sta nel ramo `main` |
-| Come arrivano sul telefono | **Dall'app**: il pulsante **Traduzioni disponibili** legge `index.json` e mostra le lingue per i giochi installati, poi scarica il pacchetto scelto. Resta anche l'importazione a mano dello zip o del json |
+| Come arrivano sul telefono | **Dall'app**: sotto ogni gioco installato **Lingua** legge `index.json` e mostra le lingue per la sua versione, poi scarica il pacchetto scelto. Resta anche l'importazione a mano dello zip o del json |
 | Protezione dei pacchetti | Zip normali, **senza password**: chiunque può aprirli e controllarli. Il controllo è l'impronta SHA-256 scritta nell'indice: l'app installa solo un file con la stessa impronta |
 | Testi già pushati nel repository dell'app | Tolti con un nuovo commit, senza riscrivere la storia |
 | Regola per tutti i giochi | Ogni LEGGIMI e README dice che la traduzione è un lavoro amatoriale e separato e che per chiederne la rimozione basta una email al maintainer |
@@ -59,7 +59,7 @@ L'app ora chiede il permesso Internet, che serve solo a questo.
 | Scaricamento (solo https, timeout, massimo 10 MB) | `Download.kt` e le versioni `jvm` e `android` con `HttpURLConnection` |
 | Lettura del pacchetto: `pack.json` e testi devono dire lo stesso gioco, versione e lingua | `TranslationPackage.kt` (`readTranslationPackage`) |
 | Importazione dello zip o del json, rimozione della traduzione di un gioco | `GameLibrary.kt` (`installTranslation`, `removeTranslation`) |
-| Libreria: **Traduzioni disponibili**, **Togli la traduzione** | `LibraryScreen.kt`; la rete gira su `Dispatchers.IO` |
+| Libreria: scelta della **Lingua** per ogni gioco (vedi [Libreria e lingue](31-libreria-e-lingue.md)) | `LibraryScreen.kt`; la rete gira su `Dispatchers.IO` |
 | Creazione del pacchetto e dell'indice | estrattore: `--pack` e `--index` (`PackBuilder.kt`, testi fissi in `resources/pack/`) |
 | Test | `TranslationPackageTest`, `TranslationIndexTest`, `PackBuilderTest` |
 

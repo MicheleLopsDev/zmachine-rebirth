@@ -34,6 +34,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 28. [Icona dell'app](28-icona.md): la lanterna con la Z, icona adattiva e per Android 6 e 7.
 29. [Traduzioni dentro l'app](29-traduzioni-nell-app.md): la traduzione italiana di Zork I, II e III nelle risorse, con la nota MIT (superato dal doc 30).
 30. [Pacchetti di traduzione](30-pacchetti-traduzione.md): le traduzioni in zip separati, scaricabili e rimovibili, come le patch amatoriali.
+31. [Libreria e lingue](31-libreria-e-lingue.md): i segnaposto dei giochi supportati e la scelta della lingua per ogni gioco.
 
 ## Flusso di lavoro
 

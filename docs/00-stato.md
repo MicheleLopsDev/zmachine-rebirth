@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** traduzioni pubblicate come pacchetti scaricabili dall'app; da provare sul telefono
+**Fase attuale:** libreria con i segnaposto dei giochi e lingua per gioco, provata sul Razr
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -69,6 +69,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Zork II e III: `objects_it.json`, `input_it.json` (con gli incantesimi in F) e guida; accenti dei fogli rivisti corretti; provati in console | [Zork II e Zork III](27-zork2-e-zork3.md#8-oggetti-comandi-e-guida) |
 | 2026-12-10 | Traduzione italiana di Zork I, II e III dentro l'app, nota MIT in Informazioni; versione 0.1.2-test installata sul Razr | [Traduzioni dentro l'app](29-traduzioni-nell-app.md) |
 | 2026-12-10 | Traduzioni tolte dall'app e trasformate in pacchetti zip separati: importazione dello zip, **Traduzioni disponibili** con download e controllo SHA-256, **Togli la traduzione**, `--pack` e `--index` nell'estrattore | [Pacchetti di traduzione](30-pacchetti-traduzione.md) |
+| 2026-12-10 | Libreria con i segnaposto dei tre giochi (tocco = importa lo zip) e **Lingua** per ogni gioco dai pacchetti su GitHub; download provato sul Razr con Zork II | [Libreria e lingue](31-libreria-e-lingue.md) |
 | 2026-12-10 | Impostazioni: "Cancella giochi e salvataggi", con conferma, per ripartire da zero (restano le impostazioni di lettura) | [Release](21-release.md) |
 | 2026-12-10 | Migliorie chiuse: la versione attuale è quella definitiva, escluse annulla, trascrizione leggera e più salvataggi; la versione PC resta da fare | [Migliorie](23-migliorie-per-il-giocatore.md) |
 
@@ -83,7 +84,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Provare sul telefono **Traduzioni disponibili** con i tre pacchetti pubblicati, poi fare la release 0.1.2-test.
+1. Prova completa della 0.1.2-test sul telefono, poi la release su GitHub.
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.

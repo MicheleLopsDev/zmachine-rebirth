@@ -10,4 +10,6 @@ data class InstalledGame(
     val release: Int,
     val serial: String,
     val storySha256: String,
+    // La lingua della traduzione scelta per questo gioco; null vuol dire in inglese, senza traduzione.
+    val language: String? = null,
 )

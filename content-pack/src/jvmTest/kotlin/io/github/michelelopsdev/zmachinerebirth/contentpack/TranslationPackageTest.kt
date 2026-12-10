@@ -9,9 +9,7 @@ import kotlin.io.path.createTempDirectory
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 class TranslationPackageTest {
     private val folder = createTempDirectory("zmr-packages").toFile()
@@ -47,7 +45,8 @@ class TranslationPackageTest {
         installGame()
         val pack = zip(mapOf(PACK_INFO_FILE to packInfoToJson(info), "strings_it.json" to strings))
         assertEquals("it", library.installTranslation(pack)?.language)
-        assertTrue(library.hasTranslation("prova", "it"))
+        assertEquals("it", library.list().single().game.language)
+        assertEquals("it", library.readChosenTranslation("prova")?.language)
     }
 
     @Test
@@ -67,8 +66,25 @@ class TranslationPackageTest {
     fun `togliere la traduzione lascia il gioco`() {
         installGame()
         library.installTranslation(strings.encodeToByteArray())
-        library.removeTranslation("prova", "it")
-        assertFalse(library.hasTranslation("prova", "it"))
-        assertEquals(1, library.list().size)
+        library.removeTranslation("prova")
+        assertNull(library.readChosenTranslation("prova"))
+        assertNull(library.list().single().game.language)
+    }
+
+    @Test
+    fun `reimportare il gioco tiene la lingua scelta`() {
+        installGame()
+        library.installTranslation(strings.encodeToByteArray())
+        installGame()
+        assertEquals("it", library.list().single().game.language)
+    }
+
+    @Test
+    fun `una nuova lingua prende il posto della precedente`() {
+        installGame()
+        library.installTranslation(strings.encodeToByteArray())
+        library.installTranslation(strings.replace("\"it\"", "\"es\"").encodeToByteArray())
+        assertEquals("es", library.list().single().game.language)
+        assertNull(library.readTranslation("prova", "it"))
     }
 }

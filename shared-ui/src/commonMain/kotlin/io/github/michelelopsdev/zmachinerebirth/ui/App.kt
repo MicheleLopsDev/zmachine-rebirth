@@ -89,12 +89,12 @@ fun App(
             overlay == Overlay.ABOUT -> AboutScreen(appVersion, fonts, palette, text, onBack = { overlay = Overlay.SETTINGS })
             // Tornando dalle impostazioni la partita si riprende dal salvataggio automatico, come riaprendo l'app.
             gameId == null || story == null -> LibraryScreen(
-                library, LANGUAGE, text, palette, pickFile,
+                library, text, palette, pickFile,
                 onPlay = { openGame(it) },
                 onSettings = { overlay = Overlay.SETTINGS },
             )
             else -> key(gameId) {
-                val translation = remember { library.readTranslation(gameId, LANGUAGE)?.let { loadTranslation(it) } }
+                val translation = remember { library.readChosenTranslation(gameId)?.let { loadTranslation(it) } }
                 // Senza traduzione si gioca in inglese, quindi anche la guida è in inglese.
                 val help = remember { loadGameHelp(gameId, translation?.language ?: "en") }
                 val quickCommands = remember { loadQuickCommands(translation?.language ?: "en") }

@@ -15,18 +15,25 @@ class GameLibrary(privateFolder: String) {
     // Accetta solo un ImportResult.Valid: un gioco che non ha passato i controlli non si può installare.
     fun install(result: ImportResult.Valid): InstalledGame {
         val game = result.game
+        // Reimportando il gioco la lingua scelta resta.
+        val previousLanguage = readEntry(game.id)?.game?.language
         val installed = InstalledGame(
             id = game.id,
             title = game.title,
             release = game.release,
             serial = game.serial,
             storySha256 = game.storySha256,
+            language = previousLanguage,
         )
         // Prima la storia e poi game.json: una cartella senza game.json viene ignorata,
         // quindi un'installazione interrotta non compare mai nella libreria.
         writeFile(storyPath(game.id), result.story)
-        writeFile(infoPath(game.id), libraryJson.encodeToString(installed).encodeToByteArray())
+        writeInfo(installed)
         return installed
+    }
+
+    private fun writeInfo(game: InstalledGame) {
+        writeFile(infoPath(game.id), libraryJson.encodeToString(game).encodeToByteArray())
     }
 
     fun list(): List<LibraryEntry> = listFolders(libraryFolder).sorted().mapNotNull { readEntry(it) }
@@ -46,7 +53,10 @@ class GameLibrary(privateFolder: String) {
         // La lingua diventa parte del nome del file: solo lettere, come "it" o "es".
         if (catalog.language.isEmpty() || !catalog.language.all { it.isLetter() }) return null
         val game = list().map { it.game }.firstOrNull { matchesGame(catalog, it.id, it.release, it.serial) } ?: return null
+        // Una lingua per gioco: la nuova traduzione prende il posto di quella di prima.
+        removeTranslation(game.id)
         writeFile(translationPath(game.id, catalog.language), content)
+        writeInfo(game.copy(language = catalog.language))
         return catalog
     }
 
@@ -59,11 +69,18 @@ class GameLibrary(privateFolder: String) {
         }
     }
 
-    fun hasTranslation(id: String, language: String): Boolean = fileExists(translationPath(id, language))
+    // La traduzione della lingua scelta per il gioco, oppure null se si gioca in inglese.
+    fun readChosenTranslation(id: String): StringCatalog? {
+        val language = readEntry(id)?.game?.language ?: return null
+        return readTranslation(id, language)
+    }
 
     // Toglie solo la traduzione: il gioco resta e si gioca in inglese.
-    fun removeTranslation(id: String, language: String) {
+    fun removeTranslation(id: String) {
+        val game = readEntry(id)?.game ?: return
+        val language = game.language ?: return
         deleteFile(translationPath(id, language))
+        writeInfo(game.copy(language = null))
     }
 
     fun remove(id: String) {
