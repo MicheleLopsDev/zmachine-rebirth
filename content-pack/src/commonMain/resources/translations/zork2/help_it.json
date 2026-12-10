@@ -1,0 +1,61 @@
+{
+  "game": "zork2",
+  "language": "it",
+  "command": "aiuto",
+  "sections": [
+    {
+      "title": "Come si gioca",
+      "lines": [
+        "Scrivi cosa vuoi fare con frasi brevi: un verbo e un oggetto.",
+        "Esempi: prendi la lanterna, accendi la lanterna, apri la porta,",
+        "entra nel cesto, leggi il libro, metti la chiave nella serratura.",
+        "Puoi fare più cose insieme: prendi la spada e la lanterna."
+      ]
+    },
+    {
+      "title": "Movimento",
+      "lines": [
+        "nord (n), sud (s), est (e), ovest (o)",
+        "nordest (ne), nordovest, sudest (se), sudovest (so)",
+        "su, giù, entra, esci",
+        "Anche: vai a nord, sali sull'albero, scendi."
+      ]
+    },
+    {
+      "title": "Comandi utili",
+      "lines": [
+        "guarda: descrive di nuovo il luogo",
+        "esamina la lanterna: guarda da vicino un oggetto",
+        "inventario (i): cosa porti con te",
+        "prendi tutto, lascia tutto",
+        "apri, chiudi, leggi, accendi, spegni, sposta, spingi, tira",
+        "aspetta: lascia passare un turno",
+        "ancora: ripete l'ultimo comando"
+      ]
+    },
+    {
+      "title": "Partita",
+      "lines": [
+        "salva e carica: un salvataggio per gioco",
+        "ricomincia: riparte dall'inizio",
+        "punteggio: punti e mosse",
+        "breve e verboso: descrizioni dei luoghi corte o lunghe",
+        "La partita si salva da sola dopo ogni comando."
+      ]
+    },
+    {
+      "title": "Da sapere",
+      "lines": [
+        "Alle domande del gioco rispondi si oppure no.",
+        "Da sola, s vuol dire sud e no vuol dire no: per nord-ovest scrivi nordovest.",
+        "Se una parola non viene capita, prova un sinonimo o la parola inglese:",
+        "i comandi in inglese funzionano sempre.",
+        "Al buio non si vede nulla ed è pericoloso: tieni la lanterna accesa.",
+        "Per dare un ordine a un personaggio: robot, vai a est.",
+        "Gli incantesimi del Mago cominciano con la F anche in italiano (Fiacco, Fifa, Frana...): scrivili così.",
+        "In mongolfiera: atterra per scendere.",
+        "aiuto: mostra di nuovo questa guida."
+      ]
+    }
+  ]
+}

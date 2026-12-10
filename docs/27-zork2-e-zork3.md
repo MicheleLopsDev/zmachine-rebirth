@@ -46,9 +46,9 @@ Già fatto in questo passo: le due voci in `supported-games.json` (tutti i test 
 | `zorkN-it.csv` | `games/zorkN/catalog/` (fuori da git) | Fatto | `--export-csv`, da caricare in Google Fogli |
 | Bozza con GOOGLETRANSLATE | Google Fogli | Maintainer | Come per Zork I, vedi [Foglio di traduzione](19-foglio-di-traduzione.md) |
 | `strings_it.json` | `games/zorkN/catalog/` | Fatto | `--import-csv` di `zorkN-it-rivisto.csv`, dopo la revisione con il contesto |
-| `objects_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Genere e numero di ogni oggetto |
-| `input_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Si parte da quello di Zork I e si aggiungono i verbi e le parole propri del gioco, controllati sul dizionario |
-| `help_en.json`, `help_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Stessa guida, con i consigli adatti al gioco |
+| `objects_it.json` | `content-pack/.../translations/zorkN/` | Fatto | Genere e numero di ogni oggetto (247 in Zork II, 219 in Zork III) |
+| `input_it.json` | `content-pack/.../translations/zorkN/` | Fatto | Quello di Zork I, tenendo solo le parole che il gioco conosce, più le parole proprie del gioco controllate sul dizionario |
+| `help_en.json`, `help_it.json` | `content-pack/.../translations/zorkN/` | Fatto | Stessa guida, con esempi e consigli adatti al gioco |
 | Glossario | `games/zorkN/catalog/glossario-it.csv` | Assistente | Si eredita quello di Zork I e si aggiungono i nomi nuovi (Wizard of Frobozz, Dungeon Master...) |
 
 ## 4. Riuso della traduzione di Zork I
@@ -66,7 +66,7 @@ Sono soprattutto frasi brevi ("You can't see any ... here!", "Taken.", i pezzi c
 
 1. Fatto: voci in `supported-games.json`, file della storia in `games/zorkN/story/`, `strings_en.json` e `zorkN-it.csv`.
 2. Maintainer: carica `zork2-it.csv` e `zork3-it.csv` in Google Fogli (privati), riempie `bozza` con `=GOOGLETRANSLATE(D2;"en";"it")`, trasforma le formule in valori e scarica i CSV. I file vanno in `games/zork2/catalog/` e `games/zork3/catalog/`, per esempio come `zork2-it-bozza.csv` e `zork3-it-bozza.csv`.
-3. Fatto: revisione con il contesto (glossario comune, riuso di Zork I, registro con il "tu", metri) e `--import-csv`. Da fare: `objects_it.json`, `input_it.json`, guida.
+3. Fatto: revisione con il contesto (glossario comune, riuso di Zork I, registro con il "tu", metri) e `--import-csv`. Fatto anche: `objects_it.json`, `input_it.json`, guida (vedi sezione 8).
 4. Prova in console, poi sul telefono.
 
 ## 6. Come provarli in inglese già adesso
@@ -102,3 +102,16 @@ Provando in console, la prima stanza di Zork II era ancora in inglese: l'estratt
 La correzione in `StoryStrings.kt` usa le proprietà degli oggetti: molte puntano a descrizioni, che stanno sempre nell'area dei testi. La più bassa che si legge davvero come testo (subito dopo la fine di un altro testo, comincia con una lettera, parole con le vocali) e che viene dopo l'ultima routine d'azione degli oggetti dice dove inizia l'area. Le routine trovate dopo quel punto erano testo letto come codice e si scartano. Per Zork I il risultato non cambia: gli stessi 1.743 testi.
 
 Ora i testi sono 1.761 per Zork II e 1.502 per Zork III. Le traduzioni dei testi recuperati sono già nei fogli rivisti.
+
+## 8. Oggetti, comandi e guida
+
+- `objects_it.json`: il genere viene dalla parola principale del nome italiano (senza aggettivi davanti come "grande" o "enorme"), con una lista di eccezioni per le parole in -e e per i plurali (voci, rune, macerie sono femminili).
+- `input_it.json`: si parte da quello di Zork I e si tengono solo le parole che portano a una parola presente nel dizionario del gioco (circa 130 di Zork I non servono più). Poi si aggiungono gli oggetti propri del gioco: in Zork II la mongolfiera, ATTERRA, gli incantesimi in F, la bacchetta, i libri colorati; in Zork III la fiala, il forziere, la corda, la meridiana, i pannelli, il Dungeon Master. "pronuncia" vale come "say", perché "di" da solo è una preposizione ignorata.
+- `help_it.json` e `help_en.json`: la guida di Zork I con esempi del gioco e un consiglio su come dare ordini ai personaggi (il robot, il Dungeon Master).
+
+Provando in console sono venuti fuori due problemi dei fogli rivisti, ora corretti:
+
+- le correzioni passate da un comando della shell avevano le lettere accentate scritte due volte in codifica sbagliata ("Ã¨" invece di "è"), in circa 570 righe; sono state riconvertite;
+- le righe fatte solo di spazi avevano `#VALUE!` nella bozza, che compariva nell'inventario; ora la bozza è uguale all'inglese.
+
+Resta da fare, come in Zork I, l'accordo degli aggettivi ("La lampada ora è acceso").

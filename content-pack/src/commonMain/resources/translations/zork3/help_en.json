@@ -1,0 +1,57 @@
+{
+  "game": "zork3",
+  "language": "en",
+  "command": "help",
+  "sections": [
+    {
+      "title": "How to play",
+      "lines": [
+        "Type what you want to do in short sentences: a verb and an object.",
+        "Examples: take lamp, turn on lamp, read note,",
+        "tie rope to tree, push panel, attack figure with sword.",
+        "You can do several things at once: take sword and lamp."
+      ]
+    },
+    {
+      "title": "Moving",
+      "lines": [
+        "north (n), south (s), east (e), west (w)",
+        "northeast (ne), northwest (nw), southeast (se), southwest (sw)",
+        "up (u), down (d), in, out",
+        "Also: go north, climb tree, enter house."
+      ]
+    },
+    {
+      "title": "Useful commands",
+      "lines": [
+        "look (l): describes the place again",
+        "examine lamp (x lamp): look closely at an object",
+        "inventory (i): what you are carrying",
+        "take all, drop all",
+        "open, close, read, turn on, turn off, move, push, pull",
+        "wait (z): let a turn pass",
+        "again (g): repeat the last command"
+      ]
+    },
+    {
+      "title": "Game",
+      "lines": [
+        "save and restore: one saved game per game",
+        "restart: start again from the beginning",
+        "score: points and moves",
+        "brief and verbose: short or long place descriptions",
+        "The game saves itself after every command."
+      ]
+    },
+    {
+      "title": "Good to know",
+      "lines": [
+        "Answer the game's questions with yes or no.",
+        "If a word is not understood, try a synonym.",
+        "In the dark you see nothing and it is dangerous: keep the lamp lit.",
+        "To give an order to a character: dungeon master, go north.",
+        "help: shows this guide again."
+      ]
+    }
+  ]
+}

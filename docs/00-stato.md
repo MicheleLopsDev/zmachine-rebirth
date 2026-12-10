@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** Zork II e Zork III tradotti in italiano (testi rivisti), mancano oggetti, comandi e guida; fase 9 da provare sul telefono
+**Fase attuale:** Zork II e Zork III giocabili in italiano in console, da provare sul telefono
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -66,6 +66,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Zork II (release 48) e Zork III (release 17) supportati: impronte SHA-256 in `supported-games.json`, importazione dagli zip verificata, testi estratti (1.758 e 1.469) e fogli CSV per Google Fogli | [Zork II e Zork III](27-zork2-e-zork3.md), [Giochi supportati](09-giochi-supportati.md) |
 | 2026-12-10 | Nuova icona dell'app (lanterna con la Z del maintainer), adattiva da Android 8 | [Icona dell'app](28-icona.md) |
 | 2026-12-10 | Zork II e III: bozza del maintainer rivista con il contesto, `strings_it.json` per i due giochi; l'estrattore ora trova anche i testi subito dopo il codice (4 in Zork II, 34 in Zork III) | [Zork II e Zork III](27-zork2-e-zork3.md#7-revisione-e-testi-recuperati) |
+| 2026-12-10 | Zork II e III: `objects_it.json`, `input_it.json` (con gli incantesimi in F) e guida; accenti dei fogli rivisti corretti; provati in console | [Zork II e Zork III](27-zork2-e-zork3.md#8-oggetti-comandi-e-guida) |
 
 ## In corso
 
@@ -78,7 +79,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Zork II e III in italiano: `objects_it.json`, `input_it.json` (con gli incantesimi del Mago) e guida, poi prova in console e sul telefono.
+1. Zork II e III in italiano: prova sul telefono (importare lo zip e la traduzione).
 2. Versione per PC (desktop), con lo stesso codice comune.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test con tema e caratteri.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
