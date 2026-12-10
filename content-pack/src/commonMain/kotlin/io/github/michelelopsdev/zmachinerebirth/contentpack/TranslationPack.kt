@@ -4,11 +4,12 @@ import io.github.michelelopsdev.zmachinerebirth.engine.CommandMap
 import io.github.michelelopsdev.zmachinerebirth.engine.Gender
 import io.github.michelelopsdev.zmachinerebirth.engine.Translation
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 // Una traduzione è fatta di tre file (docs/20-gioco-tradotto.md):
-// strings_<lingua>.json, tradotto dal testo del gioco, lo importa il giocatore e non sta nel repository;
-// objects_<lingua>.json e input_<lingua>.json non contengono testo del gioco e stanno nelle risorse dell'app.
+// strings_<lingua>.json, tradotto dal testo del gioco: quello del progetto sta nelle risorse dell'app, il giocatore può importarne un altro;
+// objects_<lingua>.json e input_<lingua>.json stanno sempre nelle risorse dell'app.
 
 // Il genere di ogni oggetto, per numero: m, f, mp (maschile plurale), fp (femminile plurale).
 @Serializable
@@ -71,3 +72,15 @@ internal fun readResourceTextOrNull(name: String): String? =
     } catch (exception: IllegalStateException) {
         null
     }
+
+// La traduzione fatta dal progetto, dentro l'app (docs/29-traduzioni-nell-app.md).
+// Vale solo se è per la stessa versione del gioco installato; altrimenti null.
+fun readBundledTranslation(game: InstalledGame, language: String): StringCatalog? {
+    val json = readResourceTextOrNull("translations/${game.id}/strings_$language.json") ?: return null
+    val catalog = try {
+        catalogFromJson(json)
+    } catch (exception: SerializationException) {
+        return null
+    }
+    return catalog.takeIf { matchesGame(it, game.id, game.release, game.serial) }
+}

@@ -16,7 +16,7 @@ L'app non contiene nessun gioco. Serve lo zip originale di Zork I nella versione
 
 ## 3. La traduzione italiana
 
-La traduzione (`strings_it.json`) non è distribuita, né nell'APK né nella release, perché contiene il testo del gioco commerciale. Ognuno la crea con i tool del repository partendo dal proprio file (vedi [Estrazione dei testi](18-estrazione-testi.md) e [Foglio di traduzione](19-foglio-di-traduzione.md)) e la importa con **Importa una traduzione**. Nell'APK ci sono solo i file senza testo del gioco: genere degli oggetti, parole dei comandi e guida `aiuto`.
+Fino alla 0.1.1-test la traduzione (`strings_it.json`) non era distribuita: ognuno la creava con i tool del repository e la importava con **Importa una traduzione**. Dalla 0.1.2-test la traduzione italiana di Zork I, II e III è dentro l'APK, con la nota MIT del sorgente di Zork (vedi [Traduzioni dentro l'app](29-traduzioni-nell-app.md)). Importare una traduzione serve ancora per provarne una nuova o un'altra lingua.
 
 ## 4. Versioni
 
@@ -24,3 +24,4 @@ La traduzione (`strings_it.json`) non è distribuita, né nell'APK né nella rel
 | --- | --- | --- |
 | 0.1.0-test | 9 dicembre 2026 | Prima prova: Zork I in inglese e, con la traduzione importata, in italiano; salvataggi; guida `aiuto` |
 | 0.1.1-test | 9 dicembre 2026 | guida "help" anche in inglese quando si gioca senza traduzione |
+| 0.1.2-test | 10 dicembre 2026 (in prova) | Zork II e III; traduzione italiana dei tre giochi dentro l'app; tema e caratteri, comandi rapidi, oggetti evidenziati, mappa, nuova icona |

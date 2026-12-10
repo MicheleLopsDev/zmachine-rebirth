@@ -32,6 +32,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 26. [Comando mappa](26-mappa.md): mappa ASCII delle stanze visitate con il + sulla stanza attuale.
 27. [Zork II e Zork III](27-zork2-e-zork3.md): archivi supportati, cosa serve per tradurli, riuso della traduzione di Zork I.
 28. [Icona dell'app](28-icona.md): la lanterna con la Z, icona adattiva e per Android 6 e 7.
+29. [Traduzioni dentro l'app](29-traduzioni-nell-app.md): la traduzione italiana di Zork I, II e III nelle risorse, con la nota MIT.
 
 ## Flusso di lavoro
 

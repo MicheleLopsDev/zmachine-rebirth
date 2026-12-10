@@ -4,7 +4,10 @@
   "license": "Z-Machine Rebirth è software libero con licenza GNU GPL versione 3: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle stesse condizioni.",
   "sourceCode": "Codice sorgente: https://github.com/MicheleLopsDev/zmachine-rebirth",
   "trademarks": "\"Zork\" è un marchio dei rispettivi proprietari. Z-Machine Rebirth è un progetto indipendente, non affiliato né approvato da loro. I file dei giochi non sono inclusi: si importano dagli archivi originali.",
+  "translationsTitle": "Traduzioni",
+  "translations": "L'app contiene la traduzione italiana dei testi di Zork I, II e III, fatta dal progetto. Il codice sorgente originale dei tre giochi è stato pubblicato da Microsoft con licenza MIT nel 2025 (github.com/historicalsource): la traduzione si distribuisce con la sua nota di copyright e di permesso.",
   "fontsTitle": "Caratteri",
   "showLicense": "Mostra la licenza",
-  "hideLicense": "Nascondi la licenza"
+  "hideLicense": "Nascondi la licenza",
+  "translationsLicenseFile": "licenses/MIT-zork.txt"
 }

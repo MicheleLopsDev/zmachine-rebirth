@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.readResourceText
 
+private const val ZORK_LICENSE = "zork-mit"
+
 // Versione, licenza dell'app, marchi e crediti dei caratteri. L'OFL chiede che il testo della licenza
 // viaggi con i caratteri: si può leggere qui per intero.
 @Composable
@@ -45,6 +47,21 @@ fun AboutScreen(appVersion: String, fonts: List<FontInfo>, palette: Palette, tex
         BasicText(about.sourceCode, style = bodyStyle)
         Spacer(Modifier.height(8.dp))
         BasicText(about.trademarks, style = bodyStyle)
+
+        // La traduzione viene dai testi di Zork, pubblicati con licenza MIT: la nota viaggia con l'app.
+        Spacer(Modifier.height(24.dp))
+        BasicText(about.translationsTitle, style = titleStyle)
+        Spacer(Modifier.height(8.dp))
+        BasicText(about.translations, style = bodyStyle)
+        Spacer(Modifier.height(6.dp))
+        val isZorkLicenseShown = shownLicense == ZORK_LICENSE
+        SimpleButton(if (isZorkLicenseShown) about.hideLicense else about.showLicense, palette) {
+            shownLicense = if (isZorkLicenseShown) null else ZORK_LICENSE
+        }
+        if (isZorkLicenseShown) {
+            Spacer(Modifier.height(6.dp))
+            BasicText(readResourceText(about.translationsLicenseFile), style = TextStyle(color = palette.text, fontSize = 12.sp))
+        }
 
         Spacer(Modifier.height(24.dp))
         BasicText(about.fontsTitle, style = titleStyle)

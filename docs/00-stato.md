@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** Zork II e Zork III giocabili in italiano in console, da provare sul telefono
+**Fase attuale:** versione 0.1.2-test con Zork I, II e III in italiano dentro l'app, installata sul telefono e da provare
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -67,6 +67,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Nuova icona dell'app (lanterna con la Z del maintainer), adattiva da Android 8 | [Icona dell'app](28-icona.md) |
 | 2026-12-10 | Zork II e III: bozza del maintainer rivista con il contesto, `strings_it.json` per i due giochi; l'estrattore ora trova anche i testi subito dopo il codice (4 in Zork II, 34 in Zork III) | [Zork II e Zork III](27-zork2-e-zork3.md#7-revisione-e-testi-recuperati) |
 | 2026-12-10 | Zork II e III: `objects_it.json`, `input_it.json` (con gli incantesimi in F) e guida; accenti dei fogli rivisti corretti; provati in console | [Zork II e Zork III](27-zork2-e-zork3.md#8-oggetti-comandi-e-guida) |
+| 2026-12-10 | Traduzione italiana di Zork I, II e III dentro l'app, nota MIT in Informazioni; versione 0.1.2-test installata sul Razr | [Traduzioni dentro l'app](29-traduzioni-nell-app.md) |
 | 2026-12-10 | Migliorie chiuse: la versione attuale è quella definitiva, escluse annulla, trascrizione leggera e più salvataggi; la versione PC resta da fare | [Migliorie](23-migliorie-per-il-giocatore.md) |
 
 ## In corso
@@ -80,7 +81,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Zork II e III in italiano: prova sul telefono, con le traduzioni dei tre giochi incluse nell'APK.
+1. Prova della 0.1.2-test sul telefono (basta importare gli zip, la traduzione è già dentro), poi pubblicazione della versione su GitHub.
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
