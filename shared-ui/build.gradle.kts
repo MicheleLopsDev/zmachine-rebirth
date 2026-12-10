@@ -18,6 +18,8 @@ kotlin {
         namespace = "io.github.michelelopsdev.zmachinerebirth.ui"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+        // Serve per mettere nell'APK i file di composeResources (i caratteri).
+        androidResources { enable = true }
     }
 
     sourceSets {
@@ -27,7 +29,16 @@ kotlin {
             // api perché App() è una funzione @Composable usata dall'app Android
             api(libs.compose.runtime)
             implementation(libs.compose.foundation)
+            implementation(libs.compose.components.resources)
             implementation(libs.kotlinx.serialization.json)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
     }
+}
+
+// La classe Res generata dai file in composeResources/ sta nel pacchetto dell'interfaccia.
+compose.resources {
+    packageOfResClass = "io.github.michelelopsdev.zmachinerebirth.ui.resources"
 }

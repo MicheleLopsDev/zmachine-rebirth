@@ -25,25 +25,28 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
 fun LibraryScreen(
     library: GameLibrary,
     text: UiText,
+    palette: Palette,
     pickFile: (onPicked: (ByteArray) -> Unit) -> Unit,
     onPlay: (gameId: String) -> Unit,
+    onSettings: () -> Unit,
 ) {
+    val uiStyle = TextStyle(color = palette.text)
     var entries by remember { mutableStateOf(library.list()) }
     var message by remember { mutableStateOf("") }
 
     Column(modifier = Modifier.padding(16.dp)) {
-        BasicText(text.appTitle, style = TextStyle(fontSize = 24.sp))
+        BasicText(text.appTitle, style = TextStyle(color = palette.text, fontSize = 24.sp))
         Spacer(Modifier.height(16.dp))
 
         if (entries.isEmpty()) {
-            BasicText(text.libraryEmpty)
+            BasicText(text.libraryEmpty, style = uiStyle)
         }
         for (entry in entries) {
             val isReady = entry.status == GameStatus.READY
             val label = if (isReady) entry.game.title else "${entry.game.title} (${text.needsReimport})"
             BasicText(
                 text = label,
-                style = TextStyle(fontSize = 18.sp),
+                style = TextStyle(color = palette.text, fontSize = 18.sp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(enabled = isReady) { onPlay(entry.game.id) }
@@ -52,7 +55,7 @@ fun LibraryScreen(
         }
 
         Spacer(Modifier.height(16.dp))
-        SimpleButton(text.importGame) {
+        SimpleButton(text.importGame, palette) {
             pickFile { file ->
                 // Il controllo bloccante: si installa solo un gioco che ha passato tutte le verifiche.
                 when (val result = importGame(file)) {
@@ -66,13 +69,15 @@ fun LibraryScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
-        SimpleButton(text.importTranslation) {
+        SimpleButton(text.importTranslation, palette) {
             pickFile { file ->
                 val catalog = library.installTranslation(file)
                 message = if (catalog != null) "${text.translationDone}: ${catalog.language}" else text.translationRejected
             }
         }
         Spacer(Modifier.height(8.dp))
-        BasicText(message)
+        SimpleButton(text.settings, palette, onClick = onSettings)
+        Spacer(Modifier.height(8.dp))
+        BasicText(message, style = uiStyle)
     }
 }

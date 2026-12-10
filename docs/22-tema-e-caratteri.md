@@ -1,6 +1,6 @@
 # Tema e caratteri
 
-*Analisi, prima del codice. Scritta il 10 dicembre 2026 su richiesta del maintainer: "voglio poter scegliere il tema chiaro e quello scuro e su Android anche seguire il sistema, voglio poter scegliere i font, dimensione, grassetto ecc. e colore; font open source".*
+*Analisi scritta e implementata il 10 dicembre 2026 su richiesta del maintainer: "voglio poter scegliere il tema chiaro e quello scuro e su Android anche seguire il sistema, voglio poter scegliere i font, dimensione, grassetto ecc. e colore; font open source".*
 
 **Obiettivo**: dal telefono si sceglie l'aspetto del testo del gioco (tema, carattere, dimensione, grassetto, interlinea, colore). Le scelte restano anche dopo aver chiuso l'app. Il gioco e l'interprete non cambiano: cambia solo `:shared-ui`, più due righe in `MainActivity`.
 
@@ -13,7 +13,7 @@
 | Dimensione | da 12 a 28, a passi di 1 | 15 (quella di oggi) | In `sp`: rispetta anche la dimensione del testo scelta nelle impostazioni di Android |
 | Grassetto | Sì, No | No | Usa il file Bold vero del carattere, non un grassetto finto |
 | Interlinea | Normale, Ampia, Molto ampia (1,2 / 1,4 / 1,6) | Normale | Il testo di Zork è fitto: un po' d'aria aiuta su schermi lunghi |
-| Colore del testo | Tavolozza della sezione 4, diversa per tema chiaro e scuro | Il primo colore del tema | Scegliendo un altro tema si torna al suo colore predefinito |
+| Colore del testo | Tavolozza della sezione 4, diversa per tema chiaro e scuro | Il primo colore del tema | Si ricorda un colore per il tema chiaro e uno per lo scuro: con "Segui il sistema" di giorno e di notte si ritrova il proprio colore |
 
 La schermata **Impostazioni** si apre con un pulsante nella libreria e uno nella riga in alto della partita. In fondo c'è un'**anteprima**: qualche riga di Zork I scritta con le scelte del momento, così si vede subito l'effetto.
 
@@ -37,7 +37,8 @@ font=jetbrains-mono
 fontSize=15
 bold=false
 lineHeight=1.2
-textColor=ink
+textColorLight=ink
+textColorDark=amber
 ```
 
 Un valore mancante o sbagliato (per esempio scritto a mano) fa usare il predefinito: l'app non si deve mai bloccare per un file di impostazioni rovinato.
@@ -156,15 +157,38 @@ Ambra e fosforo verde ricordano i monitor d'epoca su cui si giocava Zork. I valo
 
 I numeri 4, 5 e 6 sono codice Kotlin puro o quasi, con test: sono i più adatti da scrivere per chi vuole esercitarsi.
 
-## 7. Domande aperte
+## 7. Decisioni
 
-| Domanda | Opzioni | Raccomandazione |
+Prese dal maintainer il 10 dicembre 2026: modo A (risorse di Compose Multiplatform), i primi cinque caratteri, tavolozza fissa con colori "visibili rispetto allo sfondo", nessuna classe scritta dal maintainer per ora. Le altre due righe seguono la raccomandazione.
+
+| Domanda | Opzioni | Scelta |
 | --- | --- | --- |
 | Come includere i caratteri | A. risorse Compose Multiplatform; B. risorse Android | A |
-| Quali caratteri | I sei della sezione 3, o una parte | I primi cinque; VT323 con la modalità classica |
+| Quali caratteri | I sei della sezione 3, o una parte | I primi cinque; VT323 forse con la modalità classica |
 | Colore del testo | Tavolozza fissa; selettore libero | Tavolozza fissa |
 | A cosa si applicano carattere e dimensione | Solo al testo del gioco; a tutta l'app | Solo al testo del gioco: i pulsanti restano uguali e non escono dallo schermo con caratteri grandi |
 | Interlinea | Sì, tra le impostazioni; no | Sì, tre valori |
+
+## 8. Implementazione
+
+Tutto il codice è dell'assistente.
+
+- `PaletteTest` calcola il rapporto di contrasto WCAG di ogni colore del testo (e del colore dei comandi) sullo sfondo del suo tema e fallisce sotto 4,5:1. Così "visibile rispetto allo sfondo" è controllato a ogni build, anche se un giorno si cambia `themes.json`. Per questo la tavolozza ha quattro colori per tema invece di tre (aggiunti "Verde bosco" e "Sabbia").
+- `androidResources { enable = true }` nel blocco `android` di `:shared-ui` serve perché i file di `composeResources` finiscano nell'APK con il plugin `com.android.kotlin.multiplatform.library`.
+- La classe generata sta in `io.github.michelelopsdev.zmachinerebirth.ui.resources.Res`.
+- Aprendo le impostazioni durante una partita, la schermata di gioco si chiude e si riapre dal salvataggio automatico: è lo stesso meccanismo di quando si riapre l'app, quindi non si perde nulla.
+- `MainActivity` aggiunge `uiMode` a `configChanges`: cambiando il tema del sistema l'app si aggiorna senza ricrearsi.
+- Test nuovi: `ReadingSettingsTest`, `PaletteTest`, `GameFontsTest` (più `TranscriptTextTest` e `CommandHistoryTest` per le [migliorie](23-migliorie-per-il-giocatore.md)): 19 test, 100 in tutto il progetto.
+- Con i caratteri l'APK di debug pesa 10,6 MB.
+- Provata sull'emulatore Android con Zork I in italiano: i cinque caratteri, tema scuro, "Segui il sistema" che passa da chiaro a scuro quando cambia il sistema, impostazioni che restano dopo aver chiuso l'app, partita ripresa tornando dalle impostazioni, comandi evidenziati e "↑".
+
+### Come provarla
+
+1. Installare l'APK (`app/build/outputs/apk/debug/app-debug.apk`) o avviare `app` da Android Studio.
+2. Dalla libreria o dalla partita toccare **Impostazioni**.
+3. Cambiare tema, carattere, dimensione, grassetto, interlinea e colore: l'anteprima in fondo cambia subito. Tornare con **Indietro**.
+4. Con "Segui il sistema", attivare o disattivare il tema scuro di Android: l'app cambia da sola.
+5. Chiudere e riaprire l'app: le scelte restano.
 
 ## Fonti
 

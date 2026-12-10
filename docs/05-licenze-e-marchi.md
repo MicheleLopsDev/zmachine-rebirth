@@ -61,6 +61,18 @@ Le risorse (illustrazioni, icone, audio) si recuperano **prima di tutto da archi
 
 Ogni asset ha nel `manifest.json`: file, autore, fonte (URL), licenza, ed eventuali modifiche. La schermata "Informazioni" dell'app li mostra tutti.
 
+### Caratteri inclusi nell'app
+
+| Carattere | Licenza | Nome riservato | Fonte |
+| --- | --- | --- | --- |
+| JetBrains Mono | OFL 1.1 | Nessuno | https://github.com/JetBrains/JetBrainsMono |
+| IBM Plex Mono | OFL 1.1 | "Plex" | https://github.com/IBM/plex |
+| Literata | OFL 1.1 | Nessuno | https://github.com/googlefonts/literata |
+| Atkinson Hyperlegible Next | OFL 1.1 | Nessuno | https://github.com/googlefonts/atkinson-hyperlegible-next |
+| OpenDyslexic | OFL 1.1 | "OpenDyslexic" | https://github.com/antijingoist/opendyslexic |
+
+I file non sono modificati (è cambiato solo il nome del file, non quello del carattere). Il testo di ogni licenza sta in `shared-ui/src/commonMain/resources/licenses/` e si legge nella schermata Informazioni. Dettagli in [Tema e caratteri](22-tema-e-caratteri.md).
+
 ## 6. Strumenti di terze parti
 
 | Strumento | Licenza | Uso nel progetto |

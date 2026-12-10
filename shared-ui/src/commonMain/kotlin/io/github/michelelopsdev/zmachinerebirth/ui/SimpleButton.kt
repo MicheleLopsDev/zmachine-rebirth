@@ -6,16 +6,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 
 // Un pulsante fatto solo con foundation, per non aggiungere la libreria Material.
+// Una scelta attiva (selected) ha il bordo più spesso e del colore del testo.
 @Composable
-fun SimpleButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun SimpleButton(
+    label: String,
+    palette: Palette,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    style: TextStyle = TextStyle(color = palette.text),
+    onClick: () -> Unit,
+) {
+    val border = if (selected) palette.text else palette.border
     BasicText(
         text = label,
+        style = style,
         modifier = modifier
-            .border(1.dp, Color.DarkGray)
+            .border(if (selected) 3.dp else 1.dp, border)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),
     )

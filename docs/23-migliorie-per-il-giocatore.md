@@ -1,6 +1,6 @@
 # Migliorie per il giocatore
 
-*Analisi, prima del codice. Scritta il 10 dicembre 2026 su richiesta del maintainer: "pensa a cosa può essere utile al giocatore senza stravolgere il software".*
+*Analisi scritta e in parte implementata il 10 dicembre 2026 su richiesta del maintainer: "pensa a cosa può essere utile al giocatore senza stravolgere il software".*
 
 Zork I funziona sul telefono. Prima di passare alle altre versioni, ecco piccole migliorie che rendono più comodo giocare. Nessuna cambia il gioco (stanze, enigmi, punteggio) né l'aspetto generale dell'app: sono aggiunte alla schermata di partita o alle impostazioni. Il tema e i caratteri sono in un documento a parte: [Tema e caratteri](22-tema-e-caratteri.md).
 
@@ -29,6 +29,19 @@ Il maintainer sceglie quali fare. Per ognuna: cosa fa, pro, contro, lavoro.
 - **Solo se serve**: 9, se le partite lunghe rallentano.
 - **Con la fase 9**: 10.
 
+### Scelta del maintainer
+
+Il 10 dicembre 2026 il maintainer ha accettato la proposta ("sì, mi piace"). Fatte: 1, 2, 3, 4, 5 e 6. Restano per dopo 7, 8, 9 e 10.
+
+Dettagli dell'implementazione:
+
+- **1**: `KeyboardOptions(capitalization = None, autoCorrectEnabled = false)`. Alcune tastiere mostrano comunque i suggerimenti sopra i tasti, ma non cambiano più le parole da sole.
+- **2**: i comandi sono in grassetto e nel colore `command` del tema (ruggine sul chiaro, azzurro sullo scuro), controllato anche lui dal test del contrasto.
+- **3**: `Modifier.keepScreenOn()` di Compose sulla schermata di partita, senza opzione: appena si torna alla libreria lo schermo si spegne di nuovo come sempre.
+- **4**: il pulsante "↑" sta tra il campo del comando e "Invia". I comandi si ricavano anche dal testo salvato, quindi si ritrovano dopo aver riaperto l'app.
+- **5**: `SelectionContainer` intorno al testo della partita.
+- **6**: dalle Impostazioni, pulsante **Informazioni**: versione, GPLv3, codice sorgente, avviso sui marchi, e per ogni carattere autore, licenza, fonte e testo completo dell'OFL.
+
 ## 3. Effetti sul codice
 
 - 1, 2, 3, 4, 5: solo `GameScreen.kt` e, per i testi, `ui-it.json`. Per la 2 serve anche un colore in `themes.json`; per la 3, se la si vuole come opzione, una riga in `ReadingSettings`.
@@ -37,14 +50,14 @@ Il maintainer sceglie quali fare. Per ognuna: cosa fa, pro, contro, lavoro.
 - 8: `ZMachine` resta com'è (ha già `autosave()` e `resume()`); la pila degli stati sta in `GameScreen` o in una piccola classe `UndoHistory`.
 - Il motore e i pacchetti di contenuto non cambiano per nessuna delle migliorie da 1 a 7.
 
-## 4. Lista di classi e risorse (per le migliorie consigliate subito)
+## 4. Classi e risorse (implementate dall'assistente)
 
 | N. | Modulo | File | Cosa fa | Difficoltà |
 | --- | --- | --- | --- | --- |
 | 1 | `:shared-ui` | `GameScreen.kt` | Tastiera senza correzione, schermo acceso, testo selezionabile, pulsante "↑" | Facile |
 | 2 | `:shared-ui` | `TranscriptText.kt` | Dal testo della partita a `AnnotatedString`, con le righe `>` evidenziate | Facile |
 | 3 | `:shared-ui` | `CommandHistory.kt` | Elenco dei comandi della partita; "precedente" e "successivo" | Facile |
-| 4 | `:shared-ui` | `AboutScreen.kt` e `resources/about-it.json` | Versione, licenze, crediti dei caratteri, avviso sui marchi | Facile |
+| 4 | `:shared-ui` | `AboutScreen.kt`, `resources/about-it.json` e `resources/licenses/OFL-*.txt` | Versione, licenze, crediti dei caratteri, avviso sui marchi | Facile |
 | 5 | Test | `TranscriptTextTest.kt`, `CommandHistoryTest.kt` | Righe evidenziate giuste; storia dei comandi vuota, piena, ai bordi | Facile |
 
-`CommandHistory` e `TranscriptText` sono Kotlin puro con test: buoni esercizi.
+`CommandHistory` e `TranscriptText` sono Kotlin puro con test: buoni esempi da leggere per chi inizia.

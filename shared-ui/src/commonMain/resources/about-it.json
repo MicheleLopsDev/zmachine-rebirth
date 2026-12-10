@@ -1,0 +1,10 @@
+{
+  "title": "Informazioni",
+  "version": "Versione",
+  "license": "Z-Machine Rebirth è software libero con licenza GNU GPL versione 3: puoi usarlo, studiarlo, modificarlo e ridistribuirlo alle stesse condizioni.",
+  "sourceCode": "Codice sorgente: https://github.com/MicheleLopsDev/zmachine-rebirth",
+  "trademarks": "\"Zork\" è un marchio dei rispettivi proprietari. Z-Machine Rebirth è un progetto indipendente, non affiliato né approvato da loro. I file dei giochi non sono inclusi: si importano dagli archivi originali.",
+  "fontsTitle": "Caratteri",
+  "showLicense": "Mostra la licenza",
+  "hideLicense": "Nascondi la licenza"
+}

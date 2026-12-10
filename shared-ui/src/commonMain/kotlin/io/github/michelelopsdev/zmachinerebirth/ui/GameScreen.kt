@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zmachinerebirth.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,19 +23,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.keepScreenOn
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameHelp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.Translation
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
-
-private val gameTextStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 15.sp)
 
 // Una partita: si riprende dal salvataggio automatico se c'è, e se ne scrive uno nuovo dopo ogni comando,
 // così chiudere l'app (o farla chiudere da Android) non fa perdere nulla.
@@ -45,7 +48,10 @@ fun GameScreen(
     help: GameHelp?,
     saves: SaveStore,
     text: UiText,
+    settings: ReadingSettings,
+    palette: Palette,
     onBack: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     val machine = remember {
         ZMachine(story).apply {
@@ -55,17 +61,24 @@ fun GameScreen(
         }
     }
     var transcript by remember { mutableStateOf(startOrResume(machine, saves, gameId)) }
+    val history = remember { CommandHistory(playerCommands(transcript)) }
     var statusLine by remember { mutableStateOf(machine.statusLine()) }
     var finished by remember { mutableStateOf(false) }
-    var command by remember { mutableStateOf("") }
+    // TextFieldValue e non String: con "↑" il cursore va in fondo al comando ritrovato.
+    var field by remember { mutableStateOf(TextFieldValue("")) }
     val scrollState = rememberScrollState()
+    val gameStyle = gameTextStyle(settings, palette)
+    val commandStyle = SpanStyle(color = palette.command, fontWeight = FontWeight.Bold)
+    val shownTranscript = remember(transcript, commandStyle) { highlightCommands(transcript, commandStyle) }
 
     fun send() {
         if (finished) return
+        val command = field.text
+        field = TextFieldValue("")
+        history.add(command)
         // La guida la mostra l'app: il gioco non vede il comando e non conta una mossa.
         if (help != null && help.isHelpCommand(command)) {
             transcript += command + "\n" + help.text() + "\n>"
-            command = ""
             return
         }
         try {
@@ -85,7 +98,6 @@ fun GameScreen(
             finished = true
             transcript += "\n[${text.engineError}: ${exception.message}]"
         }
-        command = ""
     }
 
     // Ogni volta che arriva nuovo testo si scorre in fondo, come in un terminale.
@@ -93,35 +105,54 @@ fun GameScreen(
         scrollState.animateScrollTo(scrollState.maxValue)
     }
 
-    Column(modifier = Modifier.padding(8.dp)) {
+    // Mentre si gioca lo schermo resta acceso: si legge e si pensa senza toccare il telefono.
+    Column(modifier = Modifier.keepScreenOn().padding(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SimpleButton(text.back, onClick = onBack)
+            SimpleButton(text.back, palette, onClick = onBack)
             Spacer(Modifier.width(8.dp))
-            BasicText(statusLine, style = gameTextStyle)
+            SimpleButton(text.settings, palette, onClick = onSettings)
         }
         BasicText(
-            text = transcript,
-            style = gameTextStyle,
-            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(scrollState).padding(vertical = 8.dp),
+            statusLine,
+            style = gameStyle,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).background(palette.statusBar).padding(6.dp),
         )
+        // Tenendo premuto si può selezionare e copiare il testo.
+        SelectionContainer(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            BasicText(
+                text = shownTranscript,
+                style = gameStyle,
+                modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(vertical = 8.dp),
+            )
+        }
         if (finished) {
-            SimpleButton(text.newGame) {
+            SimpleButton(text.newGame, palette) {
                 saves.deleteAutosave(gameId)
                 onBack()
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                // Niente correzione automatica né maiuscola iniziale: la tastiera non deve cambiare i comandi.
                 BasicTextField(
-                    value = command,
-                    onValueChange = { command = it },
+                    value = field,
+                    onValueChange = { field = it },
                     singleLine = true,
-                    textStyle = gameTextStyle,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    textStyle = gameStyle,
+                    cursorBrush = SolidColor(palette.text),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Send,
+                    ),
                     keyboardActions = KeyboardActions(onSend = { send() }),
-                    modifier = Modifier.weight(1f).border(1.dp, Color.Gray).padding(10.dp),
+                    modifier = Modifier.weight(1f).border(1.dp, palette.border).padding(10.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                SimpleButton(text.send) { send() }
+                SimpleButton(text.previousCommand, palette) {
+                    history.previous()?.let { field = TextFieldValue(it, TextRange(it.length)) }
+                }
+                Spacer(Modifier.width(8.dp))
+                SimpleButton(text.send, palette) { send() }
             }
         }
     }

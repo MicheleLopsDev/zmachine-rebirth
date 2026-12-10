@@ -8,10 +8,11 @@
 
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <!-- configChanges: ruotando il telefono l'Activity non viene ricreata e la partita in corso non si perde. -->
+            <!-- uiMode: passando dal tema chiaro a quello scuro del sistema l'interfaccia si aggiorna senza ricreare l'Activity. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

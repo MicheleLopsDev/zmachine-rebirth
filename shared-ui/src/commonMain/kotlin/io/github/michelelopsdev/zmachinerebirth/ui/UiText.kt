@@ -25,6 +25,26 @@ data class UiText(
     val importTranslation: String,
     val translationDone: String,
     val translationRejected: String,
+    val settings: String,
+    val close: String,
+    val theme: String,
+    val themeSystem: String,
+    val themeLight: String,
+    val themeDark: String,
+    val font: String,
+    val fontSize: String,
+    val bold: String,
+    val yes: String,
+    val no: String,
+    val lineHeight: String,
+    val lineHeightNormal: String,
+    val lineHeightWide: String,
+    val lineHeightWider: String,
+    val textColor: String,
+    val preview: String,
+    val previewText: String,
+    val previousCommand: String,
+    val about: String,
 ) {
     fun rejectMessage(reason: RejectReason): String = when (reason) {
         RejectReason.UNKNOWN_ARCHIVE -> unknownArchive
@@ -33,5 +53,20 @@ data class UiText(
         RejectReason.HEADER_MISMATCH -> headerMismatch
     }
 }
+
+// I testi lunghi della schermata Informazioni stanno in about-<lingua>.json.
+@Serializable
+data class AboutText(
+    val title: String,
+    val version: String,
+    val license: String,
+    val sourceCode: String,
+    val trademarks: String,
+    val fontsTitle: String,
+    val showLicense: String,
+    val hideLicense: String,
+)
+
+fun loadAboutText(language: String = "it"): AboutText = Json.decodeFromString(readResourceText("about-$language.json"))
 
 fun loadUiText(language: String = "it"): UiText = Json.decodeFromString(readResourceText("ui-$language.json"))

@@ -1,0 +1,26 @@
+{
+  "light": {
+    "background": "#FAF8F2",
+    "border": "#8A8A8A",
+    "statusBar": "#ECE8DD",
+    "command": "#8B2E16",
+    "textColors": [
+      { "id": "ink", "name": "Inchiostro", "color": "#1E1E1E" },
+      { "id": "sepia", "name": "Seppia", "color": "#5B4636" },
+      { "id": "blue", "name": "Blu notte", "color": "#1F3A5F" },
+      { "id": "green", "name": "Verde bosco", "color": "#1E4D2B" }
+    ]
+  },
+  "dark": {
+    "background": "#121212",
+    "border": "#6E6E6E",
+    "statusBar": "#1E1E1E",
+    "command": "#7FB2FF",
+    "textColors": [
+      { "id": "chalk", "name": "Gesso", "color": "#E6E6E6" },
+      { "id": "amber", "name": "Ambra", "color": "#FFB000" },
+      { "id": "green", "name": "Fosforo verde", "color": "#33FF66" },
+      { "id": "sand", "name": "Sabbia", "color": "#E8D8B0" }
+    ]
+  }
+}
