@@ -2,7 +2,9 @@ package io.github.michelelopsdev.zmachinerebirth.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -79,6 +81,8 @@ fun GameScreen(
     // TextFieldValue e non String: con "↑" il cursore va in fondo al comando ritrovato.
     var field by remember { mutableStateOf(TextFieldValue("")) }
     var showQuickCommands by remember { mutableStateOf(false) }
+    // Dopo un comando con i puntini ("Apri…"), gli oggetti nominati di recente da toccare.
+    var objectChoices by remember { mutableStateOf(emptyList<MentionedObject>()) }
     val focusRequester = remember { FocusRequester() }
     val scrollState = rememberScrollState()
     val gameStyle = gameTextStyle(settings, palette)
@@ -89,6 +93,7 @@ fun GameScreen(
     fun send(command: String = field.text) {
         if (finished) return
         field = TextFieldValue("")
+        objectChoices = emptyList()
         history.add(command)
         // La guida la mostra l'app: il gioco non vede il comando e non conta una mossa.
         if (help != null && help.isHelpCommand(command)) {
@@ -126,11 +131,14 @@ fun GameScreen(
     }
 
     // Un pulsante del pannello "+" fa come chi scrive: il comando completo parte subito,
-    // quello senza oggetto resta nel campo con la tastiera aperta.
+    // quello senza oggetto resta nel campo e sopra compaiono gli oggetti nominati di recente;
+    // se non ce ne sono si apre la tastiera.
     fun useQuickCommand(quickCommand: QuickCommand) {
         if (quickCommand.needsObject) {
             field = TextFieldValue(quickCommand.text, TextRange(quickCommand.text.length))
-            focusRequester.requestFocus()
+            objectChoices = recentObjects(transcript)
+            // Il pannello si chiude per lasciare posto agli oggetti.
+            if (objectChoices.isEmpty()) focusRequester.requestFocus() else showQuickCommands = false
         } else {
             send(quickCommand.text)
         }
@@ -182,6 +190,18 @@ fun GameScreen(
             if (showQuickCommands) {
                 QuickCommandsPanel(quickCommands, palette, onCommand = { useQuickCommand(it) })
             }
+            // Un tocco completa il comando con l'oggetto e lo invia.
+            if (objectChoices.isNotEmpty()) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(bottom = 6.dp),
+                ) {
+                    for (choice in objectChoices) {
+                        SimpleButton(choice.shown, palette) { send("${field.text.trimEnd()} ${choice.word}") }
+                    }
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SimpleButton(if (showQuickCommands) text.closeQuickCommands else text.openQuickCommands, palette) {
                     showQuickCommands = !showQuickCommands
@@ -190,7 +210,10 @@ fun GameScreen(
                 // Niente correzione automatica né maiuscola iniziale: la tastiera non deve cambiare i comandi.
                 BasicTextField(
                     value = field,
-                    onValueChange = { field = it },
+                    onValueChange = {
+                        field = it
+                        if (it.text.isBlank()) objectChoices = emptyList()
+                    },
                     singleLine = true,
                     textStyle = gameStyle,
                     cursorBrush = SolidColor(palette.text),

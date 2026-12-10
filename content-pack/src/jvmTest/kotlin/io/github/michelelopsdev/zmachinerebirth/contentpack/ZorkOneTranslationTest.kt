@@ -38,4 +38,29 @@ class ZorkOneTranslationTest {
         val output = machine.takeOutput()
         assertTrue("Aprendo la cassetta delle lettere" in output, output)
     }
+
+    @Test
+    fun `l'aggettivo dopo il nome si accorda con l'oggetto`() {
+        val path = System.getProperty("zmr.zork1.zip") ?: return
+        val game = assertIs<ImportResult.Valid>(importGame(File(path).readBytes()))
+        val english = buildCatalog(game.game, extractStrings(game.story))
+        val italian = mapOf("small mailbox" to "cassetta delle lettere", " is closed." to " è chius{o|a|i|e}.")
+        val mailbox = english.strings.first { it.text == "small mailbox" }.objectNumber!!
+        val catalog = english.copy(
+            language = "it",
+            strings = english.strings.map { string -> italian[string.text]?.let { string.copy(text = it) } ?: string },
+        )
+        val genders = ObjectGenders("zork1", "it", mapOf(mailbox.toString() to "f"))
+        val input = parseInputWords(readResourceText("translations/zork1/input_it.json"))
+        val words = input.copy(words = input.words + ("cassetta" to "mailbox"))
+
+        val machine = ZMachine(game.story)
+        machine.translation = buildTranslation(catalog, genders, words)
+        machine.run()
+        machine.takeOutput()
+        machine.provideInput("esamina la cassetta")
+        machine.run()
+        val output = machine.takeOutput()
+        assertTrue("cassetta delle lettere è chiusa." in output, output)
+    }
 }

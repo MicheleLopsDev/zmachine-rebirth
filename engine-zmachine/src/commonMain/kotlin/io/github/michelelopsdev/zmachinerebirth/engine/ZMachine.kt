@@ -168,13 +168,18 @@ class ZMachine(private val originalStory: ByteArray) {
         return value
     }
 
+    // Il genere dell'ultimo oggetto scritto nella frase, per le desinenze tra graffe (Endings.kt).
+    private var sentenceGender: Gender? = null
+
     internal fun print(text: String) {
         output.append(text)
+        if ('\n' in text) sentenceGender = null
     }
 
     // Ogni testo della storia passa da qui: se la traduzione ha il testo di quell'indirizzo, si usa quello.
     internal fun printText(address: Int, original: String) {
-        print(translation?.texts?.get(address) ?: original)
+        val translated = translation?.texts?.get(address)
+        print(if (translated != null) chooseEndings(translated, sentenceGender) else original)
     }
 
     internal fun objectName(objectNumber: Int): String {
@@ -194,6 +199,7 @@ class ZMachine(private val originalStory: ByteArray) {
         } else {
             print(name)
         }
+        sentenceGender = translation?.genders?.get(objectNumber) ?: Gender.MALE
     }
 
     // Gli oggetti nella stanza del giocatore, anche dentro altri oggetti (compreso quello che porta con sé).

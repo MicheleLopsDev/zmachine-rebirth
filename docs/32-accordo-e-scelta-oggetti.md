@@ -1,6 +1,6 @@
 # Accordo degli aggettivi e scelta rapida degli oggetti
 
-**Stato:** analisi, in attesa delle scelte del maintainer (10 dicembre 2026).
+**Stato:** fatto nell'app (10 dicembre 2026). Le graffe sono nei fogli rivisti; i pacchetti di traduzione v2 vanno ancora pubblicati. "Preso/Presa" è rimandato.
 
 Due richieste del maintainer dopo la prova sul Razr:
 
@@ -59,3 +59,15 @@ La lista contiene solo gli oggetti che l'app riconosce e colora. In Zork II, per
 ## 3. Altro trovato durante l'analisi
 
 In un testo di Zork III ("has died") il foglio rivisto ha un `\n` scritto come testo invece dell'a capo vero. Lo correggo insieme alle graffe.
+
+## 4. Cosa è stato fatto
+
+Scelte del maintainer: graffe sì, "Preso/Presa" dopo, oggetti dalle ultime 3 risposte con invio immediato.
+
+- **Motore:** `Endings.kt` con `chooseEndings(testo, genere)`. `ZMachine` ricorda il genere dell'ultimo oggetto scritto (`sentenceGender`) e lo dimentica a ogni a capo. Le graffe con un numero di forme diverso da quattro restano come sono.
+- **Fogli rivisti:** graffe aggiunte a 19 testi di Zork I, 22 di Zork II e 14 di Zork III. Anche il verbo si accorda nel numero (`{è|è|sono|sono}`), e i pronomi (`{lo|la|li|le} rifiuta`).
+- **Correzioni:** in Zork II la lanterna della descrizione diventa "lampada in ottone", come il nome dell'oggetto; in Zork III l'a capo di "è morto" è vero.
+- **Scelta rapida:** `recentObjects` in `TranscriptText.kt` prende fino a 12 oggetti dalle ultime 3 risposte, dal più recente. Toccando un comando con i puntini la riga compare sopra il campo e il pannello **+** si chiude; un tocco invia il comando. Senza oggetti si apre la tastiera come prima.
+- **Prova sul Razr:** "La piccola cassetta postale è chiusa."; **Apri…** mostra "piccola cassetta postale" e "porta", e il tocco invia "apri cassetta".
+
+Gli altri nomi che non coincidono con le descrizioni (una ventina, soprattutto stanze e pochi oggetti) restano da sistemare in una revisione successiva.

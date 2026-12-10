@@ -70,3 +70,26 @@ private fun AnnotatedString.Builder.appendWithObjects(
 // I comandi già scritti, per ritrovarli con "↑" anche dopo aver riaperto una partita.
 fun playerCommands(transcript: String): List<String> =
     transcript.split("\n").filter { isPlayerCommand(it) }.map { it.removePrefix(">").trim() }.filter { it.isNotEmpty() }
+
+// Un oggetto nominato nel testo: come si vede e la parola da scrivere nel campo.
+data class MentionedObject(val shown: String, val word: String)
+
+// Gli oggetti colorati nelle ultime risposte del gioco, dal più recente, senza doppioni
+// (docs/32-accordo-e-scelta-oggetti.md). Servono per completare "apri " con un tocco.
+fun recentObjects(transcript: String, answers: Int = 3, limit: Int = 12): List<MentionedObject> {
+    // Ogni risposta inizia dopo il prompt ">"; l'ultimo pezzo è il prompt che aspetta.
+    val recent = transcript.split("\n>").takeLast(answers + 1).joinToString("\n")
+    val found = mutableListOf<MentionedObject>()
+    var index = 0
+    while (true) {
+        val start = recent.indexOf(OBJECT_START, index)
+        if (start == -1) break
+        val separator = recent.indexOf(OBJECT_WORD, start + 1)
+        val end = recent.indexOf(OBJECT_END, start + 1)
+        if (separator == -1 || end == -1 || separator > end) break
+        found.add(MentionedObject(recent.substring(start + 1, separator), recent.substring(separator + 1, end)))
+        index = end + 1
+    }
+    return found.asReversed().distinctBy { it.word }.take(limit)
+}
+

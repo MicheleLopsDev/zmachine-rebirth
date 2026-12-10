@@ -51,4 +51,13 @@ class TranscriptTextTest {
     fun `un testo senza comandi non ne ha`() {
         assertEquals(emptyList(), playerCommands("Benvenuto\n>"))
     }
+
+    @Test
+    fun `gli oggetti recenti vengono dalle ultime risposte, dal più recente`() {
+        fun obj(shown: String, word: String) = markedObject(shown, word)
+        val transcript = "Inizio con ${obj("spada", "spada")}.\n>a\nUno\n>b\nC'è una ${obj("cassetta", "cassetta")}.\n" +
+            ">c\nVedi un ${obj("volantino", "volantino")} e la ${obj("cassetta", "cassetta")}.\n>d\nNiente.\n>"
+        val found = recentObjects(transcript)
+        assertEquals(listOf("cassetta", "volantino"), found.map { it.word })
+    }
 }
