@@ -16,6 +16,7 @@ data class ReadingSettings(
     val lineHeight: Float = LINE_HEIGHTS.first(),
     val textColorLight: String = "",
     val textColorDark: String = "",
+    val sounds: Boolean = true,
 ) {
     fun toSettingsMap(): Map<String, String> = mapOf(
         "theme" to theme.name.lowercase(),
@@ -25,6 +26,7 @@ data class ReadingSettings(
         "lineHeight" to lineHeight.toString(),
         "textColorLight" to textColorLight,
         "textColorDark" to textColorDark,
+        "sounds" to sounds.toString(),
     )
 }
 
@@ -39,5 +41,6 @@ fun readingSettingsFrom(settings: Map<String, String>): ReadingSettings {
         lineHeight = settings["lineHeight"]?.toFloatOrNull()?.takeIf { it in LINE_HEIGHTS } ?: defaults.lineHeight,
         textColorLight = settings["textColorLight"] ?: defaults.textColorLight,
         textColorDark = settings["textColorDark"] ?: defaults.textColorDark,
+        sounds = settings["sounds"]?.toBooleanStrictOrNull() ?: defaults.sounds,
     )
 }

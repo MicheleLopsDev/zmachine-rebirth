@@ -22,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -46,6 +47,8 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.Translation
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 // Una partita: si riprende dal salvataggio automatico se c'è, e se ne scrive uno nuovo dopo ogni comando,
 // così chiudere l'app (o farla chiudere da Android) non fa perdere nulla.
@@ -62,7 +65,9 @@ fun GameScreen(
     palette: Palette,
     onBack: () -> Unit,
     onSettings: () -> Unit,
+    playSound: (GameSound) -> Unit = {},
 ) {
+    val scope = rememberCoroutineScope()
     val machine = remember {
         ZMachine(story).apply {
             this.translation = translation
@@ -95,6 +100,14 @@ fun GameScreen(
         field = TextFieldValue("")
         objectChoices = emptyList()
         history.add(command)
+        // Un campanellino per il comando e, appena finito, uno per la risposta.
+        if (settings.sounds) {
+            playSound(GameSound.COMMAND)
+            scope.launch {
+                delay(ANSWER_SOUND_DELAY_MILLIS)
+                playSound(GameSound.ANSWER)
+            }
+        }
         // La guida la mostra l'app: il gioco non vede il comando e non conta una mossa.
         if (help != null && help.isHelpCommand(command)) {
             transcript += command + "\n" + help.text() + "\n>"

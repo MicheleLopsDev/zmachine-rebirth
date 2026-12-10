@@ -104,6 +104,11 @@ fun SettingsScreen(
             SimpleButton(text.yes, palette, selected = settings.bold) { onChange(settings.copy(bold = true)) }
         }
 
+        Section(text.sounds) {
+            SimpleButton(text.no, palette, selected = !settings.sounds) { onChange(settings.copy(sounds = false)) }
+            SimpleButton(text.yes, palette, selected = settings.sounds) { onChange(settings.copy(sounds = true)) }
+        }
+
         Section(text.lineHeight) {
             val names = listOf(text.lineHeightNormal, text.lineHeightWide, text.lineHeightWider)
             LINE_HEIGHTS.zip(names).forEach { (value, name) ->

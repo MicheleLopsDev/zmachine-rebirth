@@ -1,6 +1,6 @@
 # Suono dei comandi
 
-**Stato:** analisi, in attesa delle scelte del maintainer (10 dicembre 2026).
+**Stato:** fatto (10 dicembre 2026).
 
 Richiesta del maintainer: un piccolo suono, "tipo campanellino magico", quando si preme un comando. Deve essere una cosa semplice che dia l'idea di magia.
 
@@ -23,3 +23,14 @@ Proposta: un interruttore **Suoni** nelle Impostazioni, acceso all'inizio. Il vo
 - `shared-ui`: `expect fun playCommandSound()`, chiamata da `send` quando l'impostazione è accesa.
 - Android: `SoundPool` carica il file una volta sola e lo suona senza ritardi.
 - PC: per ora non fa nulla; la versione PC lo userà con `javax.sound`.
+
+## Scelte del maintainer e cosa è stato fatto
+
+Il maintainer ha chiesto **due** suoni generati dall'app, semplici campanellini "che fanno magia": uno quando si preme un pulsante o l'invio, uno quando il gioco ha finito di scrivere la risposta.
+
+- `tools-extractor --sounds <cartella>` (`SoundMaker.kt`) genera `sound_command.wav` (tre note che salgono: Mi, Sol diesis, Si) e `sound_answer.wav` (due note morbide che scendono). Ogni nota è una sinusoide con due armoniche da campana (2,76 e 5,4 volte) che si spengono piano. Mono, 16 bit, 22.050 Hz, 34 e 48 KB.
+- I file stanno in `app/src/main/res/raw/` e si rigenerano con il comando sopra.
+- `GameSound` (COMMAND, ANSWER) in `shared-ui`; `App` riceve `playSound` dalla piattaforma. `GameScreen.send` suona il comando e, 250 millisecondi dopo, la risposta, che arriva subito.
+- Android: `Sounds.kt` con `SoundPool`, uso "gioco", volume dei media.
+- Impostazioni: **Suoni** sì/no, acceso all'inizio (chiave `sounds` in settings.properties).
+- Provato sul Razr: i due suoni partono uno dopo l'altro a ogni comando.

@@ -44,10 +44,12 @@ fun main(args: Array<String>) {
         args.size == 5 && args[0] == "--import-csv" -> importSheet(File(args[1]), File(args[2]), args[3], File(args[4]))
         args.size == 5 && args[0] == "--index" -> addToIndex(File(args[1]), File(args[2]), args[3], args[4])
         args.size == 6 && args[0] == "--pack" -> pack(File(args[1]), args[2], args[3], args[4], File(args[5]))
+        args.size == 2 && args[0] == "--sounds" -> makeSounds(File(args[1]))
         else -> {
             println("Uso:")
             println("  tools-extractor <zip o file della storia>                 verifica il gioco")
             println("  tools-extractor <zip o file della storia> --install <cartella>  verifica e installa")
+            println("  tools-extractor --sounds <cartella>                       genera i suoni dell'app")
             println("  tools-extractor --list <cartella>                         mostra la libreria")
             println("  tools-extractor --play <zip o file della storia> [strings_xx.json]  gioca in console, anche tradotto")
             println("  tools-extractor --strings <zip o file della storia> <file .json>  estrae i testi inglesi")

@@ -88,7 +88,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
 4. Accordo degli aggettivi ("è chiuso/chiusa") e scelta rapida degli oggetti: fatti, vedi [Accordo e scelta degli oggetti](32-accordo-e-scelta-oggetti.md). Pacchetti di traduzione v2 pubblicati; resta, più avanti, "Preso/Presa".
-5. Suono "campanellino" quando si preme un comando: analisi in [Suono dei comandi](33-suono-dei-comandi.md), attese le scelte del maintainer.
+5. Suoni "campanellino" per il comando e per la risposta: fatti, vedi [Suono dei comandi](33-suono-dei-comandi.md).
 6. Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.
 7. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 8. Estrattore completo: mappa e grammatica.
