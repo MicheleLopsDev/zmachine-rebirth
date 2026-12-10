@@ -44,4 +44,13 @@ class SaveStoreTest {
         writeSettings(path, mapOf("lastGameId" to "zork1"))
         assertEquals("zork1", readSettings(path)["lastGameId"])
     }
+
+    @Test
+    fun `cancellare tutto toglie i salvataggi di ogni gioco`() {
+        saves.save("zork1", byteArrayOf(1))
+        saves.writeAutosave("zork2", byteArrayOf(2), "testo")
+        saves.deleteAll()
+        assertNull(saves.load("zork1"))
+        assertNull(saves.readAutosave("zork2"))
+    }
 }

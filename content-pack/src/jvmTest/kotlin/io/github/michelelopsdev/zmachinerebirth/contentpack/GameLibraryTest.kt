@@ -40,6 +40,14 @@ class GameLibraryTest {
     }
 
     @Test
+    fun `togliere tutto svuota la libreria`() {
+        library.install(validImport("zork1"))
+        library.install(validImport("zork2"))
+        library.removeAll()
+        assertTrue(library.list().isEmpty())
+    }
+
+    @Test
     fun `un gioco installato compare pronto nella libreria`() {
         library.install(validImport("zork1"))
         val entry = library.list().single()

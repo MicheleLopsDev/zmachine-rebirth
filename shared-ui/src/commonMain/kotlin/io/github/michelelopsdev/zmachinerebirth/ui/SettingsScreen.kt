@@ -15,6 +15,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.SpanStyle
@@ -34,8 +38,10 @@ fun SettingsScreen(
     text: UiText,
     onChange: (ReadingSettings) -> Unit,
     onAbout: () -> Unit,
+    onResetAll: () -> Unit,
     onBack: () -> Unit,
 ) {
+    var isAskingReset by remember { mutableStateOf(false) }
     val uiStyle = TextStyle(color = palette.text, fontSize = 16.sp)
     val titleStyle = TextStyle(color = palette.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
     val gameStyle = gameTextStyle(settings, palette)
@@ -137,5 +143,21 @@ fun SettingsScreen(
 
         Spacer(Modifier.height(24.dp))
         SimpleButton(text.about, palette, onClick = onAbout)
+
+        // Cancellare tutto non si può annullare: serve una seconda conferma.
+        Spacer(Modifier.height(24.dp))
+        if (isAskingReset) {
+            BasicText(text.resetAllQuestion, style = uiStyle)
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SimpleButton(text.resetAllConfirm, palette) {
+                    isAskingReset = false
+                    onResetAll()
+                }
+                SimpleButton(text.no, palette) { isAskingReset = false }
+            }
+        } else {
+            SimpleButton(text.resetAll, palette) { isAskingReset = true }
+        }
     }
 }

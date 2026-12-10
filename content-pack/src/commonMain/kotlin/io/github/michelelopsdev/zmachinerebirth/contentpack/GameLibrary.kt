@@ -61,6 +61,11 @@ class GameLibrary(privateFolder: String) {
         deleteFolder("$libraryFolder/$id")
     }
 
+    // Toglie tutti i giochi e le traduzioni importate, per ripartire da zero.
+    fun removeAll() {
+        deleteFolder(libraryFolder)
+    }
+
     private fun readEntry(id: String): LibraryEntry? {
         val info = readFile(infoPath(id)) ?: return null
         val game = try {

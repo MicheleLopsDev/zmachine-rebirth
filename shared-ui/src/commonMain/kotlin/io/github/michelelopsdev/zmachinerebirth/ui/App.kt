@@ -79,6 +79,12 @@ fun App(
                 settings, themes, fonts, palette, text,
                 onChange = { changeSettings(it) },
                 onAbout = { overlay = Overlay.ABOUT },
+                onResetAll = {
+                    library.removeAll()
+                    saves.deleteAll()
+                    openGame(null)
+                    overlay = Overlay.NONE
+                },
                 onBack = { overlay = Overlay.NONE },
             )
             overlay == Overlay.ABOUT -> AboutScreen(appVersion, fonts, palette, text, onBack = { overlay = Overlay.SETTINGS })

@@ -35,6 +35,11 @@ class SaveStore(privateFolder: String) {
         return Autosave(state, transcript)
     }
 
+    // Cancella salvataggi, salvataggi automatici e mappe di tutti i giochi.
+    fun deleteAll() {
+        deleteFolder(savesFolder)
+    }
+
     // Ricominciando la partita si ricomincia anche la mappa.
     fun deleteAutosave(gameId: String) {
         deleteFile("$savesFolder/$gameId/$AUTOSAVE_FILE")

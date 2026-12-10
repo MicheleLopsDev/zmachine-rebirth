@@ -24,4 +24,4 @@ Fino alla 0.1.1-test la traduzione (`strings_it.json`) non era distribuita: ognu
 | --- | --- | --- |
 | 0.1.0-test | 9 dicembre 2026 | Prima prova: Zork I in inglese e, con la traduzione importata, in italiano; salvataggi; guida `aiuto` |
 | 0.1.1-test | 9 dicembre 2026 | guida "help" anche in inglese quando si gioca senza traduzione |
-| 0.1.2-test | 10 dicembre 2026 (in prova) | Zork II e III; traduzione italiana dei tre giochi dentro l'app; tema e caratteri, comandi rapidi, oggetti evidenziati, mappa, nuova icona |
+| 0.1.2-test | 10 dicembre 2026 (in prova) | Zork II e III; traduzione italiana dei tre giochi dentro l'app; pulsante "Cancella giochi e salvataggi" nelle impostazioni; tema e caratteri, comandi rapidi, oggetti evidenziati, mappa, nuova icona |
