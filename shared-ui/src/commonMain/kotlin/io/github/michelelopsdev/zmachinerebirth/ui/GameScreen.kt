@@ -45,6 +45,7 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.GameHelp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameMap
 import io.github.michelelopsdev.zmachinerebirth.contentpack.MapLabels
 import io.github.michelelopsdev.zmachinerebirth.contentpack.drawMap
+import io.github.michelelopsdev.zmachinerebirth.contentpack.loadSupportedGames
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.Translation
@@ -72,6 +73,7 @@ fun GameScreen(
         ZMachine(story).apply {
             this.translation = translation
             markObjectNames = true
+            directObjectVariable = loadSupportedGames().find { it.id == gameId }?.directObjectVariable
             onSave = { data -> saves.save(gameId, data); true }
             onRestore = { saves.load(gameId) }
         }

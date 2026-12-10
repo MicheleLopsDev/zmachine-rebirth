@@ -9,7 +9,9 @@ import kotlin.io.path.createTempDirectory
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class TranslationPackageTest {
     private val folder = createTempDirectory("zmr-packages").toFile()
@@ -69,6 +71,17 @@ class TranslationPackageTest {
         library.removeTranslation("prova")
         assertNull(library.readChosenTranslation("prova"))
         assertNull(library.list().single().game.language)
+    }
+
+    @Test
+    fun `scegliere l'inglese tiene la traduzione per dopo`() {
+        installGame()
+        library.installTranslation(strings.encodeToByteArray())
+        assertTrue(library.chooseLanguage("prova", null))
+        assertNull(library.readChosenTranslation("prova"))
+        assertTrue(library.chooseLanguage("prova", "it"))
+        assertEquals("it", library.readChosenTranslation("prova")?.language)
+        assertFalse(library.chooseLanguage("prova", "es"))
     }
 
     @Test

@@ -16,6 +16,8 @@ data class SupportedGame(
     val serial: String,
     // In esadecimale, come lo mostrano i documenti e l'estrattore.
     val checksum: String,
+    // La variabile del parser con l'oggetto del comando, trovata provando il gioco (docs/35-accordo-oggetto-del-comando.md).
+    val directObjectVariable: Int? = null,
 )
 
 // I valori stanno in supported-games.json e devono coincidere con docs/09-giochi-supportati.md.

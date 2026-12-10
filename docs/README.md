@@ -38,6 +38,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 32. [Accordo e scelta degli oggetti](32-accordo-e-scelta-oggetti.md): le desinenze tra graffe per accordare gli aggettivi e la riga degli oggetti per i comandi con i puntini.
 33. [Suono dei comandi](33-suono-dei-comandi.md): il campanellino quando si preme un comando, da dove viene, quando suona e come si spegne.
 34. [Scrittura animata](34-scrittura-animata.md): il testo che compare a poco a poco con le stelline mentre scrive.
+35. [Accordo con l'oggetto del comando](35-accordo-oggetto-del-comando.md): "È già aperta", "Presa", nomi colorati e lingua senza perdere la traduzione.
 
 ## Flusso di lavoro
 

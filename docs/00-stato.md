@@ -86,11 +86,11 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 1. Release 0.1.2-test pubblicata il 10 dicembre 2026.
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
-3. Dopo il PC: accordi rimasti ("È già aperto", "Preso/Presa") nei pacchetti v3 e prova più completa di Zork II e III.
-4. Accordo degli aggettivi ("è chiuso/chiusa") e scelta rapida degli oggetti: fatti, vedi [Accordo e scelta degli oggetti](32-accordo-e-scelta-oggetti.md). Pacchetti di traduzione v2 pubblicati; resta, più avanti, "Preso/Presa".
+3. Accordi rimasti, nomi colorati e lingua: fatti, vedi [Accordo con l'oggetto del comando](35-accordo-oggetto-del-comando.md). Pacchetti v3 da pubblicare.
+4. Accordo degli aggettivi ("è chiuso/chiusa") e scelta rapida degli oggetti: fatti, vedi [Accordo e scelta degli oggetti](32-accordo-e-scelta-oggetti.md). Pacchetti di traduzione v2 pubblicati; "Preso/Presa" fatto con il doc 35.
 5. Suoni "campanellino" per il comando e per la risposta: fatti, vedi [Suono dei comandi](33-suono-dei-comandi.md).
 6. Testo che compare a poco a poco con le stelline animate: fatto, vedi [Scrittura animata](34-scrittura-animata.md).
-7. Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.
+7. Lingua: si torna all'inglese senza perdere la traduzione (doc 35).
 8. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 9. Estrattore completo: mappa e grammatica.
 

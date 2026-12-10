@@ -46,6 +46,10 @@ class ZMachine(private val originalStory: ByteArray) {
     // Spento all'inizio: la console e i tool vedono il testo pulito.
     var markObjectNames = false
 
+    // La variabile in cui il parser del gioco tiene l'oggetto del comando ("apri cassetta" -> cassetta).
+    // Serve alle desinenze delle risposte che non scrivono il nome: "È già apert{o|a|i|e}." (docs/35).
+    var directObjectVariable: Int? = null
+
     init {
         require(header.version == 3) { "Per ora è supportata solo la versione 3, questo file è la ${header.version}" }
     }
@@ -179,7 +183,15 @@ class ZMachine(private val originalStory: ByteArray) {
     // Ogni testo della storia passa da qui: se la traduzione ha il testo di quell'indirizzo, si usa quello.
     internal fun printText(address: Int, original: String) {
         val translated = translation?.texts?.get(address)
-        print(if (translated != null) chooseEndings(translated, sentenceGender) else original)
+        print(if (translated != null) chooseEndings(translated, sentenceGender ?: directObjectGender()) else original)
+    }
+
+    // Il genere dell'oggetto del comando, se il gioco ne ha uno in quel momento.
+    private fun directObjectGender(): Gender? {
+        val variable = directObjectVariable ?: return null
+        val objectNumber = readVariable(variable)
+        if (objectNumber == 0) return null
+        return translation?.genders?.get(objectNumber) ?: Gender.MALE
     }
 
     internal fun objectName(objectNumber: Int): String {
@@ -224,11 +236,16 @@ class ZMachine(private val originalStory: ByteArray) {
     // le parole che il giocatore usa per dirlo ("sacco"), senza si usa quella inglese.
     // Nel campo va la parola che compare nel nome ("volantino", non "opuscolo"), o il nome stesso se il gioco
     // lo capisce ("botola"); altrimenti la parola più corta.
+    // Se l'ultima parola non ha traduzioni ("cake frosted with red letters"), si prova la prima che ne ha ("cake").
     private fun wordsOf(objectNumber: Int): ObjectWords {
         val name = objectName(objectNumber)
-        val noun = objects.name(objectNumber).lowercase().split(" ").last()
+        val englishWords = objects.name(objectNumber).lowercase().split(" ")
+        val noun = englishWords.last()
         val commands = translation?.commands ?: return ObjectWords(name, listOf(noun), noun)
-        val words = commands.wordsFor(noun).sortedBy { it.length }
+        val found = commands.wordsFor(noun).ifEmpty {
+            englishWords.asSequence().map { commands.wordsFor(it) }.firstOrNull { it.isNotEmpty() }.orEmpty()
+        }
+        val words = found.sortedBy { it.length }
         val inName = words.firstOrNull { it in normalize(name).split(" ", "'") }
         val wordForInput = inName ?: normalize(name).takeIf { commands.knows(it) } ?: words.firstOrNull() ?: name
         return ObjectWords(name, words, wordForInput)

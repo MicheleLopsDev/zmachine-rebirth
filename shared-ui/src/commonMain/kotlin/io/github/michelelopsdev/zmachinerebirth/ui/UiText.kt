@@ -49,6 +49,7 @@ data class UiText(
     val bold: String,
     val sounds: String,
     val animatedText: String,
+    val savedTranslation: String,
     val yes: String,
     val no: String,
     val lineHeight: String,

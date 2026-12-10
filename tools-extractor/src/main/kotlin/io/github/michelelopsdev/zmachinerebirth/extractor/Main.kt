@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zmachinerebirth.extractor
 
+import io.github.michelelopsdev.zmachinerebirth.contentpack.loadSupportedGames
 import io.github.michelelopsdev.zmachinerebirth.contentpack.AvailablePack
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.PACK_INFO_FILE
@@ -88,6 +89,7 @@ private fun checkGame(path: String): ImportResult.Valid {
 // Il ciclo di gioco in console: si esegue fino alla richiesta di una riga, si stampa e si legge la risposta.
 private fun play(game: ImportResult.Valid, translationFile: File?) {
     val machine = ZMachine(game.story)
+    machine.directObjectVariable = loadSupportedGames().find { it.id == game.game.id }?.directObjectVariable
     var help: GameHelp? = loadGameHelp(game.game.id, "en")
     if (translationFile != null) {
         val catalog = catalogFromJson(readExisting(translationFile))

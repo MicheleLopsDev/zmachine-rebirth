@@ -75,6 +75,15 @@ class GameLibrary(privateFolder: String) {
         return readTranslation(id, language)
     }
 
+    // Sceglie la lingua senza scaricare: null è l'inglese, e la traduzione resta sul telefono per dopo.
+    // Una lingua si può scegliere solo se il suo file c'è già. Restituisce false se non c'è.
+    fun chooseLanguage(id: String, language: String?): Boolean {
+        val game = readEntry(id)?.game ?: return false
+        if (language != null && readTranslation(id, language) == null) return false
+        writeInfo(game.copy(language = language))
+        return true
+    }
+
     // Toglie solo la traduzione: il gioco resta e si gioca in inglese.
     fun removeTranslation(id: String) {
         val game = readEntry(id)?.game ?: return

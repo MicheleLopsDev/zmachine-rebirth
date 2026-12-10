@@ -187,6 +187,9 @@ private fun GameCard(game: SupportedGame, entry: LibraryEntry?, text: UiText, pa
 // Le lingue di un gioco: l'inglese originale e i pacchetti pubblicati per la sua versione.
 // Scegliere un pacchetto lo scarica, ne controlla l'impronta e lo installa; scegliere l'inglese toglie la traduzione.
 // Rete e scaricamento girano fuori dal thread dell'interfaccia (Dispatchers.IO).
+// L'unica lingua delle traduzioni per ora; il pulsante della traduzione già sul telefono la cerca.
+private const val SAVED_TRANSLATION_LANGUAGE = "it"
+
 @Composable
 private fun LanguageChoice(
     entry: LibraryEntry,
@@ -201,12 +204,25 @@ private fun LanguageChoice(
     val scope = rememberCoroutineScope()
     var downloading by remember { mutableStateOf<AvailablePack?>(null) }
     val game = entry.game
+    // Senza rete l'elenco dei pacchetti è vuoto: la traduzione già sul telefono si può comunque riprendere.
+    val savedLanguages = remember(game.language, packs) {
+        listOf(SAVED_TRANSLATION_LANGUAGE).filter { language ->
+            packs.none { it.language == language } && library.readTranslation(game.id, language) != null
+        }
+    }
 
     Spacer(Modifier.height(6.dp))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // L'inglese non cancella la traduzione: tornando all'italiano senza rete si usa quella già scaricata.
         SimpleButton(text.english, palette, selected = game.language == null) {
-            library.removeTranslation(game.id)
+            library.chooseLanguage(game.id, null)
             onDone("${text.translationRemoved}: ${game.title}")
+        }
+        for (language in savedLanguages) {
+            SimpleButton(text.savedTranslation, palette, selected = game.language == language) {
+                library.chooseLanguage(game.id, language)
+                onDone("${text.translationDone}: ${game.title}")
+            }
         }
         for (pack in packs) {
             val label = if (downloading == pack) "${text.downloading} ${pack.languageName}" else pack.languageName
@@ -218,7 +234,9 @@ private fun LanguageChoice(
                         downloadFile(pack.url)?.let { library.installDownloadedPack(pack, it) }
                     }
                     downloading = null
-                    onDone(if (catalog != null) "${text.translationDone}: ${game.title}, ${pack.languageName}" else text.downloadFailed)
+                    // Senza rete va bene anche la traduzione già sul telefono, se c'è.
+                    val isReady = catalog != null || library.chooseLanguage(game.id, pack.language)
+                    onDone(if (isReady) "${text.translationDone}: ${game.title}, ${pack.languageName}" else text.downloadFailed)
                 }
             }
         }
