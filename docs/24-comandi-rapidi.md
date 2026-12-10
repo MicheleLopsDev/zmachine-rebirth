@@ -8,7 +8,7 @@
 
 - Nella barra di scrittura, a sinistra del campo, c'è un pulsante **+**. Toccandolo si apre un pannello sopra la barra; il pulsante diventa **×** e lo richiude.
 - Ogni pulsante del pannello **scrive testo nel prompt**, come se lo si digitasse. Il gioco non sa che il comando arriva da un pulsante: stesso interprete, stessa traduzione dei comandi (`input_it.json`), stessa guida `aiuto`, stessa storia per "↑".
-- Il pannello resta aperto finché non si tocca **×**: così si possono fare più passi di seguito (nord, nord, est) senza riaprirlo.
+- Dopo un tocco il pannello si chiude, perché occupa molto schermo e nasconde la risposta del gioco (scelta del maintainer del 10 dicembre 2026, che sostituisce quella iniziale "resta aperto fino a ×"). Per più passi di seguito lo si riapre con **+**.
 
 ### Le direzioni
 
@@ -71,7 +71,7 @@ Il maintainer non ha indicato preferenze sulle prime due righe: si sono seguite 
 | Domanda | Opzioni | Raccomandazione |
 | --- | --- | --- |
 | Cosa succede toccando un pulsante | A. scrive sempre nel campo, poi si preme Invia; B. i comandi completi (direzioni, inventario, guarda...) partono subito, quelli da completare (prendi, apri...) restano nel campo in attesa dell'oggetto; C. tutto parte subito | B: per muoversi basta un tocco, e il testo passa comunque dal prompt come scritto a mano (si vede nella partita con il ">") |
-| Il pannello si chiude dopo un tocco | Sì; no, resta aperto fino a × | No: per più passi di seguito |
+| Il pannello si chiude dopo un tocco | Sì; no, resta aperto fino a × | Sì (10 dicembre 2026): prima era no |
 | Dove stanno le scelte dei pulsanti | In JSON (`quick-commands-it.json`, `quick-commands-en.json`); nel codice | JSON, per la regola sulle [risorse](13-formato-delle-risorse.md): chi traduce in un'altra lingua aggiunge un file |
 | Salva e Carica nel pannello | Sì; no, si scrivono a mano | Sì: su telefono sono comandi che si dimenticano |
 

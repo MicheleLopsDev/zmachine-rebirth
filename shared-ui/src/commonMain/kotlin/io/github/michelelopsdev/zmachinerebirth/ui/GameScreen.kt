@@ -134,11 +134,12 @@ fun GameScreen(
     // quello senza oggetto resta nel campo e sopra compaiono gli oggetti nominati di recente;
     // se non ce ne sono si apre la tastiera.
     fun useQuickCommand(quickCommand: QuickCommand) {
+        // Dopo un tocco il pannello si chiude: occupa molto schermo e nasconde la risposta del gioco.
+        showQuickCommands = false
         if (quickCommand.needsObject) {
             field = TextFieldValue(quickCommand.text, TextRange(quickCommand.text.length))
             objectChoices = recentObjects(transcript)
-            // Il pannello si chiude per lasciare posto agli oggetti.
-            if (objectChoices.isEmpty()) focusRequester.requestFocus() else showQuickCommands = false
+            if (objectChoices.isEmpty()) focusRequester.requestFocus()
         } else {
             send(quickCommand.text)
         }
