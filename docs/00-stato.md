@@ -57,6 +57,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Analisi di tema (chiaro, scuro, sistema) e caratteri (OFL, licenze verificate), con lista di classi e risorse | [Tema e caratteri](22-tema-e-caratteri.md) |
 | 2026-12-10 | Elenco di migliorie per il giocatore con pro e contro | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md) |
 | 2026-12-10 | Tema e caratteri implementati: schermata Impostazioni con anteprima, cinque caratteri OFL, tavolozze controllate dal test del contrasto WCAG | [Tema e caratteri](22-tema-e-caratteri.md#8-implementazione) |
+| 2026-12-10 | Analisi dei comandi rapidi: pulsante + con direzioni a frecce e comandi comuni | [Comandi rapidi](24-comandi-rapidi.md) |
 | 2026-12-10 | Migliorie 1-6: tastiera senza correzione, comandi evidenziati, schermo acceso, comandi precedenti, testo selezionabile, schermata Informazioni; 100 test | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md#scelta-del-maintainer) |
 
 ## In corso
@@ -65,7 +66,8 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | --- | --- | --- |
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
 | Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
-| Prova di tema, caratteri e migliorie sul telefono | Maintainer | Vedi [Tema e caratteri](22-tema-e-caratteri.md#come-provarla) |
+| Prova di tema, caratteri e migliorie sul telefono | Maintainer | Installata sul Razr il 10 dicembre; vedi [Tema e caratteri](22-tema-e-caratteri.md#come-provarla) |
+| Scelte sui comandi rapidi (pulsante +) | Maintainer | Vedi [Comandi rapidi](24-comandi-rapidi.md#2-scelte-da-fare) |
 
 ## Prossimi passi
 

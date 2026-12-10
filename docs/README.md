@@ -27,6 +27,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 21. [Versioni di prova](21-release.md): APK di prova su GitHub, installazione, cosa serve per giocare, elenco delle versioni.
 22. [Tema e caratteri](22-tema-e-caratteri.md): tema chiaro, scuro o di sistema; carattere, dimensione, grassetto, interlinea e colore del testo; caratteri OFL.
 23. [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md): piccole comodità per giocare sul telefono, con pro e contro, da scegliere.
+24. [Comandi rapidi](24-comandi-rapidi.md): pulsante + nella barra di scrittura con direzioni (frecce e lettere) e comandi più comuni, che scrivono nel prompt.
 
 ## Flusso di lavoro
 
