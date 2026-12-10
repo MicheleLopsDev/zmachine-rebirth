@@ -1,11 +1,13 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** versione per PC (Windows) fatta, zip portabile pronto per itch.io
+**Fase attuale:** progetto concluso il 10 dicembre 2026 (ultima versione 0.1.4-test, Android e Windows)
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
 ## In breve
+
+**Il progetto è concluso.** Il maintainer lo ha chiuso il 10 dicembre 2026 dopo la versione per PC. Le regole da riusare e il metodo delle traduzioni sono raccolti in [Regole generali e metodo delle traduzioni](38-regole-generali-e-traduzioni.md). Le voci "In corso" e "Prossimi passi" qui sotto restano come promemoria, se un giorno si riprende.
 
 La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e libreria) sono completate. Con la sessione 3 l'interprete Z-Machine v3 fa giocare Zork I in console (`tools-extractor --play`) e con la sessione 4 lo stesso codice gira nell'app Android: si importa lo zip dal telefono e si gioca in inglese. Con la sessione 5 funzionano `save` e `restore` (Quetzal), la partita si salva da sola dopo ogni comando e l'app riapre l'ultima partita. Con la sessione 6 il comando `tools-extractor --strings` estrae tutti i testi in `strings_en.json`, da cui chiunque può creare una traduzione. Con la sessione 7 `--export-csv` e `--import-csv` portano i testi in un foglio (Google Fogli, con GOOGLETRANSLATE per la bozza) e ritorno. Con la sessione 8 l'interprete usa strings_<lingua>.json: testi tradotti per indirizzo, articoli accordati al genere degli oggetti e comandi in italiano; la traduzione si importa nell'app. Mancano mappa e grammatica, accordo degli aggettivi e modelli di frase.
 
@@ -73,6 +75,8 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Impostazioni: "Cancella giochi e salvataggi", con conferma, per ripartire da zero (restano le impostazioni di lettura) | [Release](21-release.md) |
 | 2026-12-10 | Migliorie chiuse: la versione attuale è quella definitiva, escluse annulla, trascrizione leggera e più salvataggi; la versione PC resta da fare | [Migliorie](23-migliorie-per-il-giocatore.md) |
 | 2026-12-10 | Versione per PC: modulo `desktop` (Compose Desktop), zip portabile con Java incluso (`:desktop:packageZip`), Invio e frecce per i comandi, testi senza "tocca" | [Versione per PC](36-versione-pc.md) |
+| 2026-12-10 | Release 0.1.4-test (APK e zip Windows) e pagina itch.io preparata | [Versione per PC](36-versione-pc.md), [Pagina su itch.io](37-pagina-itch.md) |
+| 2026-12-10 | Documento finale e chiusura del progetto | [Regole generali e metodo delle traduzioni](38-regole-generali-e-traduzioni.md) |
 
 ## In corso
 

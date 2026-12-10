@@ -41,6 +41,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 35. [Accordo con l'oggetto del comando](35-accordo-oggetto-del-comando.md): "È già aperta", "Presa", nomi colorati e lingua senza perdere la traduzione.
 36. [Versione per PC](36-versione-pc.md): il modulo `desktop` con Compose Desktop e lo zip portabile per itch.io.
 37. [Pagina su itch.io](37-pagina-itch.md): testi, campi e immagini pronti da incollare.
+38. [Regole generali e metodo delle traduzioni](38-regole-generali-e-traduzioni.md): il documento finale, con le regole da riusare in altri progetti e il modo di creare e distribuire le traduzioni.
 
 ## Flusso di lavoro
 
