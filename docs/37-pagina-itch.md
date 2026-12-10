@@ -19,12 +19,14 @@ Immagini in [`docs/itch/`](itch/): copertina 630×500 e quattro schermate 1280×
 | Title | Z-Machine Rebirth |
 | Project URL | `michelelopsdev.itch.io/z-machine-rebirth` |
 | Short description or tagline | Le avventure testuali classiche della Z-Machine, con traduzioni amatoriali in italiano |
-| Classification | Tools (è un interprete: i giochi non sono inclusi) |
+| Classification | Giochi (così si può scegliere il genere Interactive Fiction; i giochi non sono inclusi) |
 | Kind of project | Downloadable |
 | Release status | In development |
-| Pricing | No payments (oppure "$0 or donate", a scelta del maintainer) |
+| Pricing | Gratis |
 | Genre | Interactive Fiction |
-| Tags | `text-based`, `interactive-fiction`, `retro`, `parser`, `italiano`, `open-source` |
+| Tags | `text-based`, `text-adventure`, `retro`, `parser`, `italian`, `open-source`, `classic`, `singleplayer` |
+| AI generation disclosure | Yes: codice, testi della revisione e schermate sono fatti con l'aiuto dell'IA |
+| Nome personalizzato | `app` (itch.io scrive "app" al posto di "game") |
 | Languages | Italian, English |
 | Inputs | Keyboard, Mouse |
 | Accessibility | Configurable controls? no; Color-blind friendly? no; High-contrast: sì (temi controllati con il contrasto WCAG); Subtitles: no. Scegli quelli che ti sembrano giusti |
