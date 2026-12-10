@@ -60,8 +60,8 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Analisi dei comandi rapidi: pulsante + con direzioni a frecce e comandi comuni | [Comandi rapidi](24-comandi-rapidi.md) |
 | 2026-12-10 | Migliorie 1-6: tastiera senza correzione, comandi evidenziati, schermo acceso, comandi precedenti, testo selezionabile, schermata Informazioni; 100 test | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md#scelta-del-maintainer) |
 | 2026-12-10 | Comandi rapidi (pulsante + con rosa dei venti e comandi comuni), cornice dei giochi nella libreria, titolo in IBM Plex Mono grassetto; 105 test | [Comandi rapidi](24-comandi-rapidi.md#5-implementazione) |
-| 2026-12-10 | Analisi del comando mappa (ASCII, stanze visitate, + sulla stanza attuale) | [Comando mappa](26-mappa.md) |
 | 2026-12-10 | Oggetti evidenziati (colore e corsivo vero) e toccabili: l'interprete marca i nomi da print_obj e le parole degli oggetti presenti; 114 test | [Oggetti evidenziati](25-oggetti-evidenziati.md) |
+| 2026-12-10 | Analisi del comando mappa (ASCII, stanze visitate, + sulla stanza attuale) | [Comando mappa](26-mappa.md) |
 
 ## In corso
 
