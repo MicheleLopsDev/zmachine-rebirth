@@ -45,7 +45,7 @@ Già fatto in questo passo: le due voci in `supported-games.json` (tutti i test 
 | `strings_en.json` | `games/zorkN/catalog/` (fuori da git) | Fatto | `--strings` |
 | `zorkN-it.csv` | `games/zorkN/catalog/` (fuori da git) | Fatto | `--export-csv`, da caricare in Google Fogli |
 | Bozza con GOOGLETRANSLATE | Google Fogli | Maintainer | Come per Zork I, vedi [Foglio di traduzione](19-foglio-di-traduzione.md) |
-| `strings_it.json` | `games/zorkN/catalog/` | Assistente | `--import-csv`, poi revisione con il contesto |
+| `strings_it.json` | `games/zorkN/catalog/` | Fatto | `--import-csv` di `zorkN-it-rivisto.csv`, dopo la revisione con il contesto |
 | `objects_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Genere e numero di ogni oggetto |
 | `input_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Si parte da quello di Zork I e si aggiungono i verbi e le parole propri del gioco, controllati sul dizionario |
 | `help_en.json`, `help_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Stessa guida, con i consigli adatti al gioco |
@@ -66,7 +66,7 @@ Sono soprattutto frasi brevi ("You can't see any ... here!", "Taken.", i pezzi c
 
 1. Fatto: voci in `supported-games.json`, file della storia in `games/zorkN/story/`, `strings_en.json` e `zorkN-it.csv`.
 2. Maintainer: carica `zork2-it.csv` e `zork3-it.csv` in Google Fogli (privati), riempie `bozza` con `=GOOGLETRANSLATE(D2;"en";"it")`, trasforma le formule in valori e scarica i CSV. I file vanno in `games/zork2/catalog/` e `games/zork3/catalog/`, per esempio come `zork2-it-bozza.csv` e `zork3-it-bozza.csv`.
-3. Assistente: `--import-csv`, revisione con il contesto (glossario comune, riuso di Zork I, genere degli oggetti, metri e misure coerenti), `objects_it.json`, `input_it.json`, guida.
+3. Fatto: revisione con il contesto (glossario comune, riuso di Zork I, registro con il "tu", metri) e `--import-csv`. Da fare: `objects_it.json`, `input_it.json`, guida.
 4. Prova in console, poi sul telefono.
 
 ## 6. Come provarli in inglese già adesso
@@ -77,3 +77,28 @@ Con questo passo l'app riconosce già i due zip: si importano dalla libreria com
 .\gradlew.bat :tools-extractor:run --args="--play ..\games\zork2\story\zork2.dat"
 .\gradlew.bat :tools-extractor:run --args="--play ..\games\zork3\story\zork3.dat"
 ```
+
+## 7. Revisione e testi recuperati
+
+La bozza è stata rivista riga per riga, con lo stesso metodo di Zork I. Le righe uguali a Zork I prendono la traduzione già rivista; per le altre sono state corrette circa 820 righe di Zork II e 650 di Zork III: registro con il "tu" (la bozza usava spesso il "voi" o l'impersonale), piedi convertiti in metri, nomi del glossario (Dungeon Master, Rompicapo Reale, forziere, sporgenza), pezzi di frase riordinati perché si leggano bene una volta uniti, spazi invisibili (`​`) tolti.
+
+Gli incantesimi del Mago in Zork II cominciano tutti con la F, e così anche in italiano:
+
+| Inglese | Italiano | Inglese | Italiano |
+| --- | --- | --- | --- |
+| Feeble | Fiacco | Float | Fluttua |
+| Fumble | Fiasco | Fireproof | Fuocosicuro |
+| Fear | Fifa | Fence | Frontiera |
+| Filch | Furto | Fantasize | Fantastica |
+| Freeze | Freddo | Fluoresce | Fluorescenza |
+| Fall | Frana | Fudge | Fondente |
+| Ferment | Fermenta | Fry | Friggi |
+| Fierce | Feroce | | |
+
+Frobizz, Frobozzle e Frobnoid restano uguali.
+
+Provando in console, la prima stanza di Zork II era ancora in inglese: l'estrattore non aveva trovato alcuni testi. La scansione del codice finisce dove non riesce più a leggere istruzioni, ma in Zork II e III il testo che segue il codice si legge per un tratto come codice valido. Così i primi testi dell'area dei testi venivano saltati: 4 in Zork II (la stanza iniziale e il tunnel) e 34 in Zork III (la lanterna, il libro, il biglietto del Rompicapo Reale, il Tesoro di Zork, le morti per mano dei grue).
+
+La correzione in `StoryStrings.kt` usa le proprietà degli oggetti: molte puntano a descrizioni, che stanno sempre nell'area dei testi. La più bassa che si legge davvero come testo (subito dopo la fine di un altro testo, comincia con una lettera, parole con le vocali) e che viene dopo l'ultima routine d'azione degli oggetti dice dove inizia l'area. Le routine trovate dopo quel punto erano testo letto come codice e si scartano. Per Zork I il risultato non cambia: gli stessi 1.743 testi.
+
+Ora i testi sono 1.761 per Zork II e 1.502 per Zork III. Le traduzioni dei testi recuperati sono già nei fogli rivisti.

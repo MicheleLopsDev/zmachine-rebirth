@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** Zork II e Zork III supportati e pronti per la traduzione (fogli CSV estratti); fase 9 da provare sul telefono
+**Fase attuale:** Zork II e Zork III tradotti in italiano (testi rivisti), mancano oggetti, comandi e guida; fase 9 da provare sul telefono
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -65,6 +65,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Comando mappa: stanze visitate in ASCII intorno al +, legenda con i nomi, pulsante nel pannello +; 127 test | [Comando mappa](26-mappa.md#6-implementazione) |
 | 2026-12-10 | Zork II (release 48) e Zork III (release 17) supportati: impronte SHA-256 in `supported-games.json`, importazione dagli zip verificata, testi estratti (1.758 e 1.469) e fogli CSV per Google Fogli | [Zork II e Zork III](27-zork2-e-zork3.md), [Giochi supportati](09-giochi-supportati.md) |
 | 2026-12-10 | Nuova icona dell'app (lanterna con la Z del maintainer), adattiva da Android 8 | [Icona dell'app](28-icona.md) |
+| 2026-12-10 | Zork II e III: bozza del maintainer rivista con il contesto, `strings_it.json` per i due giochi; l'estrattore ora trova anche i testi subito dopo il codice (4 in Zork II, 34 in Zork III) | [Zork II e Zork III](27-zork2-e-zork3.md#7-revisione-e-testi-recuperati) |
 
 ## In corso
 
@@ -74,11 +75,10 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
 | Prova di tema, caratteri e migliorie sul telefono | Maintainer | Installata sul Razr il 10 dicembre; vedi [Tema e caratteri](22-tema-e-caratteri.md#come-provarla) |
 | Prova dei comandi rapidi, degli oggetti evidenziati e della mappa sul telefono | Maintainer | Vedi [Comandi rapidi](24-comandi-rapidi.md) e [Oggetti evidenziati](25-oggetti-evidenziati.md) |
-| Bozza con GOOGLETRANSLATE di `zork2-it.csv` e `zork3-it.csv` | Maintainer | Vedi [Zork II e Zork III](27-zork2-e-zork3.md#5-il-flusso) |
 
 ## Prossimi passi
 
-1. Zork II e III in italiano: importazione dei fogli, revisione con il contesto, `objects_it.json`, `input_it.json` e guida.
+1. Zork II e III in italiano: `objects_it.json`, `input_it.json` (con gli incantesimi del Mago) e guida, poi prova in console e sul telefono.
 2. Versione per PC (desktop), con lo stesso codice comune.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test con tema e caratteri.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.

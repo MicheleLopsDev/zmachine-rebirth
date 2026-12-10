@@ -26,16 +26,51 @@ private const val OBJECT_TABLE_DEFAULTS = 31 * 2
 private const val OBJECT_ENTRY_SIZE = 9
 private const val CONTEXT_NEIGHBOURS = 2
 private const val LABEL_LENGTH = 40
+private const val MIN_TEXT_LENGTH = 10
 
 fun extractStrings(story: ByteArray): List<StoryString> {
     val header = readStoryHeader(story)
     require(header.version == 3) { "Per ora l'estrazione dei testi supporta solo la versione 3" }
     val strings = objectNames(story, header).toMutableList()
+    val routines = scanCode(story, header)
+    val textStart = textAreaStart(story, header, routines, propertyTexts(story, header, mutableMapOf<Int, String>()))
+    // Le routine dopo l'inizio dell'area dei testi non sono vere: era testo letto come se fosse codice.
     val paddrContexts = mutableMapOf<Int, String>()
-    val codeEnd = scanCode(story, header, strings, paddrContexts)
+    for (routine in routines.filter { it.start < textStart }) {
+        strings += routine.strings
+        for ((target, context) in routine.paddrContexts) paddrContexts.putIfAbsent(target, context)
+    }
     propertyTexts(story, header, paddrContexts)
-    strings += highStrings(story, header, codeEnd, paddrContexts)
+    strings += highStrings(story, header, textStart, paddrContexts)
     return strings.sortedBy { it.address }
+}
+
+// Il codice finisce dove la scansione non riesce più a leggere istruzioni, ma a volte il testo che segue
+// si legge per un po' come codice valido (Zork II e III). Le proprietà degli oggetti aiutano: molte
+// puntano a descrizioni. La più bassa che si legge come vero testo dice dove inizia l'area dei testi.
+private fun textAreaStart(story: ByteArray, header: StoryHeader, routines: List<Routine>, propertyTargets: Set<Int>): Int {
+    val codeStart = routines.firstOrNull()?.start ?: return header.highMemory
+    val codeEnd = routines.last().end
+    val routineStarts = routines.map { it.start }.toSet()
+    val candidates = propertyTargets.filter { it in codeStart until codeEnd }.sorted()
+    // Le azioni degli oggetti sono routine: il testo viene dopo l'ultima che non sembra testo.
+    val lastAction = candidates.lastOrNull { it in routineStarts && !looksLikeText(story, header, it) } ?: codeStart
+    val firstText = candidates.firstOrNull { it > lastAction && looksLikeText(story, header, it) } ?: return codeEnd
+    // Le routine trovate dopo il primo testo erano testo letto come codice.
+    return routines.filter { it.start < firstText }.maxOfOrNull { it.end }?.coerceAtMost(firstText) ?: firstText
+}
+
+// Un testo vero comincia subito dopo la fine di un altro testo (l'ultima parola ha il bit alto)
+// e si legge come frasi: comincia con una lettera, almeno due parole, quasi tutte con una vocale.
+private fun looksLikeText(story: ByteArray, header: StoryHeader, address: Int): Boolean {
+    if (address < 2 || readWord(story, address - 2) and 0x8000 == 0) return false
+    val text = runCatching { decodeText(story, address, header.abbreviations).text }.getOrNull() ?: return false
+    if (text.length < MIN_TEXT_LENGTH || text.any { it != '\n' && (it < ' ' || it > '~') }) return false
+    val first = text.trimStart().firstOrNull() ?: return false
+    if (!first.isLetterOrDigit() && first != '"' && first != '(') return false
+    val words = text.split(Regex("[^A-Za-z']+")).filter { it.isNotEmpty() }
+    val withVowel = words.count { word -> word.any { it.lowercaseChar() in "aeiouy" } }
+    return words.size >= 2 && withVowel * 10 >= words.size * 9
 }
 
 // Le voci degli oggetti finiscono dove inizia la prima tabella delle proprietà.
@@ -68,7 +103,9 @@ private fun objectNames(story: ByteArray, header: StoryHeader): List<StoryString
 
 // Le descrizioni delle stanze e molti messaggi degli oggetti non sono nel codice ma in una proprietà
 // dell'oggetto, come indirizzo compresso del testo: così si sa a chi appartiene ogni testo lungo.
-private fun propertyTexts(story: ByteArray, header: StoryHeader, contexts: MutableMap<Int, String>) {
+// Restituisce anche gli indirizzi a cui puntano.
+private fun propertyTexts(story: ByteArray, header: StoryHeader, contexts: MutableMap<Int, String>): Set<Int> {
+    val targets = mutableSetOf<Int>()
     val objects = ObjectTable(story, header.objectTable, header.abbreviations)
     var entry = header.objectTable + OBJECT_TABLE_DEFAULTS
     var firstProperties = Int.MAX_VALUE
@@ -82,35 +119,38 @@ private fun propertyTexts(story: ByteArray, header: StoryHeader, contexts: Mutab
             if (size == 2) {
                 val target = readWord(story, address + 1) * 2
                 contexts.putIfAbsent(target, "testo di: ${objects.name(number)}")
+                targets += target
             }
             address += 1 + size
         }
         entry += OBJECT_ENTRY_SIZE
         number++
     }
+    return targets
 }
 
 // Le routine sono una dopo l'altra dall'inizio della memoria alta, ognuna a un indirizzo pari.
-// Restituisce l'indirizzo dove finisce il codice e inizia l'area dei testi.
-private fun scanCode(
-    story: ByteArray,
-    header: StoryHeader,
-    strings: MutableList<StoryString>,
-    paddrContexts: MutableMap<Int, String>,
-): Int {
+// L'ultima finisce dove la scansione pensa che inizi l'area dei testi.
+private fun scanCode(story: ByteArray, header: StoryHeader): List<Routine> {
+    val routines = mutableListOf<Routine>()
     var address = header.highMemory
     while (true) {
         if (address % 2 == 1) address++
-        if (address >= header.fileLength || readByte(story, address) > 15) return address
+        if (address >= header.fileLength || readByte(story, address) > 15) return routines
         val routine = scanRoutine(story, address, header)
-        strings += routine.strings
-        for ((target, context) in routine.paddrContexts) paddrContexts.putIfAbsent(target, context)
-        if (routine.isLast) return routine.end
+        routines += routine
+        if (routine.isLast) return routines
         address = routine.end
     }
 }
 
-private class Routine(val end: Int, val strings: List<StoryString>, val paddrContexts: Map<Int, String>, val isLast: Boolean)
+private class Routine(
+    val start: Int,
+    val end: Int,
+    val strings: List<StoryString>,
+    val paddrContexts: Map<Int, String>,
+    val isLast: Boolean,
+)
 
 // Una stampa del codice, nell'ordine in cui compare; null separa due blocchi dopo un return o un salto.
 private class Output(val label: String, val instruction: Instruction, val paddrTarget: Int = -1)
@@ -131,7 +171,7 @@ private fun scanRoutine(story: ByteArray, start: Int, header: StoryHeader): Rout
         }
         if (instruction == null) {
             val end = if (firstEnd > 0) firstEnd else address
-            return buildRoutine(end, outputs.take(outputsAtFirstEnd), isLast = true)
+            return buildRoutine(start, end, outputs.take(outputsAtFirstEnd), isLast = true)
         }
         outputLabel(story, header, instruction)?.let { outputs += it }
         instruction.target?.let { farthestTarget = maxOf(farthestTarget, it) }
@@ -143,7 +183,7 @@ private fun scanRoutine(story: ByteArray, start: Int, header: StoryHeader): Rout
                 outputsAtFirstEnd = outputs.size
             }
             if (address > farthestTarget && looksLikeRoutineStart(story, address, header)) {
-                return buildRoutine(address, outputs, isLast = false)
+                return buildRoutine(start, address, outputs, isLast = false)
             }
         }
     }
@@ -179,7 +219,7 @@ private fun short(text: String): String {
     return if (oneLine.length <= LABEL_LENGTH) oneLine else oneLine.take(LABEL_LENGTH) + "..."
 }
 
-private fun buildRoutine(end: Int, outputs: List<Output?>, isLast: Boolean): Routine {
+private fun buildRoutine(start: Int, end: Int, outputs: List<Output?>, isLast: Boolean): Routine {
     val strings = mutableListOf<StoryString>()
     val paddrContexts = mutableMapOf<Int, String>()
     for ((index, output) in outputs.withIndex()) {
@@ -194,7 +234,7 @@ private fun buildRoutine(end: Int, outputs: List<Output?>, isLast: Boolean): Rou
             paddrContexts[output.paddrTarget] = context
         }
     }
-    return Routine(end, strings, paddrContexts, isLast)
+    return Routine(start, end, strings, paddrContexts, isLast)
 }
 
 // Per esempio: [The ] + <oggetto> + {QUESTO} + <a capo>, dove {QUESTO} è il testo da tradurre.
