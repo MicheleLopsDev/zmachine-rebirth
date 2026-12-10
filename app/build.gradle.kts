@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.michelelopsdev.zmachinerebirth"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 4
-        versionName = "0.1.3-test"
+        versionCode = 5
+        versionName = "0.1.4-test"
     }
 
     buildFeatures {

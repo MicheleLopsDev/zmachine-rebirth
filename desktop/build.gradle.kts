@@ -9,7 +9,7 @@ plugins {
 }
 
 // Quella mostrata in Informazioni; jpackage vuole solo numeri, quindi il pacchetto usa packageVersion.
-val appVersion = "0.1.3-test"
+val appVersion = "0.1.4-test"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -58,7 +58,7 @@ compose.desktop {
 
         nativeDistributions {
             packageName = "Z-Machine Rebirth"
-            packageVersion = "0.1.3"
+            packageVersion = "0.1.4"
             description = "Interprete Z-Machine con traduzioni"
             vendor = "MicheleLopsDev"
             licenseFile.set(rootProject.file("LICENSE"))

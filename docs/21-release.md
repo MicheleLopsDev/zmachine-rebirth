@@ -10,6 +10,10 @@ Le versioni di prova sono APK di debug pubblicati come *pre-release* nella pagin
 
 Ogni release riporta l'impronta SHA-256 dell'APK, per controllare che il file scaricato sia quello giusto.
 
+## 1b. Versione per PC (Windows)
+
+Dalla 0.1.4-test la release contiene anche `z-machine-rebirth-<versione>-windows.zip`: si scompatta in una cartella qualunque e si lancia `Z-Machine Rebirth.exe`. Java è incluso, non si installa nulla. Il programma non è firmato, quindi Windows può mostrare "Windows ha protetto il PC": si sceglie **Ulteriori informazioni** e poi **Esegui comunque**. Partite e traduzioni stanno in `%APPDATA%\ZMachineRebirth` (vedi [Versione per PC](36-versione-pc.md)).
+
 ## 2. Cosa serve per giocare
 
 L'app non contiene nessun gioco. Serve lo zip originale di Zork I nella versione supportata (release 88, serial 840726, vedi [Giochi supportati](09-giochi-supportati.md)). Nella libreria ci sono i segnaposto dei giochi supportati: si tocca quello del gioco e si sceglie il suo zip.
@@ -26,3 +30,4 @@ Fino alla 0.1.1-test la traduzione (`strings_it.json`) non era distribuita: ognu
 | 0.1.1-test | 9 dicembre 2026 | guida "help" anche in inglese quando si gioca senza traduzione |
 | 0.1.2-test | 10 dicembre 2026 | Zork II e III; libreria con i segnaposto dei giochi e lingua per gioco dai pacchetti di traduzione separati; togli un gioco e cancella tutto; accordo degli aggettivi con le desinenze tra graffe (serve per i pacchetti v2); scelta rapida degli oggetti; pannello + che si chiude dopo un tocco; campanellini e testo animato con le stelline; tema e caratteri, comandi rapidi, oggetti evidenziati, mappa, nuova icona |
 | 0.1.3-test | 10 dicembre 2026 | Accordo con l'oggetto del comando ("È già aperta", "Presa"); più nomi colorati; tornando all'inglese la traduzione resta sul telefono |
+| 0.1.4-test | 10 dicembre 2026 | Prima versione per PC (Windows, zip portabile); Invio e frecce su e giù per i comandi con una tastiera; testi della libreria senza "tocca" |
