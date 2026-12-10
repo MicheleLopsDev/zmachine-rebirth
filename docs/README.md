@@ -29,6 +29,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 23. [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md): piccole comodità per giocare sul telefono, con pro e contro, da scegliere.
 24. [Comandi rapidi](24-comandi-rapidi.md): pulsante + nella barra di scrittura con direzioni (frecce e lettere) e comandi più comuni, che scrivono nel prompt.
 25. [Oggetti evidenziati e ipertesto](25-oggetti-evidenziati.md): nomi degli oggetti colorati, in corsivo e toccabili, riconosciuti dall'interprete.
+26. [Comando mappa](26-mappa.md): mappa ASCII delle stanze visitate con il + sulla stanza attuale.
 
 ## Flusso di lavoro
 
