@@ -26,7 +26,7 @@ class PaletteTest {
     @Test
     fun `ogni colore del testo si legge bene sullo sfondo del suo tema`() {
         for (colors in listOf(themes.light, themes.dark)) {
-            val all = colors.textColors.map { it.name to it.color } + ("comandi" to colors.command)
+            val all = colors.textColors.map { it.name to it.color } + ("comandi" to colors.command) + ("oggetti" to colors.objectName)
             for ((name, color) in all) {
                 val ratio = contrast(color, colors.background)
                 assertTrue(ratio >= 4.5, "$name ha contrasto $ratio, serve almeno 4,5")

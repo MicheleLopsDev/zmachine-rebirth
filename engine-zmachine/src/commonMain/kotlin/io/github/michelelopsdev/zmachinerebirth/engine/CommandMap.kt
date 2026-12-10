@@ -37,6 +37,11 @@ class CommandMap(
         return result.joinToString(" ")
     }
 
+    // Le parole del giocatore che diventano questa parola inglese: "sack" -> "sacco".
+    fun wordsFor(english: String): List<String> = words.filterValues { it == english }.keys.toList()
+
+    fun knows(word: String): Boolean = word in words || word in alone
+
     // Minuscole e senza accenti, perché il dizionario del gioco non li ha;
     // l'apostrofo separa ("l'uovo") e virgola e punto restano parole a sé.
     private fun splitInput(line: String): List<String> =

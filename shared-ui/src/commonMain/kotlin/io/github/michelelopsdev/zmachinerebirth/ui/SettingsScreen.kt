@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -125,7 +126,11 @@ fun SettingsScreen(
         BasicText(text.preview, style = titleStyle)
         Spacer(Modifier.height(8.dp))
         BasicText(
-            text = highlightCommands(text.previewText, SpanStyle(color = palette.command, fontWeight = FontWeight.Bold)),
+            text = gameText(
+                text.previewText,
+                SpanStyle(color = palette.command, fontWeight = FontWeight.Bold),
+                SpanStyle(color = palette.objectName, fontStyle = FontStyle.Italic),
+            ),
             style = gameStyle,
             modifier = Modifier.fillMaxWidth().border(1.dp, palette.border).background(palette.background).padding(12.dp),
         )

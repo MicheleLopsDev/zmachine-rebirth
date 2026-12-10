@@ -71,7 +71,7 @@ Ogni asset ha nel `manifest.json`: file, autore, fonte (URL), licenza, ed eventu
 | Atkinson Hyperlegible Next | OFL 1.1 | Nessuno | https://github.com/googlefonts/atkinson-hyperlegible-next |
 | OpenDyslexic | OFL 1.1 | "OpenDyslexic" | https://github.com/antijingoist/opendyslexic |
 
-I file non sono modificati (è cambiato solo il nome del file, non quello del carattere). Il testo di ogni licenza sta in `shared-ui/src/commonMain/resources/licenses/` e si legge nella schermata Informazioni. Dettagli in [Tema e caratteri](22-tema-e-caratteri.md).
+Per ogni carattere ci sono quattro file (normale, grassetto, corsivo, grassetto corsivo). I file non sono modificati (è cambiato solo il nome del file, non quello del carattere). Il testo di ogni licenza sta in `shared-ui/src/commonMain/resources/licenses/` e si legge nella schermata Informazioni. Dettagli in [Tema e caratteri](22-tema-e-caratteri.md).
 
 ## 6. Strumenti di terze parti
 

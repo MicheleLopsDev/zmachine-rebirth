@@ -179,7 +179,7 @@ Tutto il codice è dell'assistente.
 - Aprendo le impostazioni durante una partita, la schermata di gioco si chiude e si riapre dal salvataggio automatico: è lo stesso meccanismo di quando si riapre l'app, quindi non si perde nulla.
 - `MainActivity` aggiunge `uiMode` a `configChanges`: cambiando il tema del sistema l'app si aggiorna senza ricrearsi.
 - Test nuovi: `ReadingSettingsTest`, `PaletteTest`, `GameFontsTest` (più `TranscriptTextTest` e `CommandHistoryTest` per le [migliorie](23-migliorie-per-il-giocatore.md)): 19 test, 100 in tutto il progetto.
-- Con i caratteri l'APK di debug pesa 10,6 MB.
+- Con i caratteri l'APK di debug pesa 10,6 MB. Poi si sono aggiunti i file corsivi per gli [oggetti evidenziati](25-oggetti-evidenziati.md).
 - Provata sull'emulatore Android con Zork I in italiano: i cinque caratteri, tema scuro, "Segui il sistema" che passa da chiaro a scuro quando cambia il sistema, impostazioni che restano dopo aver chiuso l'app, partita ripresa tornando dalle impostazioni, comandi evidenziati e "↑".
 
 ### Come provarla

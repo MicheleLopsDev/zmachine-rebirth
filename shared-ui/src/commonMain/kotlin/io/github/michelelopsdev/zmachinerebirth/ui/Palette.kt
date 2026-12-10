@@ -15,6 +15,7 @@ data class ThemeColors(
     val border: String,
     val statusBar: String,
     val command: String,
+    val objectName: String,
     val textColors: List<TextColor>,
 )
 
@@ -30,6 +31,7 @@ data class Palette(
     val border: Color,
     val statusBar: Color,
     val command: Color,
+    val objectName: Color,
     val text: Color,
 )
 
@@ -45,6 +47,7 @@ fun Themes.palette(isDark: Boolean, textColorId: String): Palette {
         border = parseColor(colors.border),
         statusBar = parseColor(colors.statusBar),
         command = parseColor(colors.command),
+        objectName = parseColor(colors.objectName),
         text = parseColor(textColor.color),
     )
 }

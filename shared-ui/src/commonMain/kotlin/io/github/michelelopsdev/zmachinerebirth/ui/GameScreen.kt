@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -29,6 +30,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -59,6 +61,7 @@ fun GameScreen(
     val machine = remember {
         ZMachine(story).apply {
             this.translation = translation
+            markObjectNames = true
             onSave = { data -> saves.save(gameId, data); true }
             onRestore = { saves.load(gameId) }
         }
@@ -74,7 +77,7 @@ fun GameScreen(
     val scrollState = rememberScrollState()
     val gameStyle = gameTextStyle(settings, palette)
     val commandStyle = SpanStyle(color = palette.command, fontWeight = FontWeight.Bold)
-    val shownTranscript = remember(transcript, commandStyle) { highlightCommands(transcript, commandStyle) }
+    val objectStyle = SpanStyle(color = palette.objectName, fontStyle = FontStyle.Italic)
 
     fun send(command: String = field.text) {
         if (finished) return
@@ -115,9 +118,21 @@ fun GameScreen(
         }
     }
 
-    // Ogni volta che arriva nuovo testo si scorre in fondo, come in un terminale.
-    LaunchedEffect(transcript) {
-        scrollState.animateScrollTo(scrollState.maxValue)
+    // Toccando un oggetto la sua parola va in fondo al campo: "prendi " diventa "prendi lanterna".
+    fun useObject(word: String) {
+        val current = field.text.trimEnd()
+        val newText = if (current.isEmpty()) word else "$current $word"
+        field = TextFieldValue(newText, TextRange(newText.length))
+        focusRequester.requestFocus()
+    }
+
+    val shownTranscript = remember(transcript, commandStyle, objectStyle) {
+        gameText(transcript, commandStyle, objectStyle, onObject = { useObject(it) })
+    }
+
+    // Quando arriva nuovo testo, o lo spazio si riduce (pannello +, tastiera), si scorre in fondo come in un terminale.
+    LaunchedEffect(Unit) {
+        snapshotFlow { scrollState.maxValue }.collect { scrollState.animateScrollTo(it) }
     }
 
     // Mentre si gioca lo schermo resta acceso: si legge e si pensa senza toccare il telefono.

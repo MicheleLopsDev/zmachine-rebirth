@@ -42,6 +42,10 @@ class ZMachine(private val originalStory: ByteArray) {
     // Senza traduzione si gioca in inglese, come nell'originale.
     var translation: Translation? = null
 
+    // Con true i nomi degli oggetti nel testo sono marcati (ObjectMarks.kt), così l'interfaccia li evidenzia.
+    // Spento all'inizio: la console e i tool vedono il testo pulito.
+    var markObjectNames = false
+
     init {
         require(header.version == 3) { "Per ora è supportata solo la versione 3, questo file è la ${header.version}" }
     }
@@ -55,8 +59,9 @@ class ZMachine(private val originalStory: ByteArray) {
 
     // Il testo prodotto dall'ultima chiamata a run().
     fun takeOutput(): String {
-        val text = output.toString()
+        var text = output.toString()
         output.clear()
+        if (markObjectNames) text = markObjectWords(text, objectsInScope().map { wordsOf(it) })
         return text
     }
 
@@ -178,7 +183,49 @@ class ZMachine(private val originalStory: ByteArray) {
             val gender = translation.genders[objectNumber] ?: Gender.MALE
             fixItalianArticle(output, name, gender)
         }
-        print(name)
+        if (markObjectNames && !isRoom(objectNumber)) {
+            print(markedObject(name, wordsOf(objectNumber).wordForInput))
+        } else {
+            print(name)
+        }
+    }
+
+    // Gli oggetti nella stanza del giocatore, anche dentro altri oggetti (compreso quello che porta con sé).
+    // Servono per riconoscerli nelle descrizioni, dove il nome non passa da print_obj.
+    private fun objectsInScope(): List<Int> {
+        val location = readVariable(16)
+        if (location == 0) return emptyList()
+        val found = mutableListOf<Int>()
+        fun visit(parent: Int) {
+            var child = objects.child(parent)
+            while (child != 0) {
+                found.add(child)
+                visit(child)
+                child = objects.sibling(child)
+            }
+        }
+        visit(location)
+        return found
+    }
+
+    // L'ultima parola del nome inglese è il sostantivo ("brown sack"): con la traduzione si cercano
+    // le parole che il giocatore usa per dirlo ("sacco"), senza si usa quella inglese.
+    // Nel campo va la parola che compare nel nome ("volantino", non "opuscolo"), o il nome stesso se il gioco
+    // lo capisce ("botola"); altrimenti la parola più corta.
+    private fun wordsOf(objectNumber: Int): ObjectWords {
+        val name = objectName(objectNumber)
+        val noun = objects.name(objectNumber).lowercase().split(" ").last()
+        val commands = translation?.commands ?: return ObjectWords(name, listOf(noun), noun)
+        val words = commands.wordsFor(noun).sortedBy { it.length }
+        val inName = words.firstOrNull { it in normalize(name).split(" ", "'") }
+        val wordForInput = inName ?: normalize(name).takeIf { commands.knows(it) } ?: words.firstOrNull() ?: name
+        return ObjectWords(name, words, wordForInput)
+    }
+
+    // Le stanze hanno tutte lo stesso genitore, quello della stanza in cui si trova il giocatore.
+    private fun isRoom(objectNumber: Int): Boolean {
+        val location = readVariable(16)
+        return location != 0 && objects.parent(objectNumber) == objects.parent(location)
     }
 
     internal fun call(packedAddress: Int, arguments: List<Int>, storeVariable: Int?) {

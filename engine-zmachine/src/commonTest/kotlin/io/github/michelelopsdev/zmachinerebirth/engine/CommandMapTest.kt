@@ -58,4 +58,17 @@ class CommandMapTest {
         assertEquals("take sword , egg", commands.toEnglish("prendi spada, uovo"))
         assertEquals("perche", commands.toEnglish("perché"))
     }
+
+    @Test
+    fun `si ritrovano le parole italiane di una parola inglese`() {
+        assertEquals(listOf("cassetta"), commands.wordsFor("mailbox"))
+        assertEquals(emptyList(), commands.wordsFor("lantern"))
+    }
+
+    @Test
+    fun `una parola è conosciuta se è tra le parole o tra quelle da sole`() {
+        assertEquals(true, commands.knows("spada"))
+        assertEquals(true, commands.knows("i"))
+        assertEquals(false, commands.knows("lanterna"))
+    }
 }

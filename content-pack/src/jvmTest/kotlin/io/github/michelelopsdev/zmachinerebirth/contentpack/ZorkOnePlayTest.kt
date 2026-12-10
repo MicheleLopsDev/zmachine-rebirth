@@ -2,6 +2,7 @@ package io.github.michelelopsdev.zmachinerebirth.contentpack
 
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.ZMachine
+import io.github.michelelopsdev.zmachinerebirth.engine.markedObject
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -72,5 +73,23 @@ class ZorkOnePlayTest {
         assertEquals(RunState.WAITING_FOR_INPUT, resumed.run())
         assertTrue("South of House" in resumed.statusLine())
         assertTrue("Behind House" in resumed.command("east"))
+    }
+
+    @Test
+    fun `gli oggetti sono marcati e le stanze no`() {
+        val path = System.getProperty("zmr.zork1.zip") ?: return
+        val game = assertIs<ImportResult.Valid>(importGame(File(path).readBytes()))
+        val machine = ZMachine(game.story)
+        machine.markObjectNames = true
+        machine.run()
+        val start = machine.takeOutput()
+        assertTrue(markedObject("small mailbox", "mailbox") in start, start)
+        assertTrue("West of House\n" in start, start)
+        for (line in listOf("south", "east", "open window", "enter")) machine.command(line)
+        machine.provideInput("look")
+        machine.run()
+        val kitchen = machine.takeOutput()
+        assertTrue(markedObject("brown sack", "sack") in kitchen, kitchen)
+        assertTrue(markedObject("glass bottle", "bottle") in kitchen, kitchen)
     }
 }

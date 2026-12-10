@@ -1,18 +1,62 @@
 package io.github.michelelopsdev.zmachinerebirth.ui
 
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import io.github.michelelopsdev.zmachinerebirth.engine.OBJECT_END
+import io.github.michelelopsdev.zmachinerebirth.engine.OBJECT_START
+import io.github.michelelopsdev.zmachinerebirth.engine.OBJECT_WORD
 
 // Nel testo della partita una riga del giocatore inizia con il prompt ">" seguito dal comando.
 // Il ">" da solo in fondo è il prompt che aspetta il prossimo comando.
 private fun isPlayerCommand(line: String) = line.startsWith(">") && line.length > 1
 
-fun highlightCommands(transcript: String, commandStyle: SpanStyle): AnnotatedString = buildAnnotatedString {
+// Il testo come si vede: comandi del giocatore evidenziati, oggetti con il loro stile e senza i marcatori.
+// Con onObject gli oggetti si possono toccare: si riceve la parola da scrivere nel campo.
+fun gameText(
+    transcript: String,
+    commandStyle: SpanStyle,
+    objectStyle: SpanStyle,
+    onObject: ((word: String) -> Unit)? = null,
+): AnnotatedString = buildAnnotatedString {
     transcript.split("\n").forEachIndexed { index, line ->
         if (index > 0) append("\n")
-        if (isPlayerCommand(line)) withStyle(commandStyle) { append(line) } else append(line)
+        if (isPlayerCommand(line)) {
+            withStyle(commandStyle) { append(line) }
+        } else {
+            appendWithObjects(line, objectStyle, onObject)
+        }
+    }
+}
+
+private fun AnnotatedString.Builder.appendWithObjects(
+    line: String,
+    objectStyle: SpanStyle,
+    onObject: ((word: String) -> Unit)?,
+) {
+    var index = 0
+    while (index < line.length) {
+        val start = line.indexOf(OBJECT_START, index)
+        val separator = line.indexOf(OBJECT_WORD, start + 1)
+        val end = line.indexOf(OBJECT_END, start + 1)
+        if (start == -1 || separator == -1 || end < separator) {
+            append(line.substring(index))
+            return
+        }
+        append(line.substring(index, start))
+        val shown = line.substring(start + 1, separator)
+        val word = line.substring(separator + 1, end)
+        if (onObject == null) {
+            withStyle(objectStyle) { append(shown) }
+        } else {
+            val link = LinkAnnotation.Clickable(word, TextLinkStyles(objectStyle)) { onObject(word) }
+            withLink(link) { append(shown) }
+        }
+        index = end + 1
     }
 }
 

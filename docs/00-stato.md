@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** tema, caratteri OFL, prime migliorie e comandi rapidi implementati (fase 9), da provare sul telefono
+**Fase attuale:** tema, caratteri OFL, migliorie, comandi rapidi e oggetti evidenziati implementati (fase 9), da provare sul telefono
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -60,6 +60,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Analisi dei comandi rapidi: pulsante + con direzioni a frecce e comandi comuni | [Comandi rapidi](24-comandi-rapidi.md) |
 | 2026-12-10 | Migliorie 1-6: tastiera senza correzione, comandi evidenziati, schermo acceso, comandi precedenti, testo selezionabile, schermata Informazioni; 100 test | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md#scelta-del-maintainer) |
 | 2026-12-10 | Comandi rapidi (pulsante + con rosa dei venti e comandi comuni), cornice dei giochi nella libreria, titolo in IBM Plex Mono grassetto; 105 test | [Comandi rapidi](24-comandi-rapidi.md#5-implementazione) |
+| 2026-12-10 | Oggetti evidenziati (colore e corsivo vero) e toccabili: l'interprete marca i nomi da print_obj e le parole degli oggetti presenti; 114 test | [Oggetti evidenziati](25-oggetti-evidenziati.md) |
 
 ## In corso
 
@@ -68,7 +69,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
 | Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
 | Prova di tema, caratteri e migliorie sul telefono | Maintainer | Installata sul Razr il 10 dicembre; vedi [Tema e caratteri](22-tema-e-caratteri.md#come-provarla) |
-| Prova dei comandi rapidi sul telefono | Maintainer | Vedi [Comandi rapidi](24-comandi-rapidi.md) |
+| Prova dei comandi rapidi e degli oggetti evidenziati sul telefono | Maintainer | Vedi [Comandi rapidi](24-comandi-rapidi.md) e [Oggetti evidenziati](25-oggetti-evidenziati.md) |
 
 ## Prossimi passi
 
