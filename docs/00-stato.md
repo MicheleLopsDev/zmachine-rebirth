@@ -58,7 +58,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Elenco di migliorie per il giocatore con pro e contro | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md) |
 | 2026-12-10 | Tema e caratteri implementati: schermata Impostazioni con anteprima, cinque caratteri OFL, tavolozze controllate dal test del contrasto WCAG | [Tema e caratteri](22-tema-e-caratteri.md#8-implementazione) |
 | 2026-12-10 | Analisi dei comandi rapidi: pulsante + con direzioni a frecce e comandi comuni | [Comandi rapidi](24-comandi-rapidi.md) |
-| 2026-12-10 | Migliorie 1-6: tastiera senza correzione, comandi evidenziati, schermo acceso, comandi precedenti, testo selezionabile, schermata Informazioni; 100 test | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md#scelta-del-maintainer) |
+| 2026-12-10 | Migliorie 1-6: tastiera senza correzione, comandi evidenziati, schermo acceso, comandi precedenti, testo selezionabile, schermata Informazioni; 100 test | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md#fatte) |
 | 2026-12-10 | Comandi rapidi (pulsante + con rosa dei venti e comandi comuni), cornice dei giochi nella libreria, titolo in IBM Plex Mono grassetto; 105 test | [Comandi rapidi](24-comandi-rapidi.md#5-implementazione) |
 | 2026-12-10 | Oggetti evidenziati (colore e corsivo vero) e toccabili: l'interprete marca i nomi da print_obj e le parole degli oggetti presenti; 114 test | [Oggetti evidenziati](25-oggetti-evidenziati.md) |
 | 2026-12-10 | Analisi del comando mappa (ASCII, stanze visitate, + sulla stanza attuale) | [Comando mappa](26-mappa.md) |
@@ -67,6 +67,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Nuova icona dell'app (lanterna con la Z del maintainer), adattiva da Android 8 | [Icona dell'app](28-icona.md) |
 | 2026-12-10 | Zork II e III: bozza del maintainer rivista con il contesto, `strings_it.json` per i due giochi; l'estrattore ora trova anche i testi subito dopo il codice (4 in Zork II, 34 in Zork III) | [Zork II e Zork III](27-zork2-e-zork3.md#7-revisione-e-testi-recuperati) |
 | 2026-12-10 | Zork II e III: `objects_it.json`, `input_it.json` (con gli incantesimi in F) e guida; accenti dei fogli rivisti corretti; provati in console | [Zork II e Zork III](27-zork2-e-zork3.md#8-oggetti-comandi-e-guida) |
+| 2026-12-10 | Migliorie chiuse: la versione attuale è quella definitiva, escluse annulla, trascrizione leggera e più salvataggi; la versione PC resta da fare | [Migliorie](23-migliorie-per-il-giocatore.md) |
 
 ## In corso
 
@@ -79,20 +80,20 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Zork II e III in italiano: prova sul telefono (importare lo zip e la traduzione).
-2. Versione per PC (desktop), con lo stesso codice comune.
-3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test con tema e caratteri.
+1. Zork II e III in italiano: prova sul telefono, con le traduzioni dei tre giochi incluse nell'APK.
+2. Versione per PC (desktop), con lo stesso codice comune: da fare.
+3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
 5. Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.
 6. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 7. Estrattore completo: mappa e grammatica.
-8. Più spazi di salvataggio e annulla (fase 9 e modalità migliorata).
+
+Le migliorie per il giocatore si fermano a quelle fatte: annulla, trascrizione più leggera e più spazi di salvataggio sono escluse (vedi [Migliorie](23-migliorie-per-il-giocatore.md#escluse)).
 
 ## Decisioni aperte
 
 L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.md#aperte). Le più urgenti:
 
-- quando fare le migliorie rimaste (annulla, trascrizione più leggera, più salvataggi: vedi [Migliorie](23-migliorie-per-il-giocatore.md#2-proposta));
 - dove gira l'estrattore (desktop o anche nell'app);
 - lingua del README (italiano, inglese o entrambi);
 - se pagare l'account Play Store (25 dollari una tantum) o pubblicare solo su F-Droid, GitHub e itch.io.
@@ -109,7 +110,7 @@ L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.m
 | 5 | Mappa delle uscite e grammatica | Da iniziare |
 | 6 | Esportazione e strumento desktop | In corso (`strings_en.json` fatto) |
 | 7 | Analisi delle risorse (nessun codice) | Da iniziare |
-| 8 | Esecuzione istruzioni, turno, undo, salvataggi | In corso (istruzioni e salvataggi fatti, manca undo) |
+| 8 | Esecuzione istruzioni, turno, undo, salvataggi | Fatta (istruzioni e salvataggi; undo escluso) |
 | 9 | Interfaccia | In corso (tema, caratteri, Impostazioni e Informazioni fatti) |
 | 10 | Traduzione multilingua | Da iniziare |
 | 11 | Illustrazioni e audio | Da iniziare |
