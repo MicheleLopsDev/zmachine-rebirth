@@ -25,6 +25,7 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | 2026-12-09 | Prima di ogni sessione di sviluppo l'assistente presenta la lista di classi e risorse da implementare; il maintainer sceglie quelle che vuole scrivere (con traccia e verifica), il resto lo fa l'assistente | La scelta si fa quando il lavoro è concreto, non in anticipo |
 | 2026-12-09 | Un documento per ogni aspetto più un documento di stato aggiornato a ogni passo | Facile riprendere il lavoro, tornare indietro e verificare lo stato |
 | 2026-12-09 | Il codice è un esempio per chi inizia con Kotlin: poche astrazioni, pochi commenti, solo sul perché o su ciò che merita attenzione (vedi [Stile del codice](06-stile-del-codice.md)) | Il progetto deve essere facile da seguire e da imparare |
+| 2026-12-10 | Zork II (release 48) e Zork III (release 17) dagli zip DOS di Internet Archive della stessa serie di Zork I | Una release per gioco, procurata dal maintainer, come per Zork I |
 | 2026-12-09 | Codice semplice, versioni stabili e collaudate, massima compatibilità Android; impostazioni con `Properties` invece di DataStore | Girare sul maggior numero di dispositivi con meno complessità |
 | 2026-12-09 | Commit preparati dall'assistente, push fatte dal maintainer | Il maintainer controlla cosa arriva su GitHub |
 | 2026-12-09 | Progetto pienamente compatibile con Android Studio | È l'ambiente di sviluppo del maintainer |
@@ -46,7 +47,6 @@ Registro delle scelte di progetto. Ogni nuova decisione si aggiunge in cima alla
 | Dove gira l'estrattore | Strumento desktop da Android Studio; schermata di debug nell'app; entrambi | Strumento desktop |
 | Profondità dell'analisi del codice | Disassemblatore; decompilatore verso uno pseudo-ZIL | Disassemblatore |
 | Allineamento con il sorgente MIT | Manuale; automatico per somiglianza | Manuale all'inizio, automatico dopo |
-| Release supportate per Zork II e III | Una per gioco; tutte quelle disponibili | Una per gioco, come per Zork I |
 | Test di confronto | Confronto con txd e infodump; solo test scritti a mano | Entrambi |
 | Lingua del README | Italiano; inglese; entrambi | Da decidere |
 | Interfaccia librogame | Parser con impaginazione migliore; scelte guidate | Parser con impaginazione migliore |

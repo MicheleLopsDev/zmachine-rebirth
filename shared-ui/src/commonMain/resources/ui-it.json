@@ -1,6 +1,6 @@
 {
   "appTitle": "Z-Machine Rebirth",
-  "libraryEmpty": "Nessun gioco installato. Importa lo zip di Zork I scaricato da Internet Archive.",
+  "libraryEmpty": "Nessun gioco installato. Importa lo zip di Zork I, II o III scaricato da Internet Archive.",
   "importGame": "Importa un gioco",
   "importDone": "Gioco installato",
   "needsReimport": "da reimportare",

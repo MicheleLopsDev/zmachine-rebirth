@@ -1,6 +1,6 @@
 # Giochi supportati
 
-*Aggiornato al 9 dicembre 2026.*
+*Aggiornato al 10 dicembre 2026.*
 
 Per ogni gioco il progetto supporta **una versione precisa**, riconosciuta dalle impronte SHA-256. Il controllo serve a una cosa sola: garantire che estrazione, traduzione e gioco funzionino, perché i pacchetti di traduzione combaciano solo con gli indirizzi di quella versione.
 
@@ -26,9 +26,41 @@ Per ogni gioco il progetto supporta **una versione precisa**, riconosciuta dalle
 
 Nell'archivio c'è anche `zork1/save/zork1.dat`, che **non** è il file della storia: per questo il file va scelto per percorso completo, non per nome.
 
-### Zork II e Zork III
+### Zork II: The Wizard of Frobozz
 
-Da definire, con lo stesso procedimento.
+| Voce | Valore |
+| --- | --- |
+| Fonte | Internet Archive, elemento `msdos_Zork_II_-_The_Wizard_of_Frobozz_1981` |
+| Archivio da scaricare | `Zork_II_-_The_Wizard_of_Frobozz_1981.zip` |
+| Dimensione dell'archivio | 167.011 byte |
+| SHA-256 dell'archivio | `4148a860bc0e0caf87c988d0d621bfc5f467c44e40d6c437279285c7b5919563` |
+| File della storia nell'archivio | `zork2/data/zork2.dat` |
+| Dimensione del file della storia | 92.160 byte |
+| SHA-256 del file della storia | `abf145d22371f825f13388587d92632bcde90582698f774b896b123a90e1fb1e` |
+| Versione Z-Machine | 3 |
+| Release | 48 |
+| Serial | 840904 |
+| Checksum dell'header | `d899` (verificato) |
+
+Come in Zork I, `zork2/save/zork2.dat` è un salvataggio e non il file della storia.
+
+### Zork III: The Dungeon Master
+
+| Voce | Valore |
+| --- | --- |
+| Fonte | Internet Archive, elemento `msdos_Zork_III_-_The_Dungeon_Master_1982` |
+| Archivio da scaricare | `Zork_III_-_The_Dungeon_Master_1982.zip` |
+| Dimensione dell'archivio | 200.375 byte |
+| SHA-256 dell'archivio | `54d75f695837075094d62cb20ce9811bf17c13c7b9be59f57a6552fa1116e427` |
+| File della storia nell'archivio | `zork3/DATA/ZORK3.DAT` |
+| Dimensione del file della storia | 92.160 byte |
+| SHA-256 del file della storia | `dce7e6f757fb8379dea9da9c13cdda5412ba03fa9b70d79fb6b8c7faf5970692` |
+| Versione Z-Machine | 3 |
+| Release | 17 |
+| Serial | 840727 |
+| Checksum dell'header | `2e7a` (verificato) |
+
+In questo archivio i nomi sono in maiuscolo e il file della storia c'è due volte, identico: `zork3/DATA/ZORK3.DAT` e `zork3/ZORK3.DAT`. Si usa il primo, per coerenza con gli altri due giochi.
 
 ## 2. Verifica e estrazione
 
@@ -46,12 +78,12 @@ Si accetta anche il **file della storia già estratto** (per esempio da un'altra
 
 ### Sicurezza
 
-- L'archivio contiene anche programmi DOS (`frotz.exe`, `CWSDPMI.EXE`, `_zork1.com`, `nnansi.com`). Il progetto **non li estrae e non li esegue mai**.
+- Gli archivi contengono anche programmi DOS (`frotz.exe`, `CWSDPMI.EXE`, `_zork1.com`, `_zork2.com`, `_ZORK3.COM`, `nnansi.com`). Il progetto **non li estrae e non li esegue mai**.
 - L'impronta SHA-256 dice solo che il file è identico a quello di riferimento. Non è un antivirus. Il rischio si riduce perché si legge solo il file della storia, che è un insieme di dati per la Z-Machine e non un programma eseguibile dal sistema.
 
 ## 3. Dove mettere i file in locale
 
-Vedi [Tool di estrazione](04-tool-di-estrazione.md#dove-mettere-i-file-di-gioco): lo zip va in `games/zork1/originale/`, il file della storia estratto in `games/zork1/story/`.
+Vedi [Tool di estrazione](04-tool-di-estrazione.md#dove-mettere-i-file-di-gioco): lo zip va in `games/zorkN/originale/`, il file della storia estratto in `games/zorkN/story/` (`zork1.dat`, `zork2.dat`, `zork3.dat`).
 
 ## 4. Regole
 

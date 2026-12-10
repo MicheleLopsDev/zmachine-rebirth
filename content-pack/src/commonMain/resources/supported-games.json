@@ -9,5 +9,27 @@
     "release": 88,
     "serial": "840726",
     "checksum": "a129"
+  },
+  {
+    "id": "zork2",
+    "title": "Zork II: The Wizard of Frobozz",
+    "archiveSha256": "4148a860bc0e0caf87c988d0d621bfc5f467c44e40d6c437279285c7b5919563",
+    "storyPathInArchive": "zork2/data/zork2.dat",
+    "storySha256": "abf145d22371f825f13388587d92632bcde90582698f774b896b123a90e1fb1e",
+    "version": 3,
+    "release": 48,
+    "serial": "840904",
+    "checksum": "d899"
+  },
+  {
+    "id": "zork3",
+    "title": "Zork III: The Dungeon Master",
+    "archiveSha256": "54d75f695837075094d62cb20ce9811bf17c13c7b9be59f57a6552fa1116e427",
+    "storyPathInArchive": "zork3/DATA/ZORK3.DAT",
+    "storySha256": "dce7e6f757fb8379dea9da9c13cdda5412ba03fa9b70d79fb6b8c7faf5970692",
+    "version": 3,
+    "release": 17,
+    "serial": "840727",
+    "checksum": "2e7a"
   }
 ]

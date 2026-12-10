@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** tema, caratteri OFL, migliorie, comandi rapidi, oggetti evidenziati e mappa implementati (fase 9), da provare sul telefono
+**Fase attuale:** Zork II e Zork III supportati e pronti per la traduzione (fogli CSV estratti); fase 9 da provare sul telefono
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -63,6 +63,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Oggetti evidenziati (colore e corsivo vero) e toccabili: l'interprete marca i nomi da print_obj e le parole degli oggetti presenti; 114 test | [Oggetti evidenziati](25-oggetti-evidenziati.md) |
 | 2026-12-10 | Analisi del comando mappa (ASCII, stanze visitate, + sulla stanza attuale) | [Comando mappa](26-mappa.md) |
 | 2026-12-10 | Comando mappa: stanze visitate in ASCII intorno al +, legenda con i nomi, pulsante nel pannello +; 127 test | [Comando mappa](26-mappa.md#6-implementazione) |
+| 2026-12-10 | Zork II (release 48) e Zork III (release 17) supportati: impronte SHA-256 in `supported-games.json`, importazione dagli zip verificata, testi estratti (1.758 e 1.469) e fogli CSV per Google Fogli | [Zork II e Zork III](27-zork2-e-zork3.md), [Giochi supportati](09-giochi-supportati.md) |
 
 ## In corso
 
@@ -72,23 +73,24 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
 | Prova di tema, caratteri e migliorie sul telefono | Maintainer | Installata sul Razr il 10 dicembre; vedi [Tema e caratteri](22-tema-e-caratteri.md#come-provarla) |
 | Prova dei comandi rapidi, degli oggetti evidenziati e della mappa sul telefono | Maintainer | Vedi [Comandi rapidi](24-comandi-rapidi.md) e [Oggetti evidenziati](25-oggetti-evidenziati.md) |
+| Bozza con GOOGLETRANSLATE di `zork2-it.csv` e `zork3-it.csv` | Maintainer | Vedi [Zork II e Zork III](27-zork2-e-zork3.md#5-il-flusso) |
 
 ## Prossimi passi
 
-1. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test con tema e caratteri.
-2. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
-3. Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.
-4. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I, e convertirle.
-5. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
-6. Estrattore completo: mappa e grammatica.
-7. Più spazi di salvataggio e annulla (fase 9 e modalità migliorata).
+1. Zork II e III in italiano: importazione dei fogli, revisione con il contesto, `objects_it.json`, `input_it.json` e guida.
+2. Versione per PC (desktop), con lo stesso codice comune.
+3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test con tema e caratteri.
+4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
+5. Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.
+6. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
+7. Estrattore completo: mappa e grammatica.
+8. Più spazi di salvataggio e annulla (fase 9 e modalità migliorata).
 
 ## Decisioni aperte
 
 L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.md#aperte). Le più urgenti:
 
 - quando fare le migliorie rimaste (annulla, trascrizione più leggera, più salvataggi: vedi [Migliorie](23-migliorie-per-il-giocatore.md#2-proposta));
-- quale release di Zork II e III supportare;
 - dove gira l'estrattore (desktop o anche nell'app);
 - lingua del README (italiano, inglese o entrambi);
 - se pagare l'account Play Store (25 dollari una tantum) o pubblicare solo su F-Droid, GitHub e itch.io.

@@ -1,0 +1,79 @@
+# Zork II e Zork III
+
+*Analisi del 10 dicembre 2026, su richiesta del maintainer: "riconvertire anche gli altri due capitoli con lo stesso modus operandi, estraiamo csv ecc."*
+
+L'obiettivo è portare Zork II e Zork III allo stesso punto di Zork I: importazione verificata, gioco nell'app, testi in italiano con articoli accordati e comandi in italiano. Il metodo è lo stesso di Zork I.
+
+## 1. Gli archivi
+
+Il maintainer ha scaricato da Internet Archive gli zip DOS della stessa serie di quello di Zork I. Impronte e header sono in [Giochi supportati](09-giochi-supportati.md).
+
+| | Zork I | Zork II | Zork III |
+| --- | --- | --- | --- |
+| Release / serial | 88 / 840726 | 48 / 840904 | 17 / 840727 |
+| File della storia nello zip | `zork1/data/zork1.dat` | `zork2/data/zork2.dat` | `zork3/DATA/ZORK3.DAT` |
+| Checksum dell'header | `a129` | `d899` | `2e7a` |
+| Testi estratti | 1.743 | 1.758 | 1.469 |
+
+Differenze rispetto a Zork I:
+
+- in Zork III i nomi nello zip sono in maiuscolo e il file della storia c'è due volte (`zork3/DATA/ZORK3.DAT` e `zork3/ZORK3.DAT`), identico byte per byte. Si usa il primo;
+- in Zork II c'è anche `zork2/save/zork2.dat`, un salvataggio come in Zork I: non è la storia;
+- gli archivi contengono programmi DOS (`frotz.exe`, `_zork2.com`, `_ZORK3.COM`...), che non vengono mai estratti né eseguiti.
+
+Il percorso nello zip si confronta così com'è, maiuscole comprese, perché è scritto in `supported-games.json`.
+
+## 2. Cosa serve nel codice
+
+**Nessuna classe nuova.** Il codice è già generico:
+
+| Parte | Come gestisce un gioco nuovo |
+| --- | --- |
+| `SupportedGames.kt` | Legge `supported-games.json`: basta aggiungere le due voci |
+| `GameImporter`, `ZipEntryReader` | Cercano il percorso scritto nella voce del gioco |
+| Interprete (`engine-zmachine`) | Z-Machine v3, la stessa di Zork I: i due giochi partono e rispondono in console |
+| `TranslationPack.loadTranslation` | Cerca `translations/<gioco>/objects_it.json` e `input_it.json`; se mancano, la traduzione funziona senza articoli accordati e con i comandi in inglese |
+| `GameHelp` | Cerca `translations/<gioco>/help_<lingua>.json`; se manca, niente guida |
+| App (libreria, mappa, salvataggi, comandi rapidi) | Usano l'id del gioco, nessun riferimento a Zork I |
+
+Già fatto in questo passo: le due voci in `supported-games.json` (tutti i test passano) e l'estrazione dei testi.
+
+## 3. Risorse da preparare per ogni gioco
+
+| Risorsa | Dove | Chi | Note |
+| --- | --- | --- | --- |
+| `strings_en.json` | `games/zorkN/catalog/` (fuori da git) | Fatto | `--strings` |
+| `zorkN-it.csv` | `games/zorkN/catalog/` (fuori da git) | Fatto | `--export-csv`, da caricare in Google Fogli |
+| Bozza con GOOGLETRANSLATE | Google Fogli | Maintainer | Come per Zork I, vedi [Foglio di traduzione](19-foglio-di-traduzione.md) |
+| `strings_it.json` | `games/zorkN/catalog/` | Assistente | `--import-csv`, poi revisione con il contesto |
+| `objects_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Genere e numero di ogni oggetto |
+| `input_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Si parte da quello di Zork I e si aggiungono i verbi e le parole propri del gioco, controllati sul dizionario |
+| `help_en.json`, `help_it.json` | `content-pack/.../translations/zorkN/` | Assistente | Stessa guida, con i consigli adatti al gioco |
+| Glossario | `games/zorkN/catalog/glossario-it.csv` | Assistente | Si eredita quello di Zork I e si aggiungono i nomi nuovi (Wizard of Frobozz, Dungeon Master...) |
+
+## 4. Riuso della traduzione di Zork I
+
+I tre giochi condividono gran parte dei messaggi del parser e delle risposte comuni. Confrontando il testo inglese:
+
+| | Testi uguali a uno già tradotto in Zork I | Caratteri |
+| --- | --- | --- |
+| Zork II | 597 su 1.758 (34%) | 11.692 su 83.224 (14%) |
+| Zork III | 427 su 1.469 (29%) | 8.317 su 75.740 (11%) |
+
+Sono soprattutto frasi brevi ("You can't see any ... here!", "Taken.", i pezzi con l'articolo), quindi un terzo delle righe ma una parte piccola del testo. In revisione questi testi prendono la traduzione già rivista di Zork I, così i tre giochi parlano con le stesse parole. Il foglio per Google Fogli resta uguale a quello di Zork I: la bozza automatica serve per il resto.
+
+## 5. Il flusso
+
+1. Fatto: voci in `supported-games.json`, file della storia in `games/zorkN/story/`, `strings_en.json` e `zorkN-it.csv`.
+2. Maintainer: carica `zork2-it.csv` e `zork3-it.csv` in Google Fogli (privati), riempie `bozza` con `=GOOGLETRANSLATE(D2;"en";"it")`, trasforma le formule in valori e scarica i CSV. I file vanno in `games/zork2/catalog/` e `games/zork3/catalog/`, per esempio come `zork2-it-bozza.csv` e `zork3-it-bozza.csv`.
+3. Assistente: `--import-csv`, revisione con il contesto (glossario comune, riuso di Zork I, genere degli oggetti, metri e misure coerenti), `objects_it.json`, `input_it.json`, guida.
+4. Prova in console, poi sul telefono.
+
+## 6. Come provarli in inglese già adesso
+
+Con questo passo l'app riconosce già i due zip: si importano dalla libreria come Zork I e si giocano in inglese. In console:
+
+```
+.\gradlew.bat :tools-extractor:run --args="--play ..\games\zork2\story\zork2.dat"
+.\gradlew.bat :tools-extractor:run --args="--play ..\games\zork3\story\zork3.dat"
+```
