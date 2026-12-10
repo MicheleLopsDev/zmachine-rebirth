@@ -26,6 +26,7 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
 @Composable
 fun LibraryScreen(
     library: GameLibrary,
+    language: String,
     text: UiText,
     palette: Palette,
     pickFile: (onPicked: (ByteArray) -> Unit) -> Unit,
@@ -35,6 +36,13 @@ fun LibraryScreen(
     val uiStyle = TextStyle(color = palette.text)
     var entries by remember { mutableStateOf(library.list()) }
     var message by remember { mutableStateOf("") }
+    // Si ricalcola dopo ogni importazione o rimozione, come entries.
+    var translatedIds by remember { mutableStateOf(entries.map { it.game.id }.filter { library.hasTranslation(it, language) }) }
+
+    fun refresh() {
+        entries = library.list()
+        translatedIds = entries.map { it.game.id }.filter { library.hasTranslation(it, language) }
+    }
 
     Column(modifier = Modifier.padding(16.dp)) {
         // Il titolo usa un carattere da terminale, come i computer su cui si giocava Zork.
@@ -64,6 +72,14 @@ fun LibraryScreen(
                     .clickable(enabled = isReady) { onPlay(entry.game.id) }
                     .padding(horizontal = 16.dp, vertical = 14.dp),
             )
+            // Una traduzione amatoriale si può togliere: il gioco resta e torna in inglese.
+            if (entry.game.id in translatedIds) {
+                SimpleButton(text.removeTranslation, palette) {
+                    library.removeTranslation(entry.game.id, language)
+                    refresh()
+                    message = "${text.translationRemoved}: ${entry.game.title}"
+                }
+            }
         }
 
         Spacer(Modifier.height(16.dp))
@@ -73,7 +89,7 @@ fun LibraryScreen(
                 when (val result = importGame(file)) {
                     is ImportResult.Valid -> {
                         library.install(result)
-                        entries = library.list()
+                        refresh()
                         message = "${text.importDone}: ${result.game.title}"
                     }
                     is ImportResult.Rejected -> message = text.rejectMessage(result.reason)
@@ -84,9 +100,12 @@ fun LibraryScreen(
         SimpleButton(text.importTranslation, palette) {
             pickFile { file ->
                 val catalog = library.installTranslation(file)
+                refresh()
                 message = if (catalog != null) "${text.translationDone}: ${catalog.language}" else text.translationRejected
             }
         }
+        Spacer(Modifier.height(4.dp))
+        BasicText(text.translationsWhere, style = TextStyle(color = palette.text, fontSize = 13.sp))
         Spacer(Modifier.height(8.dp))
         SimpleButton(text.settings, palette, onClick = onSettings)
         Spacer(Modifier.height(8.dp))

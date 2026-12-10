@@ -33,6 +33,7 @@ fun main(args: Array<String>) {
         args.size == 3 && args[0] == "--strings" -> exportStrings(checkGame(args[1]), File(args[2]))
         args.size == 3 && args[0] == "--export-csv" -> exportSheet(File(args[1]), File(args[2]))
         args.size == 5 && args[0] == "--import-csv" -> importSheet(File(args[1]), File(args[2]), args[3], File(args[4]))
+        args.size == 6 && args[0] == "--pack" -> pack(File(args[1]), args[2], args[3], args[4], File(args[5]))
         else -> {
             println("Uso:")
             println("  tools-extractor <zip o file della storia>                 verifica il gioco")
@@ -43,6 +44,8 @@ fun main(args: Array<String>) {
             println("  tools-extractor --export-csv <strings_en.json> <foglio.csv>     crea il foglio di traduzione")
             println("  tools-extractor --import-csv <strings_en.json> <foglio.csv> <lingua> <strings_xx.json>")
             println("                                                            rilegge il foglio tradotto")
+            println("  tools-extractor --pack <strings_xx.json> <versione> <autori> <email> <pacchetto.zip>")
+            println("                                                            crea il pacchetto di traduzione")
             exitProcess(1)
         }
     }
@@ -134,6 +137,17 @@ private fun importSheet(catalogFile: File, sheet: File, language: String, output
     println("Tradotti e rivisti: ${result.translated}")
     println("Solo bozza:         ${result.fromDraft}")
     println("Ancora in inglese:  ${result.missing}")
+    println("Scritto ${output.absolutePath}")
+}
+
+private fun pack(stringsFile: File, version: String, authors: String, contact: String, output: File) {
+    val json = readExisting(stringsFile)
+    val number = version.toIntOrNull()
+    if (number == null || number < 1) {
+        println("La versione del pacchetto deve essere un numero da 1 in su: $version")
+        exitProcess(1)
+    }
+    buildPack(catalogFromJson(json), json, number, authors.split(",").map { it.trim() }, contact, output)
     println("Scritto ${output.absolutePath}")
 }
 

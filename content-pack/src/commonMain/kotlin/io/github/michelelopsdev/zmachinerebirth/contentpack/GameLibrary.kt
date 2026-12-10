@@ -33,9 +33,11 @@ class GameLibrary(privateFolder: String) {
 
     fun readStory(id: String): ByteArray? = readFile(storyPath(id))
 
-    // Accetta un strings_<lingua>.json solo se è per un gioco installato e per la stessa versione.
+    // Accetta un pacchetto zip (docs/30-pacchetti-traduzione.md) o un strings_<lingua>.json da solo,
+    // ma solo se è per un gioco installato e per la stessa versione.
     // Restituisce il catalogo installato, oppure null se il file non va bene.
-    fun installTranslation(content: ByteArray): StringCatalog? {
+    fun installTranslation(file: ByteArray): StringCatalog? {
+        val content = if (isZipArchive(file)) readTranslationPackage(file) ?: return null else file
         val catalog = try {
             catalogFromJson(content.decodeToString())
         } catch (exception: SerializationException) {
@@ -55,6 +57,13 @@ class GameLibrary(privateFolder: String) {
         } catch (exception: SerializationException) {
             null
         }
+    }
+
+    fun hasTranslation(id: String, language: String): Boolean = fileExists(translationPath(id, language))
+
+    // Toglie solo la traduzione: il gioco resta e si gioca in inglese.
+    fun removeTranslation(id: String, language: String) {
+        deleteFile(translationPath(id, language))
     }
 
     fun remove(id: String) {

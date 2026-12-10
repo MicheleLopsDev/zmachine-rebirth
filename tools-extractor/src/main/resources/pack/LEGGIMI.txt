@@ -1,0 +1,21 @@
+{title}
+Pacchetto di traduzione per Z-Machine Rebirth, versione {version}
+Autori: {authors}
+
+Questa è una traduzione amatoriale e gratuita, fatta per passione.
+È un lavoro separato dall'app Z-Machine Rebirth e non contiene il gioco.
+Non è affiliata né approvata dai proprietari del gioco e del marchio.
+
+Vale solo per la release {release}, serial {serial} del gioco: l'app la
+rifiuta per qualsiasi altra versione.
+
+Come si installa
+1. Importa nell'app lo zip originale del gioco.
+2. Tocca "Importa una traduzione" e scegli questo zip, senza estrarlo.
+3. Per tornare all'inglese, tocca "Togli la traduzione" sotto il gioco.
+
+Richieste di rimozione
+Se sei titolare di diritti sul gioco e vuoi che questa traduzione venga
+tolta, basta una semplice email a {contact}: il pacchetto verrà rimosso.
+Chi ha il gioco può sempre crearsi la propria traduzione con i tool del
+progetto: https://github.com/MicheleLopsDev/zmachine-rebirth

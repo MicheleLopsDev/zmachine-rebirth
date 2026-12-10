@@ -18,7 +18,6 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.GameStatus
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.contentpack.loadGameHelp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.loadTranslation
-import io.github.michelelopsdev.zmachinerebirth.contentpack.readBundledTranslation
 import io.github.michelelopsdev.zmachinerebirth.contentpack.readSettings
 import io.github.michelelopsdev.zmachinerebirth.contentpack.writeSettings
 
@@ -90,18 +89,12 @@ fun App(
             overlay == Overlay.ABOUT -> AboutScreen(appVersion, fonts, palette, text, onBack = { overlay = Overlay.SETTINGS })
             // Tornando dalle impostazioni la partita si riprende dal salvataggio automatico, come riaprendo l'app.
             gameId == null || story == null -> LibraryScreen(
-                library, text, palette, pickFile,
+                library, LANGUAGE, text, palette, pickFile,
                 onPlay = { openGame(it) },
                 onSettings = { overlay = Overlay.SETTINGS },
             )
             else -> key(gameId) {
-                // Una traduzione importata dal giocatore vince su quella dentro l'app.
-                val translation = remember {
-                    val installed = library.list().firstOrNull { it.game.id == gameId }?.game
-                    val catalog = library.readTranslation(gameId, LANGUAGE)
-                        ?: installed?.let { readBundledTranslation(it, LANGUAGE) }
-                    catalog?.let { loadTranslation(it) }
-                }
+                val translation = remember { library.readTranslation(gameId, LANGUAGE)?.let { loadTranslation(it) } }
                 // Senza traduzione si gioca in inglese, quindi anche la guida è in inglese.
                 val help = remember { loadGameHelp(gameId, translation?.language ?: "en") }
                 val quickCommands = remember { loadQuickCommands(translation?.language ?: "en") }

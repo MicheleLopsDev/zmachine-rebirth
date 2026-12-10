@@ -44,6 +44,6 @@ fun importGame(file: ByteArray, games: List<SupportedGame> = loadSupportedGames(
 }
 
 // Ogni file zip inizia con le lettere "PK" seguite dai byte 3 e 4.
-private fun isZipArchive(file: ByteArray): Boolean =
+internal fun isZipArchive(file: ByteArray): Boolean =
     file.size >= 4 && file[0] == 0x50.toByte() && file[1] == 0x4B.toByte() &&
         file[2] == 0x03.toByte() && file[3] == 0x04.toByte()
