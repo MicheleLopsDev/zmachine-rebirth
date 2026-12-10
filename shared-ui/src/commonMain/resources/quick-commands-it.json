@@ -32,6 +32,7 @@
     { "label": "Attacca…", "text": "attacca ", "needsObject": true },
     { "label": "Salva", "text": "salva" },
     { "label": "Carica", "text": "carica" },
+    { "label": "Mappa", "text": "mappa" },
     { "label": "Aiuto", "text": "aiuto" }
   ]
 }

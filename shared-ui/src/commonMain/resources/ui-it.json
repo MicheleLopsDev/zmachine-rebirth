@@ -37,5 +37,10 @@
   "previousCommand": "\u2191",
   "about": "Informazioni",
   "openQuickCommands": "+",
-  "closeQuickCommands": "\u00d7"
+  "closeQuickCommands": "\u00d7",
+  "mapCommand": "mappa",
+  "mapUp": "sopra",
+  "mapDown": "sotto",
+  "mapInside": "dentro",
+  "mapOutside": "fuori"
 }

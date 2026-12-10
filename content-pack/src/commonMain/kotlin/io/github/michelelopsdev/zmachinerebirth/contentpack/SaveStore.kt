@@ -1,8 +1,11 @@
 package io.github.michelelopsdev.zmachinerebirth.contentpack
 
+import kotlinx.serialization.json.Json
+
 private const val SAVE_FILE = "save.qzl"
 private const val AUTOSAVE_FILE = "autosave.qzl"
 private const val TRANSCRIPT_FILE = "transcript.txt"
+private const val MAP_FILE = "map.json"
 
 // Il testo che si rivede quando si riprende una partita: basta la parte finale.
 private const val TRANSCRIPT_MAX_LENGTH = 20_000
@@ -32,8 +35,20 @@ class SaveStore(privateFolder: String) {
         return Autosave(state, transcript)
     }
 
+    // Ricominciando la partita si ricomincia anche la mappa.
     fun deleteAutosave(gameId: String) {
         deleteFile("$savesFolder/$gameId/$AUTOSAVE_FILE")
         deleteFile("$savesFolder/$gameId/$TRANSCRIPT_FILE")
+        deleteFile("$savesFolder/$gameId/$MAP_FILE")
+    }
+
+    // La mappa delle stanze visitate (docs/26-mappa.md). Un file rovinato vale come nessuna mappa.
+    fun writeMap(gameId: String, map: GameMap) {
+        writeFile("$savesFolder/$gameId/$MAP_FILE", Json.encodeToString(map).encodeToByteArray())
+    }
+
+    fun readMap(gameId: String): GameMap? {
+        val content = readFile("$savesFolder/$gameId/$MAP_FILE") ?: return null
+        return runCatching { Json.decodeFromString<GameMap>(content.decodeToString()) }.getOrNull()
     }
 }

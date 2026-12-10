@@ -47,6 +47,11 @@ data class UiText(
     val about: String,
     val openQuickCommands: String,
     val closeQuickCommands: String,
+    val mapCommand: String,
+    val mapUp: String,
+    val mapDown: String,
+    val mapInside: String,
+    val mapOutside: String,
 ) {
     fun rejectMessage(reason: RejectReason): String = when (reason) {
         RejectReason.UNKNOWN_ARCHIVE -> unknownArchive

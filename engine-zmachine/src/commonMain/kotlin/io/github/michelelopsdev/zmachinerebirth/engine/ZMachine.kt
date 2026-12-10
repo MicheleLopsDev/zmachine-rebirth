@@ -81,6 +81,12 @@ class ZMachine(private val originalStory: ByteArray) {
         dictionary.tokenize(text, parseBuffer)
     }
 
+    // La stanza in cui si trova il giocatore (la variabile globale 0), per la mappa; 0 prima dell'inizio.
+    fun currentRoom(): Int = readVariable(16)
+
+    // Il nome della stanza come lo stampa il gioco, tradotto se c'è la traduzione.
+    fun roomName(room: Int): String = objectName(room)
+
     // La riga di stato della v3: stanza attuale e punteggio, oppure l'ora nei giochi "a tempo".
     fun statusLine(): String {
         val location = readVariable(16)

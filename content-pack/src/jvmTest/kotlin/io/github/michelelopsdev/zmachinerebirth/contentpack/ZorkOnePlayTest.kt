@@ -92,4 +92,22 @@ class ZorkOnePlayTest {
         assertTrue(markedObject("brown sack", "sack") in kitchen, kitchen)
         assertTrue(markedObject("glass bottle", "bottle") in kitchen, kitchen)
     }
+
+    @Test
+    fun `la mappa ricorda il giro intorno alla casa`() {
+        val machine = startZorkOne() ?: return
+        var map = GameMap().visit(machine.currentRoom())
+        for (command in listOf("north", "east", "open window", "go in", "up")) {
+            val from = machine.currentRoom()
+            machine.command(command)
+            map = map.record(from, command, machine.currentRoom())
+        }
+        val labels = MapLabels("up", "down", "in", "out")
+        val drawing = drawMap(map, machine.currentRoom(), { machine.roomName(it) }, labels)
+        drawing.forEach { println(it) }
+        assertEquals(5, map.rooms.size)
+        assertEquals(4, map.passages.size)
+        assertTrue(drawing.any { it.startsWith("+  Attic (down: Kitchen)") })
+        assertTrue(drawing.any { it.startsWith("1  Kitchen (up: Attic") })
+    }
 }

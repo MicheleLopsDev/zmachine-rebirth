@@ -32,6 +32,7 @@
     { "label": "Attack…", "text": "attack ", "needsObject": true },
     { "label": "Save", "text": "save" },
     { "label": "Restore", "text": "restore" },
+    { "label": "Map", "text": "map" },
     { "label": "Help", "text": "help" }
   ]
 }

@@ -31,7 +31,7 @@ class QuickCommandsTest {
     @Test
     fun `il gioco capisce ogni parola dei pulsanti italiani`() {
         val input = Json.parseToJsonElement(readResourceText("translations/zork1/input_it.json")).jsonObject
-        val known = input.getValue("alone").jsonObject.keys + input.getValue("words").jsonObject.keys + "aiuto"
+        val known = input.getValue("alone").jsonObject.keys + input.getValue("words").jsonObject.keys + "aiuto" + "mappa"
         val all = italian.directions + italian.vertical + italian.commands
         for (command in all) {
             val words = command.text.trim().split(" ")

@@ -1,6 +1,6 @@
 # Comando mappa
 
-*Analisi, prima del codice. Scritta il 10 dicembre 2026 su richiesta del maintainer: "un comando mappa che disegni in ASCII il percorso dell'eroe e metta un + dove si trova".*
+*Analisi scritta e implementata il 10 dicembre 2026 su richiesta del maintainer: "un comando mappa che disegni in ASCII il percorso dell'eroe e metta un + dove si trova".*
 
 È l'automap previsto per la [modalità migliorata](08-modalita-di-gioco.md), in una forma semplice: testo, nessuna grafica.
 
@@ -66,3 +66,17 @@ In un file `map.json` nella cartella della partita, accanto al salvataggio autom
 | 6 | Test | `GameMapTest`, `MapDrawingTest`, prova su Zork I | Direzioni riconosciute, passaggi senza direzione, disegno di un piccolo giro, stanze sovrapposte, prova vera dalla casa alla cucina | Media |
 
 `GameMap` e `MapDrawing` sono Kotlin puro senza interfaccia, con test: buoni esercizi se il maintainer vuole scriverne uno.
+
+## 6. Implementazione
+
+Scelte del maintainer: tutte le raccomandazioni della sezione 3, con la legenda delle stanze generata e `mappa` interpretato dall'app come `aiuto`.
+
+- `GameMap` (`:content-pack`): stanze visitate e passaggi. Una direzione conta solo se il comando, già in inglese, è una direzione da sola o con `go` (`north`, `n`, `go up`, `enter`): in `put sword in case` la `in` non è un movimento.
+- `MapDrawing`: la stanza attuale al centro, le altre fino a due passi. Un passaggio vale anche al contrario. Le stanze raggiunte con su, giù, dentro e fuori, o che finirebbero in una casella già occupata, non sono sulla griglia ma sono nella legenda.
+- La legenda dà a ogni stanza il nome tradotto e le uscite fuori griglia (`Cucina (sopra: Soffitta, fuori: Dietro la casa)`).
+- Le righe della mappa nel testo della partita iniziano con il carattere invisibile U+E003 (`MAP_LINE`): si scrivono sempre in JetBrains Mono, qualunque sia il carattere scelto.
+- `map.json` sta nella cartella dei salvataggi; si cancella con il salvataggio automatico quando si ricomincia.
+- Pulsante "Mappa" nel pannello +; `map` funziona in tutte le lingue.
+- Test: `GameMapTest` (6), `MapDrawingTest` (6), una prova su Zork I in `ZorkOnePlayTest`; 127 in tutto il progetto.
+- Provato sull'emulatore: dalla cucina, `ovest`, `est`, `esci`, `nord`, `ovest` e poi `mappa` disegna A ovest della casa con A nord della casa a est e Dietro la casa sotto, e la legenda con "dentro: Cucina".
+

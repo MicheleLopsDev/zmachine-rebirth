@@ -37,6 +37,9 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameHelp
+import io.github.michelelopsdev.zmachinerebirth.contentpack.GameMap
+import io.github.michelelopsdev.zmachinerebirth.contentpack.MapLabels
+import io.github.michelelopsdev.zmachinerebirth.contentpack.drawMap
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.engine.RunState
 import io.github.michelelopsdev.zmachinerebirth.engine.Translation
@@ -69,6 +72,9 @@ fun GameScreen(
     var transcript by remember { mutableStateOf(startOrResume(machine, saves, gameId)) }
     val history = remember { CommandHistory(playerCommands(transcript)) }
     var statusLine by remember { mutableStateOf(machine.statusLine()) }
+    // Nelle partite iniziate prima della mappa si parte dalla stanza attuale.
+    var gameMap by remember { mutableStateOf((saves.readMap(gameId) ?: GameMap()).visit(machine.currentRoom())) }
+    val mapLabels = MapLabels(text.mapUp, text.mapDown, text.mapInside, text.mapOutside)
     var finished by remember { mutableStateOf(false) }
     // TextFieldValue e non String: con "↑" il cursore va in fondo al comando ritrovato.
     var field by remember { mutableStateOf(TextFieldValue("")) }
@@ -78,6 +84,7 @@ fun GameScreen(
     val gameStyle = gameTextStyle(settings, palette)
     val commandStyle = SpanStyle(color = palette.command, fontWeight = FontWeight.Bold)
     val objectStyle = SpanStyle(color = palette.objectName, fontStyle = FontStyle.Italic)
+    val mapStyle = SpanStyle(fontFamily = gameFontFamily("jetbrains-mono"))
 
     fun send(command: String = field.text) {
         if (finished) return
@@ -88,16 +95,27 @@ fun GameScreen(
             transcript += command + "\n" + help.text() + "\n>"
             return
         }
+        // Anche la mappa la disegna l'app, come la guida.
+        if (isMapCommand(command, text.mapCommand)) {
+            val lines = drawMap(gameMap, machine.currentRoom(), { machine.roomName(it) }, mapLabels)
+            transcript += command + "\n" + lines.joinToString("\n") { "$MAP_LINE$it" } + "\n\n>"
+            return
+        }
         try {
+            val from = machine.currentRoom()
             machine.provideInput(command)
             val state = machine.run()
             transcript += command + "\n" + machine.takeOutput()
+            // Se la stanza è cambiata con una direzione, il passaggio va sulla mappa.
+            val englishCommand = translation?.commands?.toEnglish(command) ?: command
+            gameMap = gameMap.record(from, englishCommand, machine.currentRoom())
             if (state == RunState.FINISHED) {
                 finished = true
                 transcript += "\n" + text.gameOver
                 saves.deleteAutosave(gameId)
             } else {
                 machine.autosave()?.let { saves.writeAutosave(gameId, it, transcript) }
+                saves.writeMap(gameId, gameMap)
             }
             statusLine = machine.statusLine()
         } catch (exception: Exception) {
@@ -126,8 +144,8 @@ fun GameScreen(
         focusRequester.requestFocus()
     }
 
-    val shownTranscript = remember(transcript, commandStyle, objectStyle) {
-        gameText(transcript, commandStyle, objectStyle, onObject = { useObject(it) })
+    val shownTranscript = remember(transcript, commandStyle, objectStyle, mapStyle) {
+        gameText(transcript, commandStyle, objectStyle, mapStyle, onObject = { useObject(it) })
     }
 
     // Quando arriva nuovo testo, o lo spazio si riduce (pannello +, tastiera), si scorre in fondo come in un terminale.
@@ -206,4 +224,10 @@ private fun startOrResume(machine: ZMachine, saves: SaveStore, gameId: String): 
     }
     machine.run()
     return machine.takeOutput()
+}
+
+// "mappa" nella lingua dell'interfaccia, oppure "map".
+fun isMapCommand(command: String, mapCommand: String): Boolean {
+    val word = command.trim().lowercase()
+    return word == mapCommand || word == "map"
 }

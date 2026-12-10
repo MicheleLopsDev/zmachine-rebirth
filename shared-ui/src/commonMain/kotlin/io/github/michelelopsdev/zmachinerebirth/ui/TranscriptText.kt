@@ -15,18 +15,25 @@ import io.github.michelelopsdev.zmachinerebirth.engine.OBJECT_WORD
 // Il ">" da solo in fondo è il prompt che aspetta il prossimo comando.
 private fun isPlayerCommand(line: String) = line.startsWith(">") && line.length > 1
 
+// Le righe della mappa iniziano con questo segno (un carattere ad uso privato, invisibile):
+// si scrivono sempre in carattere monospaziato, altrimenti le colonne non si allineano.
+const val MAP_LINE = ''
+
 // Il testo come si vede: comandi del giocatore evidenziati, oggetti con il loro stile e senza i marcatori.
 // Con onObject gli oggetti si possono toccare: si riceve la parola da scrivere nel campo.
 fun gameText(
     transcript: String,
     commandStyle: SpanStyle,
     objectStyle: SpanStyle,
+    mapStyle: SpanStyle = SpanStyle(),
     onObject: ((word: String) -> Unit)? = null,
 ): AnnotatedString = buildAnnotatedString {
     transcript.split("\n").forEachIndexed { index, line ->
         if (index > 0) append("\n")
         if (isPlayerCommand(line)) {
             withStyle(commandStyle) { append(line) }
+        } else if (line.startsWith(MAP_LINE)) {
+            withStyle(mapStyle) { append(line.drop(1)) }
         } else {
             appendWithObjects(line, objectStyle, onObject)
         }
