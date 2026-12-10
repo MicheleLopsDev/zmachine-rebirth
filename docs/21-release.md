@@ -12,11 +12,11 @@ Ogni release riporta l'impronta SHA-256 dell'APK, per controllare che il file sc
 
 ## 2. Cosa serve per giocare
 
-L'app non contiene nessun gioco. Serve lo zip originale di Zork I nella versione supportata (release 88, serial 840726, vedi [Giochi supportati](09-giochi-supportati.md)). Si importa dal pulsante **Importa un gioco**.
+L'app non contiene nessun gioco. Serve lo zip originale di Zork I nella versione supportata (release 88, serial 840726, vedi [Giochi supportati](09-giochi-supportati.md)). Nella libreria ci sono i segnaposto dei giochi supportati: si tocca quello del gioco e si sceglie il suo zip.
 
 ## 3. La traduzione italiana
 
-Fino alla 0.1.1-test la traduzione (`strings_it.json`) non era distribuita: ognuno la creava con i tool del repository e la importava con **Importa una traduzione**. Dalla 0.1.2-test le traduzioni sono pacchetti zip amatoriali in un repository separato: l'app li mostra con **Traduzioni disponibili** e li scarica, oppure si importano a mano (vedi [Pacchetti di traduzione](30-pacchetti-traduzione.md)). L'APK non contiene testo dei giochi.
+Fino alla 0.1.1-test la traduzione (`strings_it.json`) non era distribuita: ognuno la creava con i tool del repository e la importava con **Importa una traduzione**. Dalla 0.1.2-test le traduzioni sono pacchetti zip amatoriali in un repository separato: sotto ogni gioco **Lingua** mostra quelle disponibili e le scarica, oppure si importano a mano (vedi [Pacchetti di traduzione](30-pacchetti-traduzione.md)). L'APK non contiene testo dei giochi.
 
 ## 4. Versioni
 
@@ -24,4 +24,4 @@ Fino alla 0.1.1-test la traduzione (`strings_it.json`) non era distribuita: ognu
 | --- | --- | --- |
 | 0.1.0-test | 9 dicembre 2026 | Prima prova: Zork I in inglese e, con la traduzione importata, in italiano; salvataggi; guida `aiuto` |
 | 0.1.1-test | 9 dicembre 2026 | guida "help" anche in inglese quando si gioca senza traduzione |
-| 0.1.2-test | 10 dicembre 2026 (in prova) | Zork II e III; traduzioni scaricabili come pacchetti separati; pulsante "Cancella giochi e salvataggi" nelle impostazioni; tema e caratteri, comandi rapidi, oggetti evidenziati, mappa, nuova icona |
+| 0.1.2-test | 10 dicembre 2026 | Zork II e III; libreria con i segnaposto dei giochi e lingua per gioco dai pacchetti di traduzione separati; togli un gioco e cancella tutto; accordo degli aggettivi con le desinenze tra graffe (serve per i pacchetti v2); scelta rapida degli oggetti; pannello + che si chiude dopo un tocco; campanellini e testo animato con le stelline; tema e caratteri, comandi rapidi, oggetti evidenziati, mappa, nuova icona |

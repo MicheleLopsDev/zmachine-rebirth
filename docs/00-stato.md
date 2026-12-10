@@ -84,9 +84,9 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Prova completa della 0.1.2-test sul telefono, poi la release su GitHub.
+1. Release 0.1.2-test pubblicata il 10 dicembre 2026.
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
-3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
+3. Dopo il PC: accordi rimasti ("È già aperto", "Preso/Presa") nei pacchetti v3 e prova più completa di Zork II e III.
 4. Accordo degli aggettivi ("è chiuso/chiusa") e scelta rapida degli oggetti: fatti, vedi [Accordo e scelta degli oggetti](32-accordo-e-scelta-oggetti.md). Pacchetti di traduzione v2 pubblicati; resta, più avanti, "Preso/Presa".
 5. Suoni "campanellino" per il comando e per la risposta: fatti, vedi [Suono dei comandi](33-suono-dei-comandi.md).
 6. Testo che compare a poco a poco con le stelline animate: fatto, vedi [Scrittura animata](34-scrittura-animata.md).
