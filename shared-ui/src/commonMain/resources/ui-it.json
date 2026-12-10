@@ -53,5 +53,10 @@
   "tapToImport": "Non installato: tocca e scegli lo zip del gioco",
   "language": "Lingua",
   "english": "Inglese (originale)",
-  "indexMissing": "Non riesco a leggere le traduzioni pubblicate: controlla la connessione."
+  "indexMissing": "Non riesco a leggere le traduzioni pubblicate: controlla la connessione.",
+  "removeGame": "Togli il gioco",
+  "removeGameQuestion": "Togliere",
+  "removeGameOnly": "S\u00ec, tieni i salvataggi",
+  "removeGameAndSaves": "S\u00ec, cancella anche salvataggi e mappa",
+  "gameRemoved": "Gioco tolto"
 }

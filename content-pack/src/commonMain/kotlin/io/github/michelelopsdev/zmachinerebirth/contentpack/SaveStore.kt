@@ -35,6 +35,11 @@ class SaveStore(privateFolder: String) {
         return Autosave(state, transcript)
     }
 
+    // Cancella salvataggio, salvataggio automatico e mappa di un solo gioco.
+    fun deleteGame(gameId: String) {
+        deleteFolder("$savesFolder/$gameId")
+    }
+
     // Cancella salvataggi, salvataggi automatici e mappe di tutti i giochi.
     fun deleteAll() {
         deleteFolder(savesFolder)

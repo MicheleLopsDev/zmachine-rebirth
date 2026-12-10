@@ -29,6 +29,7 @@ import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameStatus
 import io.github.michelelopsdev.zmachinerebirth.contentpack.ImportResult
 import io.github.michelelopsdev.zmachinerebirth.contentpack.LibraryEntry
+import io.github.michelelopsdev.zmachinerebirth.contentpack.SaveStore
 import io.github.michelelopsdev.zmachinerebirth.contentpack.SupportedGame
 import io.github.michelelopsdev.zmachinerebirth.contentpack.TranslationIndex
 import io.github.michelelopsdev.zmachinerebirth.contentpack.downloadFile
@@ -49,6 +50,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun LibraryScreen(
     library: GameLibrary,
+    saves: SaveStore,
     text: UiText,
     palette: Palette,
     pickFile: (onPicked: (ByteArray) -> Unit) -> Unit,
@@ -62,8 +64,9 @@ fun LibraryScreen(
     // L'indice delle traduzioni: null finché non è arrivato; se non si riesce a scaricarlo resta vuoto.
     var index by remember { mutableStateOf<TranslationIndex?>(null) }
     var isIndexMissing by remember { mutableStateOf(false) }
-    // Il gioco di cui si sta scegliendo la lingua.
+    // Il gioco di cui si sta scegliendo la lingua, e quello che si sta per togliere.
     var choosingLanguageFor by remember { mutableStateOf<String?>(null) }
+    var removing by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
         val file = withContext(Dispatchers.IO) { downloadFile(loadTranslationSource().indexUrl) }
@@ -101,21 +104,41 @@ fun LibraryScreen(
             GameCard(game, entry, text, palette) {
                 if (entry?.status == GameStatus.READY) onPlay(game.id) else importZip()
             }
-            if (entry != null && entry.status == GameStatus.READY) {
+            if (entry != null) {
+                val isReady = entry.status == GameStatus.READY
                 val packs = index?.let { found -> packsFor(found, listOf(entry.game)).map { it.second } }.orEmpty()
-                val languageName = entry.game.language
-                    ?.let { language -> packs.firstOrNull { it.language == language }?.languageName ?: language }
-                    ?: text.english
-                SimpleButton("${text.language}: $languageName", palette) {
-                    choosingLanguageFor = if (choosingLanguageFor == game.id) null else game.id
+                Spacer(Modifier.height(2.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (isReady) {
+                        val languageName = entry.game.language
+                            ?.let { language -> packs.firstOrNull { it.language == language }?.languageName ?: language }
+                            ?: text.english
+                        SimpleButton("${text.language}: $languageName", palette) {
+                            choosingLanguageFor = if (choosingLanguageFor == game.id) null else game.id
+                            removing = null
+                        }
+                    }
+                    SimpleButton(text.removeGame, palette) {
+                        removing = if (removing == game.id) null else game.id
+                        choosingLanguageFor = null
+                    }
                 }
-                if (choosingLanguageFor == game.id) {
+                if (isReady && choosingLanguageFor == game.id) {
                     LanguageChoice(
                         entry, packs, isLoading = index == null, isIndexMissing, library, text, palette,
                     ) { result ->
                         entries = library.list()
                         choosingLanguageFor = null
                         message = result
+                    }
+                }
+                if (removing == game.id) {
+                    ConfirmRemoveGame(game, text, palette, onCancel = { removing = null }) { alsoSaves ->
+                        library.remove(game.id)
+                        if (alsoSaves) saves.deleteGame(game.id)
+                        entries = library.list()
+                        removing = null
+                        message = "${text.gameRemoved}: ${game.title}"
                     }
                 }
             }
@@ -209,5 +232,25 @@ private fun LanguageChoice(
     if (note != null) {
         Spacer(Modifier.height(4.dp))
         BasicText(note, style = TextStyle(color = palette.text, fontSize = 13.sp))
+    }
+}
+
+// Togliere un gioco lo riporta a segnaposto. Non si può annullare, quindi serve una seconda scelta:
+// solo il gioco (i salvataggi restano per quando lo si reimporta) oppure anche salvataggi e mappa.
+@Composable
+private fun ConfirmRemoveGame(
+    game: SupportedGame,
+    text: UiText,
+    palette: Palette,
+    onCancel: () -> Unit,
+    onRemove: (alsoSaves: Boolean) -> Unit,
+) {
+    Spacer(Modifier.height(6.dp))
+    BasicText("${text.removeGameQuestion} ${game.title}?", style = TextStyle(color = palette.text))
+    Spacer(Modifier.height(6.dp))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SimpleButton(text.removeGameOnly, palette) { onRemove(false) }
+        SimpleButton(text.removeGameAndSaves, palette) { onRemove(true) }
+        SimpleButton(text.no, palette, onClick = onCancel)
     }
 }

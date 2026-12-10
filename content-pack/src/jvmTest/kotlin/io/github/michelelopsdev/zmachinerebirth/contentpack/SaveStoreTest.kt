@@ -53,4 +53,13 @@ class SaveStoreTest {
         assertNull(saves.load("zork1"))
         assertNull(saves.readAutosave("zork2"))
     }
+
+    @Test
+    fun `cancellare un gioco lascia i salvataggi degli altri`() {
+        saves.save("zork1", byteArrayOf(1))
+        saves.save("zork2", byteArrayOf(2))
+        saves.deleteGame("zork1")
+        assertNull(saves.load("zork1"))
+        assertEquals(listOf<Byte>(2), saves.load("zork2")?.toList())
+    }
 }

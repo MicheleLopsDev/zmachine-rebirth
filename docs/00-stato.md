@@ -69,7 +69,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Zork II e III: `objects_it.json`, `input_it.json` (con gli incantesimi in F) e guida; accenti dei fogli rivisti corretti; provati in console | [Zork II e Zork III](27-zork2-e-zork3.md#8-oggetti-comandi-e-guida) |
 | 2026-12-10 | Traduzione italiana di Zork I, II e III dentro l'app, nota MIT in Informazioni; versione 0.1.2-test installata sul Razr | [Traduzioni dentro l'app](29-traduzioni-nell-app.md) |
 | 2026-12-10 | Traduzioni tolte dall'app e trasformate in pacchetti zip separati: importazione dello zip, **Traduzioni disponibili** con download e controllo SHA-256, **Togli la traduzione**, `--pack` e `--index` nell'estrattore | [Pacchetti di traduzione](30-pacchetti-traduzione.md) |
-| 2026-12-10 | Libreria con i segnaposto dei tre giochi (tocco = importa lo zip) e **Lingua** per ogni gioco dai pacchetti su GitHub; download provato sul Razr con Zork II | [Libreria e lingue](31-libreria-e-lingue.md) |
+| 2026-12-10 | Libreria con i segnaposto dei tre giochi (tocco = importa lo zip) e **Lingua** per ogni gioco dai pacchetti su GitHub; **Togli il gioco** con conferma (tenendo o cancellando i salvataggi); download provato sul Razr con Zork II | [Libreria e lingue](31-libreria-e-lingue.md) |
 | 2026-12-10 | Impostazioni: "Cancella giochi e salvataggi", con conferma, per ripartire da zero (restano le impostazioni di lettura) | [Release](21-release.md) |
 | 2026-12-10 | Migliorie chiuse: la versione attuale è quella definitiva, escluse annulla, trascrizione leggera e più salvataggi; la versione PC resta da fare | [Migliorie](23-migliorie-per-il-giocatore.md) |
 

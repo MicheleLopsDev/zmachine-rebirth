@@ -89,7 +89,7 @@ fun App(
             overlay == Overlay.ABOUT -> AboutScreen(appVersion, fonts, palette, text, onBack = { overlay = Overlay.SETTINGS })
             // Tornando dalle impostazioni la partita si riprende dal salvataggio automatico, come riaprendo l'app.
             gameId == null || story == null -> LibraryScreen(
-                library, text, palette, pickFile,
+                library, saves, text, palette, pickFile,
                 onPlay = { openGame(it) },
                 onSettings = { overlay = Overlay.SETTINGS },
             )
