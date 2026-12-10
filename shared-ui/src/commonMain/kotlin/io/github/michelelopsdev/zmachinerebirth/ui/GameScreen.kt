@@ -30,6 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.keepScreenOn
@@ -268,7 +273,20 @@ fun GameScreen(
                         imeAction = ImeAction.Send,
                     ),
                     keyboardActions = KeyboardActions(onSend = { send() }),
-                    modifier = Modifier.weight(1f).focusRequester(focusRequester).border(1.dp, palette.border).padding(10.dp),
+                    // Con una tastiera vera (PC o tastiera collegata al telefono): Invio manda, le frecce ripescano i comandi.
+                    modifier = Modifier.weight(1f).focusRequester(focusRequester)
+                        .onPreviewKeyEvent { event ->
+                            if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                            val found = when (event.key) {
+                                Key.Enter, Key.NumPadEnter -> { send(); return@onPreviewKeyEvent true }
+                                Key.DirectionUp -> history.previous()
+                                Key.DirectionDown -> history.next()
+                                else -> return@onPreviewKeyEvent false
+                            }
+                            found?.let { field = TextFieldValue(it, TextRange(it.length)) }
+                            true
+                        }
+                        .border(1.dp, palette.border).padding(10.dp),
                 )
                 Spacer(Modifier.width(8.dp))
                 SimpleButton(text.previousCommand, palette) {

@@ -1,6 +1,6 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-// Interfaccia condivisa: oggi la usa solo l'app Android, domani anche la versione PC.
+// Interfaccia condivisa tra l'app Android e la versione PC.
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)

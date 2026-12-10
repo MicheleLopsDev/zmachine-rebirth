@@ -32,7 +32,7 @@ private enum class Overlay { NONE, SETTINGS, ABOUT }
 // La piattaforma passa la sua cartella privata, la versione dell'app e il modo di scegliere un file;
 // il resto è uguale su Android e PC. pickFile riceve la funzione da chiamare con il contenuto del file scelto.
 // onDarkThemeChanged dice alla piattaforma se il tema è scuro, per il colore delle barre di sistema;
-// playSound suona uno dei campanellini (su PC per ora non fa nulla).
+// playSound suona uno dei campanellini.
 @Composable
 fun App(
     privateFolder: String,

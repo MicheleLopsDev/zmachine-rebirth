@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** libreria con i segnaposto dei giochi e lingua per gioco, provata sul Razr
+**Fase attuale:** versione per PC (Windows) fatta, zip portabile pronto per itch.io
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -72,6 +72,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Libreria con i segnaposto dei tre giochi (tocco = importa lo zip) e **Lingua** per ogni gioco dai pacchetti su GitHub; **Togli il gioco** con conferma (tenendo o cancellando i salvataggi); download provato sul Razr con Zork II | [Libreria e lingue](31-libreria-e-lingue.md) |
 | 2026-12-10 | Impostazioni: "Cancella giochi e salvataggi", con conferma, per ripartire da zero (restano le impostazioni di lettura) | [Release](21-release.md) |
 | 2026-12-10 | Migliorie chiuse: la versione attuale è quella definitiva, escluse annulla, trascrizione leggera e più salvataggi; la versione PC resta da fare | [Migliorie](23-migliorie-per-il-giocatore.md) |
+| 2026-12-10 | Versione per PC: modulo `desktop` (Compose Desktop), zip portabile con Java incluso (`:desktop:packageZip`), Invio e frecce per i comandi, testi senza "tocca" | [Versione per PC](36-versione-pc.md) |
 
 ## In corso
 
@@ -85,7 +86,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 ## Prossimi passi
 
 1. Release 0.1.2-test e 0.1.3-test pubblicate il 10 dicembre 2026.
-2. Versione per PC (desktop), con lo stesso codice comune: da fare.
+2. Versione per PC: fatta (vedi [Versione per PC](36-versione-pc.md)). Restano la pagina itch.io e lo zip nella release GitHub, con la conferma del maintainer.
 3. Accordi rimasti, nomi colorati e lingua: fatti, vedi [Accordo con l'oggetto del comando](35-accordo-oggetto-del-comando.md). Pacchetti v3 e release 0.1.3-test pubblicati.
 4. Accordo degli aggettivi ("è chiuso/chiusa") e scelta rapida degli oggetti: fatti, vedi [Accordo e scelta degli oggetti](32-accordo-e-scelta-oggetti.md). Pacchetti di traduzione v2 pubblicati; "Preso/Presa" fatto con il doc 35.
 5. Suoni "campanellino" per il comando e per la risposta: fatti, vedi [Suono dei comandi](33-suono-dei-comandi.md).

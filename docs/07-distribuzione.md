@@ -25,7 +25,7 @@ Z-Machine Rebirth si distribuisce **gratis**: l'APK Android sul Google Play Stor
 ## 3. itch.io
 
 - Pagina gratuita con build per Windows, macOS e Linux.
-- La versione PC si impacchetta con il runtime Java incluso, così l'utente non deve installare nulla. Lo strumento di impacchettamento si sceglie alla fase della versione desktop.
+- La versione PC si impacchetta con il runtime Java incluso, così l'utente non deve installare nulla: zip portabile fatto con `jpackage` (vedi [Versione per PC](36-versione-pc.md)).
 - Stesse regole su nome e file di gioco del Play Store.
 
 ## 4. GPLv3 e store

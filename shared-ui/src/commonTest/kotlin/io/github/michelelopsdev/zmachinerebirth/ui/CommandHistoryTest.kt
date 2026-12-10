@@ -35,4 +35,15 @@ class CommandHistoryTest {
         assertEquals("guarda", history.previous())
         assertEquals("guarda", history.previous())
     }
+
+    @Test
+    fun `con next si torna avanti fino al campo vuoto`() {
+        val history = CommandHistory(listOf("nord", "sud"))
+        assertNull(history.next())
+        history.previous()
+        history.previous()
+        assertEquals("sud", history.next())
+        assertEquals("", history.next())
+        assertNull(history.next())
+    }
 }
