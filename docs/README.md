@@ -40,6 +40,7 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 34. [Scrittura animata](34-scrittura-animata.md): il testo che compare a poco a poco con le stelline mentre scrive.
 35. [Accordo con l'oggetto del comando](35-accordo-oggetto-del-comando.md): "È già aperta", "Presa", nomi colorati e lingua senza perdere la traduzione.
 36. [Versione per PC](36-versione-pc.md): il modulo `desktop` con Compose Desktop e lo zip portabile per itch.io.
+37. [Pagina su itch.io](37-pagina-itch.md): testi, campi e immagini pronti da incollare.
 
 ## Flusso di lavoro
 

@@ -77,5 +77,5 @@ In entrambi i casi il programma non è firmato: Windows può mostrare "Windows h
 ### Da fare dopo
 
 - Zip nella release GitHub 0.1.4-test, fatto su richiesta del maintainer.
-- Pagina itch.io (gratuita): solo con la conferma del maintainer.
+- Pagina itch.io (gratuita): testi e immagini in [Pagina su itch.io](37-pagina-itch.md).
 - macOS e Linux con GitHub Actions, se servono.

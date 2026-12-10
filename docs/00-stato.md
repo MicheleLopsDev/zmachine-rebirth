@@ -86,7 +86,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 ## Prossimi passi
 
 1. Release 0.1.2-test e 0.1.3-test pubblicate il 10 dicembre 2026.
-2. Versione per PC: fatta (vedi [Versione per PC](36-versione-pc.md)). Zip pubblicato nella release 0.1.4-test su GitHub; resta la pagina itch.io, con la conferma del maintainer.
+2. Versione per PC: fatta (vedi [Versione per PC](36-versione-pc.md)). Zip pubblicato nella release 0.1.4-test su GitHub. Pagina itch.io pronta da incollare (vedi [Pagina su itch.io](37-pagina-itch.md)): la crea il maintainer con il suo account.
 3. Accordi rimasti, nomi colorati e lingua: fatti, vedi [Accordo con l'oggetto del comando](35-accordo-oggetto-del-comando.md). Pacchetti v3 e release 0.1.3-test pubblicati.
 4. Accordo degli aggettivi ("è chiuso/chiusa") e scelta rapida degli oggetti: fatti, vedi [Accordo e scelta degli oggetti](32-accordo-e-scelta-oggetti.md). Pacchetti di traduzione v2 pubblicati; "Preso/Presa" fatto con il doc 35.
 5. Suoni "campanellino" per il comando e per la risposta: fatti, vedi [Suono dei comandi](33-suono-dei-comandi.md).
