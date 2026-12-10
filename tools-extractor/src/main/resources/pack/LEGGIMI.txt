@@ -10,9 +10,11 @@ Vale solo per la release {release}, serial {serial} del gioco: l'app la
 rifiuta per qualsiasi altra versione.
 
 Come si installa
-1. Importa nell'app lo zip originale del gioco.
-2. Tocca "Importa una traduzione" e scegli questo zip, senza estrarlo.
-3. Per tornare all'inglese, tocca "Togli la traduzione" sotto il gioco.
+1. Nella libreria tocca il gioco e scegli il suo zip originale.
+2. Sotto il gioco tocca "Lingua" e scegli la lingua: l'app scarica
+   questo pacchetto da sola. In alternativa tocca "Importa una
+   traduzione" e scegli questo zip, senza estrarlo.
+3. Per tornare all'inglese, in "Lingua" scegli "Inglese (originale)".
 
 Richieste di rimozione
 Se sei titolare di diritti sul gioco e vuoi che questa traduzione venga
