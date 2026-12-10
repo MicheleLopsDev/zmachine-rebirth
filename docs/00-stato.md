@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** versione 0.1.2-test con Zork I, II e III in italiano dentro l'app, installata sul telefono e da provare
+**Fase attuale:** traduzioni da spostare in pacchetti zip separati (analisi fatta, attese le scelte)
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -82,7 +82,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Prova della 0.1.2-test sul telefono (basta importare gli zip, la traduzione è già dentro), poi pubblicazione della versione su GitHub.
+1. Traduzioni in pacchetti zip separati invece che nell'APK: analisi in [Pacchetti di traduzione](30-pacchetti-traduzione.md), attese le scelte del maintainer. Niente release 0.1.2-test con traduzioni incluse.
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
