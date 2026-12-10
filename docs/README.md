@@ -25,6 +25,8 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 19. [Sessione 7: foglio di traduzione](19-foglio-di-traduzione.md): CSV per Google Fogli con contesto, bozza automatica e rilettura in `strings_<lingua>.json`.
 20. [Sessione 8: il gioco tradotto](20-gioco-tradotto.md): testi per indirizzo nell'interprete, articoli accordati al genere, comandi in italiano, importazione della traduzione nell'app.
 21. [Versioni di prova](21-release.md): APK di prova su GitHub, installazione, cosa serve per giocare, elenco delle versioni.
+22. [Tema e caratteri](22-tema-e-caratteri.md): tema chiaro, scuro o di sistema; carattere, dimensione, grassetto, interlinea e colore del testo; caratteri OFL.
+23. [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md): piccole comodità per giocare sul telefono, con pro e contro, da scegliere.
 
 ## Flusso di lavoro
 

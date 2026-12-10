@@ -1,7 +1,7 @@
 # Stato del progetto
 
-**Ultimo aggiornamento:** 9 dicembre 2026
-**Fase attuale:** sessione 8 implementata: Zork I in italiano nell'interprete (testi, articoli, comandi); guida `aiuto`/`help` e versioni di prova 0.1.0-test e 0.1.1-test su GitHub
+**Ultimo aggiornamento:** 10 dicembre 2026
+**Fase attuale:** analisi di tema, caratteri e migliorie per il giocatore (fase 9), in attesa delle scelte del maintainer; Zork I in italiano gira sul telefono (versione di prova 0.1.1-test)
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -53,6 +53,9 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-09 | Prima versione di prova 0.1.0-test pubblicata su GitHub come pre-release (APK di debug) | [Versioni di prova](21-release.md) |
 | 2026-12-09 | Guida anche in inglese (help_en.json): "help" senza traduzione, "aiuto" o "help" in italiano; 81 test | [Il gioco tradotto](20-gioco-tradotto.md#6-la-guida-aiuto) |
 | 2026-12-09 | Versione di prova 0.1.1-test pubblicata su GitHub (guida anche in inglese) | [Versioni di prova](21-release.md) |
+| 2026-12-10 | Zork I in italiano verificato sul telefono del maintainer | [Il gioco tradotto](20-gioco-tradotto.md) |
+| 2026-12-10 | Analisi di tema (chiaro, scuro, sistema) e caratteri (OFL, licenze verificate), con lista di classi e risorse | [Tema e caratteri](22-tema-e-caratteri.md) |
+| 2026-12-10 | Elenco di migliorie per il giocatore con pro e contro | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md) |
 
 ## In corso
 
@@ -60,21 +63,24 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | --- | --- | --- |
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
 | Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
-| Prova di Zork I in italiano sul telefono | Maintainer | Vedi [Il gioco tradotto](20-gioco-tradotto.md#5-nellapp) |
+| Scelte su tema, caratteri e migliorie, e quali classi scrivere | Maintainer | Vedi [Tema e caratteri](22-tema-e-caratteri.md#7-domande-aperte) e [Migliorie](23-migliorie-per-il-giocatore.md#2-proposta) |
 
 ## Prossimi passi
 
-1. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
-2. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I.
-3. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa").
-4. Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.
-5. Estrattore completo: mappa e grammatica.
-6. Interfaccia più curata (fase 9): più spazi di salvataggio, tema, dimensione del testo.
+1. Tema, caratteri e migliorie scelte dal maintainer (vedi [Tema e caratteri](22-tema-e-caratteri.md) e [Migliorie](23-migliorie-per-il-giocatore.md)).
+2. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
+3. Scelta della lingua dalle impostazioni, anche per giocare in inglese con la traduzione installata.
+4. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I, e convertirle.
+5. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
+6. Estrattore completo: mappa e grammatica.
+7. Più spazi di salvataggio (fase 9).
 
 ## Decisioni aperte
 
 L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.md#aperte). Le più urgenti:
 
+- come includere i caratteri, quali caratteri, tavolozza o colore libero (vedi [Tema e caratteri](22-tema-e-caratteri.md#7-domande-aperte));
+- quali migliorie per il giocatore fare subito (vedi [Migliorie](23-migliorie-per-il-giocatore.md#2-proposta));
 - quale release di Zork II e III supportare;
 - dove gira l'estrattore (desktop o anche nell'app);
 - lingua del README (italiano, inglese o entrambi);
@@ -93,7 +99,7 @@ L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.m
 | 6 | Esportazione e strumento desktop | In corso (`strings_en.json` fatto) |
 | 7 | Analisi delle risorse (nessun codice) | Da iniziare |
 | 8 | Esecuzione istruzioni, turno, undo, salvataggi | In corso (istruzioni e salvataggi fatti, manca undo) |
-| 9 | Interfaccia | In corso (prima versione semplice su Android) |
+| 9 | Interfaccia | In corso (prima versione semplice su Android; analisi di tema, caratteri e migliorie fatta) |
 | 10 | Traduzione multilingua | Da iniziare |
 | 11 | Illustrazioni e audio | Da iniziare |
 | 12 | Pubblicazione (Play Store, itch.io) | Da iniziare |
