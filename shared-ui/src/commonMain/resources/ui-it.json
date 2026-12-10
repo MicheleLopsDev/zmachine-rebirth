@@ -35,5 +35,7 @@
   "preview": "Anteprima",
   "previewText": "Ovest della casa\nSei in un campo aperto, a ovest di una casa bianca con la porta d'ingresso sbarrata.\nQui c'è una piccola cassetta delle lettere.\n\n>apri la cassetta\nAprendo la cassetta delle lettere scopri un volantino.\n\n>",
   "previousCommand": "↑",
-  "about": "Informazioni"
+  "about": "Informazioni",
+  "openQuickCommands": "+",
+  "closeQuickCommands": "×"
 }

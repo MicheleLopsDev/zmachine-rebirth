@@ -91,8 +91,9 @@ fun App(
                 val translation = remember { library.readTranslation(gameId, LANGUAGE)?.let { loadTranslation(it) } }
                 // Senza traduzione si gioca in inglese, quindi anche la guida è in inglese.
                 val help = remember { loadGameHelp(gameId, translation?.language ?: "en") }
+                val quickCommands = remember { loadQuickCommands(translation?.language ?: "en") }
                 GameScreen(
-                    gameId, story, translation, help, saves, text, settings, palette,
+                    gameId, story, translation, help, quickCommands, saves, text, settings, palette,
                     onBack = { openGame(null) },
                     onSettings = { overlay = Overlay.SETTINGS },
                 )

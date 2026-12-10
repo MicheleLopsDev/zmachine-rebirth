@@ -1,5 +1,6 @@
 package io.github.michelelopsdev.zmachinerebirth.ui
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
@@ -35,12 +37,20 @@ fun LibraryScreen(
     var message by remember { mutableStateOf("") }
 
     Column(modifier = Modifier.padding(16.dp)) {
-        BasicText(text.appTitle, style = TextStyle(color = palette.text, fontSize = 24.sp))
+        // Il titolo usa un carattere da terminale, come i computer su cui si giocava Zork.
+        val titleStyle = TextStyle(
+            color = palette.text,
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = gameFontFamily("ibm-plex-mono"),
+        )
+        BasicText(text.appTitle, style = titleStyle)
         Spacer(Modifier.height(16.dp))
 
         if (entries.isEmpty()) {
             BasicText(text.libraryEmpty, style = uiStyle)
         }
+        // Ogni gioco è in una cornice con il bordo del colore dei comandi, così si vede che si può toccare.
         for (entry in entries) {
             val isReady = entry.status == GameStatus.READY
             val label = if (isReady) entry.game.title else "${entry.game.title} (${text.needsReimport})"
@@ -48,9 +58,11 @@ fun LibraryScreen(
                 text = label,
                 style = TextStyle(color = palette.text, fontSize = 18.sp),
                 modifier = Modifier
+                    .padding(vertical = 6.dp)
                     .fillMaxWidth()
+                    .border(1.dp, if (isReady) palette.command else palette.border)
                     .clickable(enabled = isReady) { onPlay(entry.game.id) }
-                    .padding(vertical = 12.dp),
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
             )
         }
 

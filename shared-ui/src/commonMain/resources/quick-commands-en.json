@@ -1,0 +1,37 @@
+{
+  "directions": [
+    { "label": "↖ NW", "text": "northwest" },
+    { "label": "↑ N", "text": "north" },
+    { "label": "↗ NE", "text": "northeast" },
+    { "label": "← W", "text": "west" },
+    { "label": "Look", "text": "look" },
+    { "label": "→ E", "text": "east" },
+    { "label": "↙ SW", "text": "southwest" },
+    { "label": "↓ S", "text": "south" },
+    { "label": "↘ SE", "text": "southeast" }
+  ],
+  "vertical": [
+    { "label": "⇑ Up", "text": "up" },
+    { "label": "⇓ Down", "text": "down" },
+    { "label": "In", "text": "in" },
+    { "label": "Out", "text": "out" }
+  ],
+  "commands": [
+    { "label": "Inventory", "text": "inventory" },
+    { "label": "Wait", "text": "wait" },
+    { "label": "Again", "text": "again" },
+    { "label": "Score", "text": "score" },
+    { "label": "Examine…", "text": "examine ", "needsObject": true },
+    { "label": "Take…", "text": "take ", "needsObject": true },
+    { "label": "Drop…", "text": "drop ", "needsObject": true },
+    { "label": "Open…", "text": "open ", "needsObject": true },
+    { "label": "Close…", "text": "close ", "needsObject": true },
+    { "label": "Read…", "text": "read ", "needsObject": true },
+    { "label": "Light…", "text": "light ", "needsObject": true },
+    { "label": "Turn off…", "text": "turn off ", "needsObject": true },
+    { "label": "Attack…", "text": "attack ", "needsObject": true },
+    { "label": "Save", "text": "save" },
+    { "label": "Restore", "text": "restore" },
+    { "label": "Help", "text": "help" }
+  ]
+}

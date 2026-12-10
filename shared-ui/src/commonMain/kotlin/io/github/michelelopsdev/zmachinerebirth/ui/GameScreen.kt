@@ -23,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.text.SpanStyle
@@ -46,6 +48,7 @@ fun GameScreen(
     story: ByteArray,
     translation: Translation?,
     help: GameHelp?,
+    quickCommands: QuickCommands,
     saves: SaveStore,
     text: UiText,
     settings: ReadingSettings,
@@ -66,14 +69,15 @@ fun GameScreen(
     var finished by remember { mutableStateOf(false) }
     // TextFieldValue e non String: con "↑" il cursore va in fondo al comando ritrovato.
     var field by remember { mutableStateOf(TextFieldValue("")) }
+    var showQuickCommands by remember { mutableStateOf(false) }
+    val focusRequester = remember { FocusRequester() }
     val scrollState = rememberScrollState()
     val gameStyle = gameTextStyle(settings, palette)
     val commandStyle = SpanStyle(color = palette.command, fontWeight = FontWeight.Bold)
     val shownTranscript = remember(transcript, commandStyle) { highlightCommands(transcript, commandStyle) }
 
-    fun send() {
+    fun send(command: String = field.text) {
         if (finished) return
-        val command = field.text
         field = TextFieldValue("")
         history.add(command)
         // La guida la mostra l'app: il gioco non vede il comando e non conta una mossa.
@@ -97,6 +101,17 @@ fun GameScreen(
             // Un errore dell'interprete non deve chiudere l'app: si mostra e si può tornare alla libreria.
             finished = true
             transcript += "\n[${text.engineError}: ${exception.message}]"
+        }
+    }
+
+    // Un pulsante del pannello "+" fa come chi scrive: il comando completo parte subito,
+    // quello senza oggetto resta nel campo con la tastiera aperta.
+    fun useQuickCommand(quickCommand: QuickCommand) {
+        if (quickCommand.needsObject) {
+            field = TextFieldValue(quickCommand.text, TextRange(quickCommand.text.length))
+            focusRequester.requestFocus()
+        } else {
+            send(quickCommand.text)
         }
     }
 
@@ -131,7 +146,14 @@ fun GameScreen(
                 onBack()
             }
         } else {
+            if (showQuickCommands) {
+                QuickCommandsPanel(quickCommands, palette, onCommand = { useQuickCommand(it) })
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
+                SimpleButton(if (showQuickCommands) text.closeQuickCommands else text.openQuickCommands, palette) {
+                    showQuickCommands = !showQuickCommands
+                }
+                Spacer(Modifier.width(8.dp))
                 // Niente correzione automatica né maiuscola iniziale: la tastiera non deve cambiare i comandi.
                 BasicTextField(
                     value = field,
@@ -145,7 +167,7 @@ fun GameScreen(
                         imeAction = ImeAction.Send,
                     ),
                     keyboardActions = KeyboardActions(onSend = { send() }),
-                    modifier = Modifier.weight(1f).border(1.dp, palette.border).padding(10.dp),
+                    modifier = Modifier.weight(1f).focusRequester(focusRequester).border(1.dp, palette.border).padding(10.dp),
                 )
                 Spacer(Modifier.width(8.dp))
                 SimpleButton(text.previousCommand, palette) {

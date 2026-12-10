@@ -1,0 +1,37 @@
+{
+  "directions": [
+    { "label": "↖ NO", "text": "nordovest" },
+    { "label": "↑ N", "text": "nord" },
+    { "label": "↗ NE", "text": "nordest" },
+    { "label": "← O", "text": "ovest" },
+    { "label": "Guarda", "text": "guarda" },
+    { "label": "→ E", "text": "est" },
+    { "label": "↙ SO", "text": "sudovest" },
+    { "label": "↓ S", "text": "sud" },
+    { "label": "↘ SE", "text": "sudest" }
+  ],
+  "vertical": [
+    { "label": "⇑ Su", "text": "su" },
+    { "label": "⇓ Giù", "text": "giu" },
+    { "label": "Entra", "text": "entra" },
+    { "label": "Esci", "text": "esci" }
+  ],
+  "commands": [
+    { "label": "Inventario", "text": "inventario" },
+    { "label": "Aspetta", "text": "aspetta" },
+    { "label": "Ancora", "text": "ancora" },
+    { "label": "Punteggio", "text": "punteggio" },
+    { "label": "Esamina…", "text": "esamina ", "needsObject": true },
+    { "label": "Prendi…", "text": "prendi ", "needsObject": true },
+    { "label": "Lascia…", "text": "lascia ", "needsObject": true },
+    { "label": "Apri…", "text": "apri ", "needsObject": true },
+    { "label": "Chiudi…", "text": "chiudi ", "needsObject": true },
+    { "label": "Leggi…", "text": "leggi ", "needsObject": true },
+    { "label": "Accendi…", "text": "accendi ", "needsObject": true },
+    { "label": "Spegni…", "text": "spegni ", "needsObject": true },
+    { "label": "Attacca…", "text": "attacca ", "needsObject": true },
+    { "label": "Salva", "text": "salva" },
+    { "label": "Carica", "text": "carica" },
+    { "label": "Aiuto", "text": "aiuto" }
+  ]
+}

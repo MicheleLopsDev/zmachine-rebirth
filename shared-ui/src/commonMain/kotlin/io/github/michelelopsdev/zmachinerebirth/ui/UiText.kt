@@ -45,6 +45,8 @@ data class UiText(
     val previewText: String,
     val previousCommand: String,
     val about: String,
+    val openQuickCommands: String,
+    val closeQuickCommands: String,
 ) {
     fun rejectMessage(reason: RejectReason): String = when (reason) {
         RejectReason.UNKNOWN_ARCHIVE -> unknownArchive

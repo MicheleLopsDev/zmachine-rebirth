@@ -31,7 +31,7 @@ Il maintainer sceglie quali fare. Per ognuna: cosa fa, pro, contro, lavoro.
 
 ### Scelta del maintainer
 
-Il 10 dicembre 2026 il maintainer ha accettato la proposta ("sì, mi piace"). Fatte: 1, 2, 3, 4, 5 e 6. Restano per dopo 7, 8, 9 e 10.
+Il 10 dicembre 2026 il maintainer ha accettato la proposta ("sì, mi piace"). Fatte: 1, 2, 3, 4, 5 e 6. La 7 è stata fatta subito dopo, come pannello che si apre con "+": vedi [Comandi rapidi](24-comandi-rapidi.md). Restano per dopo 8, 9 e 10.
 
 Dettagli dell'implementazione:
 

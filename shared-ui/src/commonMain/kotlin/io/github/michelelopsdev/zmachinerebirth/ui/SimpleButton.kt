@@ -2,6 +2,7 @@ package io.github.michelelopsdev.zmachinerebirth.ui
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -18,6 +19,7 @@ fun SimpleButton(
     modifier: Modifier = Modifier,
     selected: Boolean = false,
     style: TextStyle = TextStyle(color = palette.text),
+    padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
     onClick: () -> Unit,
 ) {
     val border = if (selected) palette.text else palette.border
@@ -27,6 +29,6 @@ fun SimpleButton(
         modifier = modifier
             .border(if (selected) 3.dp else 1.dp, border)
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(padding),
     )
 }

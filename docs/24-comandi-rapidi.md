@@ -1,6 +1,6 @@
 # Comandi rapidi
 
-*Analisi, prima del codice. Scritta il 10 dicembre 2026 su richiesta del maintainer: "un'icona + direttamente nella barra di scrittura che, cliccata, propone i comandi base più comuni come le direzioni, l'inventario ecc.; alle direzioni, dove al sud corrisponde S nella maniera classica, associare i caratteri delle frecce. Il bottone è solo un acceleratore grafico: invia comunque testo al prompt".*
+*Analisi scritta e implementata il 10 dicembre 2026 su richiesta del maintainer: "un'icona + direttamente nella barra di scrittura che, cliccata, propone i comandi base più comuni come le direzioni, l'inventario ecc.; alle direzioni, dove al sud corrisponde S nella maniera classica, associare i caratteri delle frecce. Il bottone è solo un acceleratore grafico: invia comunque testo al prompt".*
 
 È la miglioria 7 di [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md), nella forma chiesta dal maintainer: non una riga fissa sopra la tastiera, ma un pannello che si apre con un pulsante "+" accanto al campo del comando.
 
@@ -64,7 +64,9 @@ Non tutti i caratteri scelti per il testo hanno le frecce. Controllato con fontT
 
 Per questo i pulsanti del pannello usano il carattere dell'interfaccia (quello di sistema, che ha tutte le frecce), come gli altri pulsanti, e non il carattere del gioco. Così le frecce si vedono sempre uguali.
 
-## 2. Scelte da fare
+## 2. Scelte
+
+Il maintainer non ha indicato preferenze sulle prime due righe: si sono seguite le raccomandazioni (B e pannello aperto fino a ×), facili da cambiare. Le classi le ha scritte tutte l'assistente.
 
 | Domanda | Opzioni | Raccomandazione |
 | --- | --- | --- |
@@ -115,7 +117,22 @@ Per questo i pulsanti del pannello usano il carattere dell'interfaccia (quello d
 
 `QuickCommands.kt` e il test sono Kotlin puro: adatti da scrivere per esercitarsi.
 
-## 5. Effetti sul resto
+## 5. Implementazione
+
+- Il pulsante "+" è il primo della barra: "+", campo del comando, "↑", "Invia".
+- Un comando da completare mette il testo nel campo con il cursore in fondo e apre la tastiera (`FocusRequester`).
+- Un comando completo passa per la stessa funzione `send` del pulsante Invia: compare nella partita con il ">" ed entra nella storia di "↑".
+- Una lingua senza il suo file usa `quick-commands-en.json`.
+- `QuickCommandsTest` controlla che ogni parola dei pulsanti italiani sia in `input_it.json`, e che solo i comandi da completare finiscano con uno spazio.
+
+### Ritocchi alla libreria
+
+Chiesti dal maintainer insieme ai comandi rapidi:
+
+- ogni gioco della libreria sta in una cornice sottile con il bordo del colore dei comandi (ruggine sul tema chiaro, azzurro sullo scuro); un gioco da reimportare ha il bordo grigio;
+- il titolo "Z-Machine Rebirth" è in IBM Plex Mono grassetto: tra i cinque caratteri è quello che ricorda di più i terminali e i PC IBM su cui si giocava Zork.
+
+## 6. Effetti sul resto
 
 - Motore, traduzione e salvataggi non cambiano.
 - Il campo del comando si accorcia di un pulsante: sul Razr in verticale c'è spazio per "+", campo, "↑" e "Invia".

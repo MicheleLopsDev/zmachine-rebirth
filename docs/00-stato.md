@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** tema chiaro, scuro o di sistema, cinque caratteri OFL e prime migliorie per il giocatore implementati (fase 9), da provare sul telefono
+**Fase attuale:** tema, caratteri OFL, prime migliorie e comandi rapidi implementati (fase 9), da provare sul telefono
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -59,6 +59,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Tema e caratteri implementati: schermata Impostazioni con anteprima, cinque caratteri OFL, tavolozze controllate dal test del contrasto WCAG | [Tema e caratteri](22-tema-e-caratteri.md#8-implementazione) |
 | 2026-12-10 | Analisi dei comandi rapidi: pulsante + con direzioni a frecce e comandi comuni | [Comandi rapidi](24-comandi-rapidi.md) |
 | 2026-12-10 | Migliorie 1-6: tastiera senza correzione, comandi evidenziati, schermo acceso, comandi precedenti, testo selezionabile, schermata Informazioni; 100 test | [Migliorie per il giocatore](23-migliorie-per-il-giocatore.md#scelta-del-maintainer) |
+| 2026-12-10 | Comandi rapidi (pulsante + con rosa dei venti e comandi comuni), cornice dei giochi nella libreria, titolo in IBM Plex Mono grassetto; 105 test | [Comandi rapidi](24-comandi-rapidi.md#5-implementazione) |
 
 ## In corso
 
@@ -67,7 +68,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | Revisione della documentazione | Maintainer | Lettura e commenti sui documenti in `docs/` |
 | Prova sul telefono e revisione delle sessioni 1-5 | Maintainer | Vedi [Sessione 5](17-sessione-5-salvataggi.md#4-come-provarla) |
 | Prova di tema, caratteri e migliorie sul telefono | Maintainer | Installata sul Razr il 10 dicembre; vedi [Tema e caratteri](22-tema-e-caratteri.md#come-provarla) |
-| Scelte sui comandi rapidi (pulsante +) | Maintainer | Vedi [Comandi rapidi](24-comandi-rapidi.md#2-scelte-da-fare) |
+| Prova dei comandi rapidi sul telefono | Maintainer | Vedi [Comandi rapidi](24-comandi-rapidi.md) |
 
 ## Prossimi passi
 
@@ -77,13 +78,13 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 4. Fissare la release supportata di Zork II e Zork III, come fatto per Zork I, e convertirle.
 5. Chiudere le scelte aperte del tool di estrazione (vedi [Decisioni](01-decisioni.md)).
 6. Estrattore completo: mappa e grammatica.
-7. Più spazi di salvataggio, comandi rapidi e annulla (fase 9 e modalità migliorata).
+7. Più spazi di salvataggio e annulla (fase 9 e modalità migliorata).
 
 ## Decisioni aperte
 
 L'elenco completo con opzioni e raccomandazioni è in [Decisioni](01-decisioni.md#aperte). Le più urgenti:
 
-- quando fare le migliorie rimaste (comandi rapidi, annulla, trascrizione più leggera, più salvataggi: vedi [Migliorie](23-migliorie-per-il-giocatore.md#2-proposta));
+- quando fare le migliorie rimaste (annulla, trascrizione più leggera, più salvataggi: vedi [Migliorie](23-migliorie-per-il-giocatore.md#2-proposta));
 - quale release di Zork II e III supportare;
 - dove gira l'estrattore (desktop o anche nell'app);
 - lingua del README (italiano, inglese o entrambi);
