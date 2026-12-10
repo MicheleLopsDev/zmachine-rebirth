@@ -18,7 +18,21 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import io.github.michelelopsdev.zmachinerebirth.contentpack.AvailablePack
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
+import io.github.michelelopsdev.zmachinerebirth.contentpack.InstalledGame
+import io.github.michelelopsdev.zmachinerebirth.contentpack.StringCatalog
+import io.github.michelelopsdev.zmachinerebirth.contentpack.downloadFile
+import io.github.michelelopsdev.zmachinerebirth.contentpack.installDownloadedPack
+import io.github.michelelopsdev.zmachinerebirth.contentpack.loadTranslationSource
+import io.github.michelelopsdev.zmachinerebirth.contentpack.packsFor
+import io.github.michelelopsdev.zmachinerebirth.contentpack.parseTranslationIndex
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameStatus
 import io.github.michelelopsdev.zmachinerebirth.contentpack.ImportResult
 import io.github.michelelopsdev.zmachinerebirth.contentpack.importGame
@@ -36,6 +50,7 @@ fun LibraryScreen(
     val uiStyle = TextStyle(color = palette.text)
     var entries by remember { mutableStateOf(library.list()) }
     var message by remember { mutableStateOf("") }
+    var isShowingPacks by remember { mutableStateOf(false) }
     // Si ricalcola dopo ogni importazione o rimozione, come entries.
     var translatedIds by remember { mutableStateOf(entries.map { it.game.id }.filter { library.hasTranslation(it, language) }) }
 
@@ -104,6 +119,14 @@ fun LibraryScreen(
                 message = if (catalog != null) "${text.translationDone}: ${catalog.language}" else text.translationRejected
             }
         }
+        Spacer(Modifier.height(8.dp))
+        SimpleButton(text.availableTranslations, palette) { isShowingPacks = !isShowingPacks }
+        if (isShowingPacks) {
+            AvailablePacks(library, text, palette) { catalog, title ->
+                refresh()
+                message = if (catalog != null) "${text.translationDone}: $title" else text.downloadFailed
+            }
+        }
         Spacer(Modifier.height(4.dp))
         BasicText(text.translationsWhere, style = TextStyle(color = palette.text, fontSize = 13.sp))
         Spacer(Modifier.height(8.dp))
@@ -112,3 +135,50 @@ fun LibraryScreen(
         BasicText(message, style = uiStyle)
     }
 }
+
+// Le traduzioni pubblicate per i giochi installati, lette dall'indice del repository delle traduzioni.
+// Rete e scaricamento girano fuori dal thread dell'interfaccia (Dispatchers.IO).
+@Composable
+private fun AvailablePacks(
+    library: GameLibrary,
+    text: UiText,
+    palette: Palette,
+    onInstalled: (catalog: StringCatalog?, title: String) -> Unit,
+) {
+    val uiStyle = TextStyle(color = palette.text)
+    val scope = rememberCoroutineScope()
+    // null mentre si scarica l'indice.
+    var packs by remember { mutableStateOf<List<Pair<InstalledGame, AvailablePack>>?>(null) }
+    var isIndexMissing by remember { mutableStateOf(false) }
+    var downloading by remember { mutableStateOf<AvailablePack?>(null) }
+
+    LaunchedEffect(Unit) {
+        val index = withContext(Dispatchers.IO) { downloadFile(loadTranslationSource().indexUrl) }
+        isIndexMissing = index == null
+        packs = index?.let { packsFor(parseTranslationIndex(it.decodeToString()), library.list().map { entry -> entry.game }) }.orEmpty()
+    }
+
+    Spacer(Modifier.height(8.dp))
+    val found = packs
+    when {
+        found == null -> BasicText(text.loadingTranslations, style = uiStyle)
+        isIndexMissing -> BasicText(text.downloadFailed, style = uiStyle)
+        found.isEmpty() -> BasicText(text.noTranslations, style = uiStyle)
+    }
+    for ((game, pack) in found.orEmpty()) {
+        val label = "${game.title} — ${pack.languageName} (v${pack.version})"
+        SimpleButton(if (downloading == pack) "${text.downloading} $label" else label, palette) {
+            if (downloading != null) return@SimpleButton
+            downloading = pack
+            scope.launch {
+                val catalog = withContext(Dispatchers.IO) {
+                    downloadFile(pack.url)?.let { library.installDownloadedPack(pack, it) }
+                }
+                downloading = null
+                onInstalled(catalog, label)
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+    }
+}
+

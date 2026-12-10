@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** traduzioni da spostare in pacchetti zip separati (analisi fatta, attese le scelte)
+**Fase attuale:** traduzioni come pacchetti scaricabili dall'app; repository delle traduzioni pronto in locale, da pubblicare
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -68,6 +68,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Zork II e III: bozza del maintainer rivista con il contesto, `strings_it.json` per i due giochi; l'estrattore ora trova anche i testi subito dopo il codice (4 in Zork II, 34 in Zork III) | [Zork II e Zork III](27-zork2-e-zork3.md#7-revisione-e-testi-recuperati) |
 | 2026-12-10 | Zork II e III: `objects_it.json`, `input_it.json` (con gli incantesimi in F) e guida; accenti dei fogli rivisti corretti; provati in console | [Zork II e Zork III](27-zork2-e-zork3.md#8-oggetti-comandi-e-guida) |
 | 2026-12-10 | Traduzione italiana di Zork I, II e III dentro l'app, nota MIT in Informazioni; versione 0.1.2-test installata sul Razr | [Traduzioni dentro l'app](29-traduzioni-nell-app.md) |
+| 2026-12-10 | Traduzioni tolte dall'app e trasformate in pacchetti zip separati: importazione dello zip, **Traduzioni disponibili** con download e controllo SHA-256, **Togli la traduzione**, `--pack` e `--index` nell'estrattore | [Pacchetti di traduzione](30-pacchetti-traduzione.md) |
 | 2026-12-10 | Impostazioni: "Cancella giochi e salvataggi", con conferma, per ripartire da zero (restano le impostazioni di lettura) | [Release](21-release.md) |
 | 2026-12-10 | Migliorie chiuse: la versione attuale è quella definitiva, escluse annulla, trascrizione leggera e più salvataggi; la versione PC resta da fare | [Migliorie](23-migliorie-per-il-giocatore.md) |
 
@@ -82,7 +83,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Traduzioni in pacchetti zip separati invece che nell'APK: analisi in [Pacchetti di traduzione](30-pacchetti-traduzione.md), attese le scelte del maintainer. Niente release 0.1.2-test con traduzioni incluse.
+1. Pubblicare il repository `zmachine-rebirth-translations` con i tre pacchetti (serve l'email per le richieste di rimozione), poi provare sul telefono il download delle traduzioni e fare la release 0.1.2-test.
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.

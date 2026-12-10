@@ -1,6 +1,6 @@
 # Pacchetti di traduzione
 
-**Stato:** analisi, in attesa delle scelte del maintainer (10 dicembre 2026).
+**Stato:** scelte fatte e codice scritto il 10 dicembre 2026; il repository delle traduzioni è pronto in locale, da creare su GitHub.
 
 Il 10 dicembre 2026 il maintainer ha cambiato la decisione presa poche ore prima ([Traduzioni dentro l'app](29-traduzioni-nell-app.md)). Le traduzioni non stanno più nell'APK: diventano **pacchetti zip separati**, come le patch di traduzione amatoriali per i giochi di Steam e GOG.
 
@@ -20,7 +20,7 @@ Uno zip per gioco e lingua, per esempio `zork1-it-1.zip`:
 | `pack.json` | Gioco, release, serial, lingua, versione del pacchetto, autori, licenza e nota sulla fonte |
 | `strings_it.json` | I testi tradotti, come oggi |
 | `LICENSE.txt` | La nota MIT del sorgente di Zork (Microsoft, 2025) e la licenza della traduzione |
-| `LEGGIMI.txt` | Come si installa e cosa fare se il pacchetto sparisce |
+| `LEGGIMI.txt` | Traduzione amatoriale e separata, come si installa, come chiederne la rimozione via email |
 
 `pack.json`, per esempio:
 
@@ -38,43 +38,37 @@ Uno zip per gioco e lingua, per esempio `zork1-it-1.zip`:
 
 Il genere degli oggetti (`objects_it.json`), le parole dei comandi (`input_it.json`) e la guida (`help_it.json`) **restano nell'app**. Non contengono testo del gioco: sono lavoro del progetto, con licenza GPL. Così il pacchetto contiene solo quello che potrebbe dover essere tolto.
 
-L'app accetta il pacchetto solo se release e serial sono quelli del gioco installato, come fa già oggi con `strings_it.json`. Continua ad accettare anche il solo `strings_it.json`, per chi si fa la traduzione da sé.
+L'app accetta il pacchetto solo se release e serial sono quelli del gioco installato, come fa già oggi con `strings_it.json`.## 3. Scelte del maintainer
 
-## 3. Scelte da fare
+| Scelta | Decisione |
+| --- | --- |
+| Dove stanno i pacchetti | Repository separato `MicheleLopsDev/zmachine-rebirth-translations`: ogni pacchetto è allegato a una release, `index.json` sta nel ramo `main` |
+| Come arrivano sul telefono | **Dall'app**: il pulsante **Traduzioni disponibili** legge `index.json` e mostra le lingue per i giochi installati, poi scarica il pacchetto scelto. Resta anche l'importazione a mano dello zip o del json |
+| Protezione dei pacchetti | Zip normali, **senza password**: chiunque può aprirli e controllarli. Il controllo è l'impronta SHA-256 scritta nell'indice: l'app installa solo un file con la stessa impronta |
+| Testi già pushati nel repository dell'app | Tolti con un nuovo commit, senza riscrivere la storia |
+| Regola per tutti i giochi | Ogni LEGGIMI e README dice che la traduzione è un lavoro amatoriale e separato e che per chiederne la rimozione basta una email al maintainer |
 
-### 3.1 Dove stanno i pacchetti
+L'app ora chiede il permesso Internet, che serve solo a questo.
 
-| Opzione | Pro | Contro |
-| --- | --- | --- |
-| **A. Repository separato** `zmachine-rebirth-translations`, con i pacchetti nelle sue release (consigliata) | Se va tolto, si toglie solo quello; il repository dell'app non contiene mai testo del gioco; altri possono proporre traduzioni lì | Un repository in più da tenere |
-| B. Release del repository dell'app, con tag a parte (`traduzioni-zork1-it-1`) | Un solo posto | Una segnalazione colpirebbe il repository dell'app; i CSV di lavoro non hanno un posto naturale |
-
-### 3.2 Come arriva il pacchetto sul telefono
-
-| Opzione | Pro | Contro |
-| --- | --- | --- |
-| **A. A mano** (consigliata): si scarica lo zip dal browser e si importa con **Importa una traduzione** | Nessun permesso Internet; l'app non scarica mai testo del gioco; codice semplice | Un passo in più per l'utente |
-| B. Dall'app: un pulsante scarica il pacchetto dall'indirizzo del progetto | Comodo | Permesso Internet, gestione degli errori di rete; l'app diventa il canale che distribuisce il testo |
-
-Con l'opzione A la libreria mostra l'indirizzo della pagina dei pacchetti, in modo che l'utente sappia dove trovarli.
-
-### 3.3 Cosa fare dei testi già su GitHub
-
-I commit `041dc83` e `b108d86` hanno messo `strings_it.json` dei tre giochi nel repository dell'app, che è pubblico.
-
-| Opzione | Pro | Contro |
-| --- | --- | --- |
-| **A. Toglierli con un nuovo commit** (consigliata) | Semplice, non riscrive niente | I file restano nella storia del repository |
-| B. Riscrivere la storia e fare un push forzato | Spariscono anche dalla storia | Operazione distruttiva; chi ha già clonato li ha comunque |
-
-## 4. Lavoro da fare, dopo le scelte
+## 4. Come funziona
 
 | Cosa | Dove |
 | --- | --- |
-| Togliere le traduzioni dall'APK, `readBundledTranslation` e la sezione Traduzioni di Informazioni | `content-pack`, `shared-ui` |
-| Leggere un pacchetto zip: `pack.json`, controlli, installazione del suo `strings_<lingua>.json` | `TranslationPack.kt` / `GameLibrary.kt`, con test |
-| **Importa una traduzione** accetta lo zip o il json | `LibraryScreen.kt` |
-| Togliere la traduzione di un gioco, senza cancellare il gioco | `GameLibrary.kt`, `LibraryScreen.kt` |
-| Comando dell'estrattore che crea il pacchetto dai file di `games/` | `tools-extractor` (`--pack`) |
-| Il repository dei pacchetti, con LEGGIMI e le prime tre release | GitHub, solo con conferma scritta del maintainer |
-| Documenti: decisioni, licenze, release, stato; il doc 29 diventa storia | `docs/` |
+| Indirizzo dell'indice | `content-pack/.../resources/translation-source.json` |
+| Indice, filtro per versione installata, controllo SHA-256 | `TranslationIndex.kt` (`parseTranslationIndex`, `packsFor`, `installDownloadedPack`) |
+| Scaricamento (solo https, timeout, massimo 10 MB) | `Download.kt` e le versioni `jvm` e `android` con `HttpURLConnection` |
+| Lettura del pacchetto: `pack.json` e testi devono dire lo stesso gioco, versione e lingua | `TranslationPackage.kt` (`readTranslationPackage`) |
+| Importazione dello zip o del json, rimozione della traduzione di un gioco | `GameLibrary.kt` (`installTranslation`, `removeTranslation`) |
+| Libreria: **Traduzioni disponibili**, **Togli la traduzione** | `LibraryScreen.kt`; la rete gira su `Dispatchers.IO` |
+| Creazione del pacchetto e dell'indice | estrattore: `--pack` e `--index` (`PackBuilder.kt`, testi fissi in `resources/pack/`) |
+| Test | `TranslationPackageTest`, `TranslationIndexTest`, `PackBuilderTest` |
+
+## 5. Pubblicare o togliere un pacchetto
+
+Il README del repository delle traduzioni ha i comandi. In breve:
+
+1. `--pack` crea `zork1-it-1.zip` da `games/zork1/catalog/strings_it.json`.
+2. `--index` aggiunge il pacchetto a `index.json`, con l'indirizzo della release e l'impronta.
+3. Si crea la release `zork1-it-1` con lo zip e si fa il push di `index.json`.
+
+Per togliere un pacchetto si cancella la release e si toglie la riga da `index.json`.

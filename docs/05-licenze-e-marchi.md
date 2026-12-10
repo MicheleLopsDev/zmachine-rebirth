@@ -32,7 +32,7 @@ Le versioni nel repository sono build "final-dev", non le release vendute da Inf
 | Nessun file di gioco nel repository o nell'app | Le release commerciali non sono libere |
 | Nessun download automatico né link diretto ai file commerciali; ammessi i link ai negozi (GOG, Steam), ai sorgenti MIT e alla home di Internet Archive | La responsabilità del file resta a chi lo scarica |
 | Il testo inglese estratto dal file commerciale resta in locale | È testo del gioco commerciale |
-| Le traduzioni si basano sul testo del sorgente MIT | È testo liberamente utilizzabile. Dal 10 dicembre 2026 la traduzione italiana è dentro l'app, con la nota MIT nella schermata Informazioni ([Traduzioni dentro l'app](29-traduzioni-nell-app.md)) |
+| Le traduzioni si basano sul testo del sorgente MIT | È testo liberamente utilizzabile. Le traduzioni sono pacchetti amatoriali separati dall'app, con la nota MIT in ogni pacchetto e la rimozione su richiesta via email ([Pacchetti di traduzione](30-pacchetti-traduzione.md)) |
 | "Zork" non compare nel nome né nel logo del progetto | È un marchio |
 | Si può scrivere "compatibile con Zork I-III" in modo descrittivo | Uso nominativo del nome, senza suggerire affiliazione |
 | Ogni asset grafico o audio ha crediti e licenza nel `manifest.json` | Tracciabilità delle fonti libere |

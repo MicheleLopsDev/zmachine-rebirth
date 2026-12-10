@@ -1,6 +1,15 @@
 package io.github.michelelopsdev.zmachinerebirth.extractor
 
+import io.github.michelelopsdev.zmachinerebirth.contentpack.AvailablePack
 import io.github.michelelopsdev.zmachinerebirth.contentpack.GameLibrary
+import io.github.michelelopsdev.zmachinerebirth.contentpack.PACK_INFO_FILE
+import io.github.michelelopsdev.zmachinerebirth.contentpack.TranslationIndex
+import io.github.michelelopsdev.zmachinerebirth.contentpack.parsePackInfo
+import io.github.michelelopsdev.zmachinerebirth.contentpack.parseTranslationIndex
+import io.github.michelelopsdev.zmachinerebirth.contentpack.readTranslationPackage
+import io.github.michelelopsdev.zmachinerebirth.contentpack.readZipEntry
+import io.github.michelelopsdev.zmachinerebirth.contentpack.sha256Hex
+import io.github.michelelopsdev.zmachinerebirth.contentpack.translationIndexToJson
 import io.github.michelelopsdev.zmachinerebirth.contentpack.ImportResult
 import io.github.michelelopsdev.zmachinerebirth.contentpack.RejectReason
 import io.github.michelelopsdev.zmachinerebirth.contentpack.buildCatalog
@@ -33,6 +42,7 @@ fun main(args: Array<String>) {
         args.size == 3 && args[0] == "--strings" -> exportStrings(checkGame(args[1]), File(args[2]))
         args.size == 3 && args[0] == "--export-csv" -> exportSheet(File(args[1]), File(args[2]))
         args.size == 5 && args[0] == "--import-csv" -> importSheet(File(args[1]), File(args[2]), args[3], File(args[4]))
+        args.size == 5 && args[0] == "--index" -> addToIndex(File(args[1]), File(args[2]), args[3], args[4])
         args.size == 6 && args[0] == "--pack" -> pack(File(args[1]), args[2], args[3], args[4], File(args[5]))
         else -> {
             println("Uso:")
@@ -46,6 +56,8 @@ fun main(args: Array<String>) {
             println("                                                            rilegge il foglio tradotto")
             println("  tools-extractor --pack <strings_xx.json> <versione> <autori> <email> <pacchetto.zip>")
             println("                                                            crea il pacchetto di traduzione")
+            println("  tools-extractor --index <index.json> <pacchetto.zip> <indirizzo del pacchetto> <nome della lingua>")
+            println("                                                            aggiunge il pacchetto all'indice")
             exitProcess(1)
         }
     }
@@ -149,6 +161,26 @@ private fun pack(stringsFile: File, version: String, authors: String, contact: S
     }
     buildPack(catalogFromJson(json), json, number, authors.split(",").map { it.trim() }, contact, output)
     println("Scritto ${output.absolutePath}")
+}
+
+// Aggiunge il pacchetto all'indice, o lo sostituisce se c'era già per lo stesso gioco, versione e lingua.
+private fun addToIndex(indexFile: File, packFile: File, url: String, languageName: String) {
+    if (!packFile.isFile) {
+        println("File non trovato: ${packFile.absolutePath}")
+        exitProcess(1)
+    }
+    val zip = packFile.readBytes()
+    val info = readZipEntry(zip, PACK_INFO_FILE)?.let { parsePackInfo(it.decodeToString()) }
+    if (info == null || readTranslationPackage(zip) == null) {
+        println("Non è un pacchetto di traduzione valido: ${packFile.absolutePath}")
+        exitProcess(1)
+    }
+    val pack = AvailablePack(info.game, info.release, info.serial, info.language, languageName, info.version, url, sha256Hex(zip))
+    val old = if (indexFile.isFile) parseTranslationIndex(indexFile.readText()).packs else emptyList()
+    val others = old.filterNot { it.game == pack.game && it.release == pack.release && it.serial == pack.serial && it.language == pack.language }
+    indexFile.absoluteFile.parentFile?.mkdirs()
+    indexFile.writeText(translationIndexToJson(TranslationIndex(others + pack)))
+    println("Indice aggiornato: ${pack.game} ${pack.language} v${pack.version}, sha256 ${pack.sha256}")
 }
 
 private fun readExisting(file: File): String {

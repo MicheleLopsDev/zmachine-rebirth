@@ -1,5 +1,7 @@
 # Traduzioni dentro l'app
 
+**Superato** il 10 dicembre 2026 da [Pacchetti di traduzione](30-pacchetti-traduzione.md): le traduzioni sono state tolte dall'app. Questo documento resta come storia della scelta.
+
 Dal 10 dicembre 2026 la traduzione italiana di Zork I, II e III (`strings_it.json`) è nelle risorse dell'app: chi importa lo zip del gioco lo trova già in italiano, senza dover creare e importare la traduzione.
 
 ## 1. La decisione
