@@ -1,6 +1,6 @@
 # Pacchetti di traduzione
 
-**Stato:** scelte fatte e codice scritto il 10 dicembre 2026; il repository delle traduzioni è pronto in locale, da creare su GitHub.
+**Stato:** scelte fatte e codice scritto il 10 dicembre 2026; il repository [zmachine-rebirth-translations](https://github.com/MicheleLopsDev/zmachine-rebirth-translations) è pubblicato con i pacchetti italiani di Zork I, II e III (versione 1).
 
 Il 10 dicembre 2026 il maintainer ha cambiato la decisione presa poche ore prima ([Traduzioni dentro l'app](29-traduzioni-nell-app.md)). Le traduzioni non stanno più nell'APK: diventano **pacchetti zip separati**, come le patch di traduzione amatoriali per i giochi di Steam e GOG.
 

@@ -1,7 +1,7 @@
 # Stato del progetto
 
 **Ultimo aggiornamento:** 10 dicembre 2026
-**Fase attuale:** traduzioni come pacchetti scaricabili dall'app; repository delle traduzioni pronto in locale, da pubblicare
+**Fase attuale:** traduzioni pubblicate come pacchetti scaricabili dall'app; da provare sul telefono
 
 Questo documento dice a che punto è il progetto. Si aggiorna a ogni passo, così è facile riprendere il lavoro o tornare indietro. I dettagli di ogni aspetto stanno nei documenti dedicati, elencati nell'[indice](README.md).
 
@@ -83,7 +83,7 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 
 ## Prossimi passi
 
-1. Pubblicare il repository `zmachine-rebirth-translations` con i tre pacchetti (serve l'email per le richieste di rimozione), poi provare sul telefono il download delle traduzioni e fare la release 0.1.2-test.
+1. Provare sul telefono **Traduzioni disponibili** con i tre pacchetti pubblicati, poi fare la release 0.1.2-test.
 2. Versione per PC (desktop), con lo stesso codice comune: da fare.
 3. Dopo la prova sul telefono, eventuale versione di prova 0.1.2-test.
 4. Modelli di frase e accordo degli aggettivi ("è chiuso/chiusa"): lavoro in sospeso.
