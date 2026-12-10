@@ -1,6 +1,6 @@
 # Accordo con l'oggetto del comando e ultime rifiniture
 
-**Stato:** fatto (10 dicembre 2026). Pacchetti di traduzione v3 pronti.
+**Stato:** fatto (10 dicembre 2026). Pacchetti di traduzione v3 e release 0.1.3-test pubblicati.
 
 Il maintainer ha chiesto di chiudere quello che restava prima della versione PC: gli accordi rimasti, i nomi che non si colorano e la scelta della lingua.
 
