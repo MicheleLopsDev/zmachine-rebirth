@@ -30,8 +30,8 @@ Ogni aspetto del progetto ha il suo documento. Leggere nell'ordine:
 24. [Comandi rapidi](24-comandi-rapidi.md): pulsante + nella barra di scrittura con direzioni (frecce e lettere) e comandi più comuni, che scrivono nel prompt.
 25. [Oggetti evidenziati e ipertesto](25-oggetti-evidenziati.md): nomi degli oggetti colorati, in corsivo e toccabili, riconosciuti dall'interprete.
 26. [Comando mappa](26-mappa.md): mappa ASCII delle stanze visitate con il + sulla stanza attuale.
-27. [Icona dell'app](27-icona.md): la lanterna con la Z, icona adattiva e per Android 6 e 7.
 27. [Zork II e Zork III](27-zork2-e-zork3.md): archivi supportati, cosa serve per tradurli, riuso della traduzione di Zork I.
+28. [Icona dell'app](28-icona.md): la lanterna con la Z, icona adattiva e per Android 6 e 7.
 
 ## Flusso di lavoro
 

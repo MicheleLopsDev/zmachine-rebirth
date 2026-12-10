@@ -63,8 +63,8 @@ La sessione 1 (importazione con SHA-256) e la sessione 2 (installazione e librer
 | 2026-12-10 | Oggetti evidenziati (colore e corsivo vero) e toccabili: l'interprete marca i nomi da print_obj e le parole degli oggetti presenti; 114 test | [Oggetti evidenziati](25-oggetti-evidenziati.md) |
 | 2026-12-10 | Analisi del comando mappa (ASCII, stanze visitate, + sulla stanza attuale) | [Comando mappa](26-mappa.md) |
 | 2026-12-10 | Comando mappa: stanze visitate in ASCII intorno al +, legenda con i nomi, pulsante nel pannello +; 127 test | [Comando mappa](26-mappa.md#6-implementazione) |
-| 2026-12-10 | Nuova icona dell'app (lanterna con la Z del maintainer), adattiva da Android 8 | [Icona dell'app](27-icona.md) |
 | 2026-12-10 | Zork II (release 48) e Zork III (release 17) supportati: impronte SHA-256 in `supported-games.json`, importazione dagli zip verificata, testi estratti (1.758 e 1.469) e fogli CSV per Google Fogli | [Zork II e Zork III](27-zork2-e-zork3.md), [Giochi supportati](09-giochi-supportati.md) |
+| 2026-12-10 | Nuova icona dell'app (lanterna con la Z del maintainer), adattiva da Android 8 | [Icona dell'app](28-icona.md) |
 
 ## In corso
 
